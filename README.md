@@ -289,7 +289,14 @@ select.field.inline-select{width:auto;min-width:200px;max-width:100%;padding:8px
 
 @media(max-width:760px){
   .app{grid-template-columns:1fr}
-  aside.cicero-sidebar{position:relative;max-height:none;border-right:0;border-bottom:1px solid #b5e5dc;padding:12px 14px}
+  aside.cicero-sidebar{
+    position:relative;
+    max-height:none;
+    width:100%;
+    border-right:0;
+    border-bottom:1px solid #b5e5dc;
+    padding:10px 14px;
+  }
   .mobile-menu-toggle{display:inline-flex}
   .cicero-sidebar .nav-group{display:none}
   .cicero-sidebar.menu-open .nav-group{display:block}
@@ -446,7 +453,7 @@ function computeAccurateScore({ elapsed, wordsCount, wpm, avgVolPct, pauses, pos
     }
     const timeFactor=Math.min(1,elapsed/20);
     const signalFactor=Math.min(1,activeSignals/5);
-    const score=Math.round(signalFactor*70+timeFactor*25);
+    const score=Math.round((signalFactor*70+timeFactor*25));
     return {
       score:Math.max(15,Math.min(98,score)),
       detail:`Ghi nhận ${signStats.detectedCount} ký hiệu tự động và ${signStats.linesCount} dòng bản dịch trong ${elapsed} giây.`
