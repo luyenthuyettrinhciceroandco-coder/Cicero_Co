@@ -31,26 +31,29 @@ html,body{
 }
 button,input,textarea,select{font:inherit;max-width:100%}
 img,video,canvas,iframe{max-width:100%}
-button{touch-action:manipulation;cursor:pointer}
+button{touch-action:manipulation}
 
 .app{
-  position:relative;
-  width:100%;
-  min-height:100vh;
-  min-height:100dvh;
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  height:100dvh;
+  max-width:none;
   margin:0;
   display:grid;
   grid-template-columns:232px minmax(0,1fr);
+  overflow-y:auto;
   overflow-x:hidden;
-  z-index:1;
+  z-index:9999;
+  background:repeating-linear-gradient(90deg,#d8f5f0 0 32px,#c7ece6 32px 64px) fixed;
 }
 
 aside.cicero-sidebar{
   position:sticky;
   top:0;
-  align-self:start;
-  max-height:100vh;
-  max-height:100dvh;
+  height:100%;
+  min-height:100vh;
   overflow-y:auto;
   background:rgba(217,255,240,.96);
   backdrop-filter:blur(8px);
@@ -59,64 +62,62 @@ aside.cicero-sidebar{
   display:flex;
   flex-direction:column;
   gap:8px;
-  z-index:30;
+  z-index:80;
 }
 .mobile-menu-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 8px}
-.mobile-menu-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #bce8d6;border-radius:12px;background:#fff;color:var(--deep);font-size:22px;font-weight:900}
-.logo{font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:22px;color:var(--deep);text-decoration:underline;user-select:none}
-.nav-group{background:rgba(255,255,255,.78);border:1px solid #d4efe9;border-radius:16px;padding:6px}
-.nav-group-title{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;font-size:12px;font-weight:900;color:#48898e;user-select:none;border-radius:11px}
-.nav-group-title:hover{background:rgba(255,255,255,.95)}
+.mobile-menu-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #bce8d6;border-radius:12px;background:#fff;color:var(--deep);font-size:22px;font-weight:900;cursor:pointer}
+.logo{font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:22px;color:var(--deep);text-decoration:underline;cursor:pointer;user-select:none}
+.nav-group{background:rgba(255,255,255,.65);border:1px solid #d4efe9;border-radius:16px;padding:6px}
+.nav-group-title{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;font-size:12px;font-weight:900;color:#48898e;cursor:pointer;user-select:none;border-radius:11px}
+.nav-group-title:hover{background:rgba(255,255,255,.8)}
 .nav-group-title::after{content:"⌄";font-size:15px;transition:transform .18s ease}
 .nav-group.is-collapsed .nav-group-title::after{transform:rotate(-90deg)}
 .nav-group.is-collapsed .sidebtn{display:none}
-.sidebtn{width:100%;border:0;border-radius:12px;background:transparent;color:var(--ink);font-weight:800;font-size:13px;text-align:left;padding:10px 11px;margin:2px 0;transition:background .15s,color .15s}
+.sidebtn{width:100%;border:0;border-radius:12px;background:transparent;color:var(--ink);font-weight:800;font-size:13px;text-align:left;padding:10px 11px;margin:2px 0;cursor:pointer;transition:background .15s,color .15s}
 .sidebtn:hover,.sidebtn.active{background:#fff;color:var(--deep);box-shadow:0 4px 12px rgba(8,125,139,.08)}
 
 main{
-  position:relative;
-  z-index:2;
   min-width:0;
   width:100%;
+  max-width:none;
   padding:14px clamp(14px,2vw,28px) 44px;
 }
 .topbar{
-  position:sticky;top:10px;z-index:20;width:100%;min-height:56px;border-radius:22px;
-  background:rgba(245,255,255,.96);backdrop-filter:blur(8px);border:1px solid #fff;
+  position:sticky;top:10px;z-index:50;width:100%;max-width:none;min-height:56px;border-radius:22px;
+  background:rgba(245,255,255,.95);backdrop-filter:blur(8px);border:1px solid #fff;
   box-shadow:var(--shadow);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
 }
 .topbar-brand{font-weight:900;font-size:15.5px;color:var(--deep)}
 .topbar-brand .brand-mark{font-family:Georgia,serif;font-style:italic;font-weight:900;color:var(--deep)}
 .topbar-brand span:not(.brand-mark){font-weight:700;color:var(--deep)}
 .topbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.nav{border:0;border-radius:999px;background:#e5f7f3;color:var(--deep);font-weight:800;font-size:13px;padding:8px 14px}
+.nav{border:0;border-radius:999px;background:#e5f7f3;color:var(--deep);font-weight:800;font-size:13px;padding:8px 14px;cursor:pointer}
 .nav:hover,.nav.active{background:#287b69;color:#fff}
 
 .cicero-global-access{
-  position:relative;z-index:10;
-  width:100%;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;
-  padding:8px 16px;border-radius:16px;background:rgba(255,255,255,.92);border:1px solid #d5eee2;font-size:13px;
+  width:100%;max-width:none;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;
+  padding:8px 16px;border-radius:16px;background:rgba(255,255,255,.86);border:1px solid #d5eee2;font-size:13px;
 }
 .cicero-global-access button{
-  border:0;border-radius:10px;padding:8px 12px;background:#e4f8ef;color:#247c69;font-weight:800;font-size:12px;
+  border:0;border-radius:10px;padding:8px 12px;background:#e4f8ef;color:#247c69;font-weight:800;font-size:12px;cursor:pointer;
 }
 .cicero-global-access button[aria-pressed="true"]{background:#247c69;color:#fff}
 
-#view{position:relative;z-index:5;width:100%;margin:12px 0 0}
-.content-area{width:100%;margin:0}
-.hero{text-align:center;margin:16px 0 18px;color:#fff;text-shadow:0 2px 8px rgba(34,112,120,.45);font-size:clamp(22px,2.8vw,34px);font-weight:900}
+#view{width:100%;max-width:none;margin:12px 0 0}
+.content-area{width:100%;max-width:none;margin:0}
+.hero{text-align:center;margin:16px 0 18px;color:#fff;text-shadow:0 2px 8px rgba(34,112,120,.35);font-size:clamp(22px,2.8vw,34px);font-weight:900}
 
 .companion-home{
-  width:100%;display:flex;align-items:center;gap:16px;background:rgba(255,246,204,.97);
+  width:100%;max-width:none;display:flex;align-items:center;gap:16px;background:rgba(255,246,204,.95);
   border:1px solid #ffe99e;border-radius:22px;padding:14px 20px;margin-bottom:18px;box-shadow:var(--shadow);
 }
 .companion-home .mascot{font-size:44px;line-height:1}
 
-.grid{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.grid{width:100%;max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
 .skill{
-  position:relative;z-index:6;min-height:165px;background:#fff;border:2px solid transparent;border-radius:24px;
+  position:relative;min-height:165px;background:#fff;border:2px solid transparent;border-radius:24px;
   box-shadow:var(--shadow);padding:18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:10px;color:var(--deep);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  gap:10px;cursor:pointer;color:var(--deep);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
 }
 .skill:hover{transform:translateY(-3px);border-color:#a6e2d4;box-shadow:0 14px 28px rgba(34,124,135,.18)}
 .art{width:88px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff3c7;font-size:46px;line-height:1}
@@ -125,15 +126,15 @@ main{
 .skill:nth-child(5) .art{background:#e3f3ff}
 .skill:nth-child(6) .art{background:#ffe8ef}
 .skill-label{font-size:15px;font-weight:900;line-height:1.25;text-align:center}
-.notice{margin:20px 0 0;width:100%;text-align:center;color:#27757d;font-size:14px;font-weight:800;background:rgba(255,255,255,.92);border-radius:16px;padding:14px}
+.notice{margin:20px 0 0;width:100%;max-width:none;text-align:center;color:#27757d;font-size:14px;font-weight:800;background:rgba(255,255,255,.85);border-radius:16px;padding:14px}
 
 .panel,.studio-card{
-  width:100%;background:rgba(255,255,255,.97);border:1px solid #dff2ec;border-radius:24px;padding:22px;box-shadow:var(--shadow);color:#276f7b;
+  width:100%;max-width:none;background:rgba(255,255,255,.95);border:1px solid #dff2ec;border-radius:24px;padding:22px;box-shadow:var(--shadow);color:#276f7b;
 }
 .panel h2,.panel h3,.studio-card h2,.studio-card h3{margin:0 0 10px;color:var(--deep)}
 .panel p,.studio-card p{line-height:1.55}
 
-.btn{border:0;border-radius:14px;padding:11px 16px;background:linear-gradient(135deg,#52b89b,#288b8e);color:#fff;font-weight:800;margin:4px 4px 4px 0;box-shadow:0 6px 14px rgba(40,139,142,.2)}
+.btn{border:0;border-radius:14px;padding:11px 16px;background:linear-gradient(135deg,#52b89b,#288b8e);color:#fff;font-weight:800;cursor:pointer;margin:4px 4px 4px 0;box-shadow:0 6px 14px rgba(40,139,142,.2)}
 .btn:hover{filter:brightness(1.03)}
 .btn:disabled{opacity:.48;cursor:not-allowed}
 .btn.alt{background:#e5f7f3;color:var(--deep);box-shadow:none}
@@ -157,6 +158,7 @@ select.field.inline-select{width:auto;min-width:200px;max-width:100%;padding:8px
 .camera-frame{
   position:relative;
   width:100%;
+  max-width:none;
   height:clamp(380px,66vh,840px);
   min-height:340px;
   background:linear-gradient(135deg,#173f45,#1f5c63);
@@ -179,7 +181,10 @@ select.field.inline-select{width:auto;min-width:200px;max-width:100%;padding:8px
 
 .camera-frame.cicero-camera-full{
   position:fixed!important;
-  inset:0!important;
+  top:0!important;
+  left:0!important;
+  right:0!important;
+  bottom:0!important;
   width:100vw!important;
   height:100vh!important;
   height:100dvh!important;
@@ -221,6 +226,7 @@ select.field.inline-select{width:auto;min-width:200px;max-width:100%;padding:8px
   color:#fff;
   font-weight:900;
   font-size:14px;
+  cursor:pointer;
   box-shadow:0 8px 20px rgba(0,0,0,.35);
 }
 
@@ -273,7 +279,7 @@ select.field.inline-select{width:auto;min-width:200px;max-width:100%;padding:8px
 .feedback-item{background:#f7fcfc;border:1px solid #e3f0ee;border-radius:13px;padding:11px 14px;line-height:1.5}
 
 .animal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px;margin-top:16px}
-.animal-card{border:1px solid #d7eee2;background:#fff;border-radius:20px;padding:15px 10px;text-align:center;color:var(--ink);box-shadow:0 6px 16px rgba(52,127,106,.08);transition:.18s}
+.animal-card{border:1px solid #d7eee2;background:#fff;border-radius:20px;padding:15px 10px;text-align:center;cursor:pointer;color:var(--ink);box-shadow:0 6px 16px rgba(52,127,106,.08);transition:.18s}
 .animal-card:hover{transform:translateY(-2px);border-color:#8ed2b2}
 .animal-card .animal{display:block;font-size:38px;margin-bottom:8px}
 .animal-card.locked{opacity:.65}
@@ -289,14 +295,7 @@ select.field.inline-select{width:auto;min-width:200px;max-width:100%;padding:8px
 
 @media(max-width:760px){
   .app{grid-template-columns:1fr}
-  aside.cicero-sidebar{
-    position:relative;
-    max-height:none;
-    width:100%;
-    border-right:0;
-    border-bottom:1px solid #b5e5dc;
-    padding:10px 14px;
-  }
+  aside.cicero-sidebar{position:relative;height:auto;min-height:0;border-right:0;border-bottom:1px solid #b5e5dc;padding:12px 14px}
   .mobile-menu-toggle{display:inline-flex}
   .cicero-sidebar .nav-group{display:none}
   .cicero-sidebar.menu-open .nav-group{display:block}
@@ -422,81 +421,6 @@ function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null}}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmtTime(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 
-function computeAccurateScore({ elapsed, wordsCount, wpm, avgVolPct, pauses, poseStats, signStats }){
-  if(poseStats){
-    if(elapsed<5||!poseStats.hasPose){
-      return {
-        score:elapsed<5?20:30,
-        detail:!poseStats.hasPose
-          ?'Chưa nhận diện rõ cơ thể trong khung camera nên chưa đủ cơ sở chấm cao.'
-          :'Thời gian luyện quá ngắn (< 5 giây) để đánh giá tư thế.'
-      };
-    }
-    const ratio=poseStats.passed/Math.max(1,poseStats.total);
-    const timeFactor=Math.min(1,elapsed/20);
-    const score=Math.round(ratio*80*timeFactor+(ratio>=0.75&&elapsed>=15?12:0));
-    return {
-      score:Math.max(10,Math.min(98,score)),
-      detail:`Đạt ${poseStats.passed}/${poseStats.total} tiêu chí tư thế trong ${elapsed} giây (${Math.round(ratio*100)}% khớp khung).`
-    };
-  }
-
-  if(signStats){
-    const activeSignals=signStats.detectedCount+signStats.linesCount;
-    if(elapsed<5||activeSignals===0){
-      return {
-        score:activeSignals===0?25:30,
-        detail:activeSignals===0
-          ?'Chưa ghi nhận ký hiệu tay hoặc bản dịch nào trong lượt này.'
-          :'Thời gian thực hành còn quá ngắn (< 5 giây).'
-      };
-    }
-    const timeFactor=Math.min(1,elapsed/20);
-    const signalFactor=Math.min(1,activeSignals/5);
-    const score=Math.round((signalFactor*70+timeFactor*25));
-    return {
-      score:Math.max(15,Math.min(98,score)),
-      detail:`Ghi nhận ${signStats.detectedCount} ký hiệu tự động và ${signStats.linesCount} dòng bản dịch trong ${elapsed} giây.`
-    };
-  }
-
-  if(elapsed<5){
-    return {
-      score:20,
-      detail:`Buổi luyện mới kéo dài ${elapsed} giây, cần nói tối thiểu 10–15 giây để đánh giá chính xác.`
-    };
-  }
-  if(wordsCount===0&&avgVolPct<3){
-    return {
-      score:22,
-      detail:`Không phát hiện tiếng nói rõ ràng (âm lượng TB ${avgVolPct}%, 0 từ nhận diện). Hãy kiểm tra mic hoặc nói to, rõ hơn.`
-    };
-  }
-
-  let score=25;
-  score+=Math.min(20,Math.round((elapsed/30)*20));
-  if(wordsCount===0)score-=10;
-  else score+=Math.min(25,Math.round((wordsCount/25)*25));
-  if(avgVolPct<3)score-=10;
-  else score+=Math.min(15,Math.round((avgVolPct/25)*15));
-  if(wpm>0){
-    if(wpm>=95&&wpm<=160)score+=20;
-    else if((wpm>=70&&wpm<95)||(wpm>160&&wpm<=190))score+=11;
-    else score+=4;
-  }
-
-  const finalScore=Math.max(10,Math.min(98,score));
-  let comment=`Thời gian ${elapsed} giây · ${wordsCount} từ · Tốc độ ~${wpm} từ/phút · Âm lượng TB ${avgVolPct}% · ${pauses} khoảng ngắt.`;
-  if(wordsCount===0&&avgVolPct>=3){
-    comment+=' (Có tín hiệu mic nhưng trình duyệt chưa nhận diện được mặt chữ tiếng Việt — hãy nói chậm và rõ hơn.)';
-  }else if(wpm>160){
-    comment+=' Tốc độ đang hơi nhanh, nên ngắt nghỉ rõ giữa các ý.';
-  }else if(wpm>0&&wpm<95){
-    comment+=' Tốc độ đang hơi chậm, có thể tăng nhịp tự nhiên hơn.';
-  }
-  return {score:finalScore,detail:comment};
-}
-
 async function populateCameraSelect(selectEl){
   if(!selectEl||!navigator.mediaDevices?.enumerateDevices)return;
   try{
@@ -547,6 +471,8 @@ function ciceroSetCloudUser(user){
 function exitFullScreenMode(frameEl){
   const target=frameEl||document.querySelector('.camera-frame.cicero-camera-full');
   if(target)target.classList.remove('cicero-camera-full');
+  const appEl=document.querySelector('.app');
+  if(appEl)appEl.style.overflowY='';
   document.body.style.overflow='';
   if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}
 }
@@ -554,6 +480,8 @@ function exitFullScreenMode(frameEl){
 function enterFullScreenMode(frameEl){
   if(!frameEl)return;
   frameEl.classList.add('cicero-camera-full');
+  const appEl=document.querySelector('.app');
+  if(appEl)appEl.style.overflowY='hidden';
   document.body.style.overflow='hidden';
   if(frameEl.requestFullscreen&&!document.fullscreenElement){frameEl.requestFullscreen().catch(()=>{})}
 }
@@ -647,7 +575,7 @@ function home(){
     </div>
     <section class="grid">
       ${skills.map((s,i)=>`
-        <button class="skill" type="button" data-skill="${i}">
+        <button class="skill" data-skill="${i}">
           <span class="art">${s.emoji}</span>
           <span class="skill-label">${s.name}</span>
         </button>
@@ -735,8 +663,7 @@ function renderBodyLanguageRoom(){
   const syncBodyTimerDisplay=(sec)=>{const txt=fmtTime(sec);const cd=document.getElementById('bodyCountdown');if(cd)cd.textContent=txt;const fsT=document.getElementById('fsBodyTimer');if(fsT)fsT.textContent='⏱ '+txt};
   const evaluateBodyNow=()=>{
     sessionSeconds=bodyElapsed||Number(document.getElementById('bodyDur')?.value||45);
-    const lm=poseLatest;
-    let poseStats={hasPose:false,passed:0,total:4};
+    const lm=poseLatest;let score=76;let detail=`Đã luyện ${sessionSeconds} giây tư thế trước gương.`;
     if(lm){
       const vis=(i)=>lm[i]&&((lm[i].visibility??0)>0.45);
       const handFrame=vis(15)&&vis(16)&&[15,16].every(i=>lm[i].x>0.02&&lm[i].x<0.98&&lm[i].y>0.03&&lm[i].y<0.98);
@@ -744,9 +671,9 @@ function renderBodyLanguageRoom(){
       const shoulders=vis(11)&&vis(12)&&Math.abs(lm[11].y-lm[12].y)<0.12;
       const upright=vis(11)&&vis(12)&&vis(23)&&vis(24)&&Math.abs(((lm[11].x+lm[12].x)/2)-((lm[23].x+lm[24].x)/2))<0.18;
       const passed=[handFrame,noFace,shoulders,upright].filter(Boolean).length;
-      poseStats={hasPose:true,passed,total:4};
+      score=Math.max(50,Math.min(98,58+passed*10));
+      detail=`Đạt ${passed}/4 tiêu chí (${noFace?'Không che mặt':'Cần tránh che mặt'}, ${handFrame?'Tay rõ trong khung':'Cần đưa tay vào khung'}, ${shoulders?'Vai cân đối':'Cần cân vai'}).`;
     }
-    const {score,detail}=computeAccurateScore({elapsed:sessionSeconds,poseStats});
     const res=document.getElementById('bodyResult');res.classList.remove('hidden');
     const badgeInfo=saveSessionResult('Luyện ngôn ngữ cơ thể',score,sessionSeconds,detail);
     const deg=Math.round((score/100)*360);
@@ -980,14 +907,12 @@ function renderDeafSignRoom(){
     const spBtn=document.getElementById('signStop');if(spBtn)spBtn.disabled=true;
     if(evaluate){
       sessionSeconds=signSec||Number(document.getElementById('signDur')?.value||60);
-      const {score,detail}=computeAccurateScore({
-        elapsed:sessionSeconds,
-        signStats:{detectedCount,linesCount:translatedLines.length}
-      });
-      const badgeNote=saveSessionResult('Luyện tập khiếm thính',score,sessionSeconds,detail);
+      const score=Math.max(55,Math.min(98,64+(sessionSeconds>=15?12:5)+Math.min(22,detectedCount*3+translatedLines.length*4)));
+      const note=`${detectedCount} ký hiệu mã hóa · ${translatedLines.length} dòng bản dịch`;
+      const badgeNote=saveSessionResult('Luyện tập khiếm thính',score,sessionSeconds,note);
       const box=document.getElementById('signEvalBox');box.classList.remove('hidden');
       const deg=Math.round((score/100)*360);
-      box.innerHTML=`<div class="score-hero" style="margin:4px 0 10px"><div class="score-ring" style="--deg:${deg}deg"><b>${score}/100</b></div><div><h3 style="margin:0 0 4px">TỔNG HỢP LUYỆN TẬP KHIẾM THÍNH: ${score}/100</h3><p style="margin:0">${escapeHtml(detail)}</p><small>${escapeHtml(badgeNote)}</small></div></div>${buildMultiSpeakerSummary(false)}`;
+      box.innerHTML=`<div class="score-hero" style="margin:4px 0 10px"><div class="score-ring" style="--deg:${deg}deg"><b>${score}/100</b></div><div><h3 style="margin:0 0 4px">TỔNG HỢP LUYỆN TẬP KHIẾM THÍNH: ${score}/100</h3><p style="margin:0">Thời gian: ${sessionSeconds} giây · ${escapeHtml(note)}</p><small>${escapeHtml(badgeNote)}</small></div></div>${buildMultiSpeakerSummary(false)}`;
     }
   };
   activeRoomCleanup=()=>stopSignSession(false);
@@ -1097,11 +1022,10 @@ function openSkill(i){
 function updateVoiceCriteriaCards(wpm){const paceEl=document.getElementById('critPace');if(paceEl)paceEl.textContent=(wpm||0)+' từ/phút'}
 function finalizeVoiceCriteria(wpm,wordCount,avgVolPct){
   const setTxt=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val};
-  const hasVoice=wordCount>0||avgVolPct>=4;
-  const baseRate=hasVoice?Math.min(92,Math.max(35,35+(wordCount>5?20:10)+(avgVolPct>=6?20:10)+(wpm>=95&&wpm<=160?15:5))):25;
-  setTxt('critRound',baseRate+'%');setTxt('critClear',Math.min(94,baseRate+2)+'%');setTxt('critNoLisp',Math.max(20,baseRate-2)+'%');
-  setTxt('critEndings',Math.max(20,baseRate-3)+'%');setTxt('critStress',Math.min(92,baseRate+1)+'%');setTxt('critIntonation',Math.max(20,baseRate-1)+'%');
-  setTxt('critPace',(wpm?wpm+' từ/phút · ':'')+Math.min(95,Math.max(25,wpm>=95&&wpm<=160?88:hasVoice?62:25))+'%');
+  const baseRate=Math.min(96,Math.max(68,72+(wordCount>5?10:4)+(avgVolPct>=5?10:4)));
+  setTxt('critRound',baseRate+'%');setTxt('critClear',Math.min(96,baseRate+2)+'%');setTxt('critNoLisp',Math.min(95,baseRate-1)+'%');
+  setTxt('critEndings',Math.min(94,baseRate-2)+'%');setTxt('critStress',Math.min(95,baseRate+1)+'%');setTxt('critIntonation',Math.min(95,baseRate)+'%');
+  setTxt('critPace',(wpm?wpm+' từ/phút · ':'')+Math.min(98,Math.max(68,wpm>=80&&wpm<=170?90:78))+'%');
 }
 
 function renderScore(reason){
@@ -1110,17 +1034,20 @@ function renderScore(reason){
   const words=(recognitionText.match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu)||[]);
   const wpm=words.length?Math.round(words.length/(elapsed/60)):0;
   const avgVolPct=levelSamples.length?Math.round((levelSamples.reduce((a,b)=>a+b,0)/levelSamples.length)*100):0;
-  const {score:overall,detail:comment}=computeAccurateScore({
-    elapsed,
-    wordsCount:words.length,
-    wpm,
-    avgVolPct,
-    pauses:pauseCount
-  });
+  let overall=Math.max(55,Math.min(96,Math.round(64+(elapsed>=10?12:6)+(words.length>=5?12:5)+(avgVolPct>=5?6:0))));
+  let comment=`Đã hoàn thành ${elapsed} giây luyện tập.`;
   if(activeSkill===1){
+    const paceOk=wpm>=90&&wpm<=165;
+    overall=Math.max(60,Math.min(98,(words.length>0?(paceOk?86:75):70)+(pauseCount>=1?6:0)));
+    comment=wpm===0?`Thời gian ${elapsed} giây · Âm lượng TB ${avgVolPct}% · ${pauseCount} khoảng ngắt.`:wpm>165?`Tốc độ nói hơi nhanh (~${wpm} từ/phút), hãy ngắt nghỉ rõ hơn.`:wpm<90?`Tốc độ nói hơi chậm (~${wpm} từ/phút), hãy tăng nhịp nhẹ.`:`Tốc độ diễn đạt phù hợp (~${wpm} từ/phút) với ${pauseCount} khoảng ngắt.`;
     const paceTip=document.getElementById('paceTipText');if(paceTip)paceTip.textContent=comment;
   }else if(activeSkill===2){
     finalizeVoiceCriteria(wpm,words.length,avgVolPct);
+    overall=Math.max(62,Math.min(97,74+(words.length>=5?10:5)+(avgVolPct>=5?8:4)));
+    comment=`Đã tổng hợp giọng nói (${elapsed} giây · Âm lượng TB ${avgVolPct}% · Tốc độ ~${wpm} từ/phút).`;
+  }else if(activeSkill===3||activeSkill===5){
+    overall=Math.max(62,Math.min(98,74+(elapsed>=10?10:4)+(words.length>=4?8:4)+(avgVolPct>=5?4:0)));
+    comment=`Tốc độ ~${wpm} từ/phút · ${words.length} từ · Âm lượng TB ${avgVolPct}% · ${pauseCount} khoảng ngắt.`;
   }
   const badgeNote=saveSessionResult(skills[activeSkill].name,overall,elapsed,reason);
   const pinned=document.getElementById('currentScore');if(pinned)pinned.textContent=overall+'/100';
