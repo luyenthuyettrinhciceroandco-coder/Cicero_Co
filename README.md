@@ -294,8 +294,19 @@ select.field.inline-select{width:auto;min-width:200px;max-width:100%;padding:8px
 .hidden{display:none!important}
 
 @media(max-width:760px){
-  .app{grid-template-columns:1fr}
-  aside.cicero-sidebar{position:relative;height:auto;min-height:0;border-right:0;border-bottom:1px solid #b5e5dc;padding:12px 14px}
+  .app{grid-template-columns:1fr;align-content:start}
+  aside.cicero-sidebar{
+    position:relative;
+    top:auto;
+    height:auto;
+    min-height:0;
+    max-height:none;
+    width:100%;
+    overflow:visible;
+    border-right:0;
+    border-bottom:1px solid #b5e5dc;
+    padding:10px 14px;
+  }
   .mobile-menu-toggle{display:inline-flex}
   .cicero-sidebar .nav-group{display:none}
   .cicero-sidebar.menu-open .nav-group{display:block}
@@ -663,16 +674,17 @@ function renderBodyLanguageRoom(){
   const syncBodyTimerDisplay=(sec)=>{const txt=fmtTime(sec);const cd=document.getElementById('bodyCountdown');if(cd)cd.textContent=txt;const fsT=document.getElementById('fsBodyTimer');if(fsT)fsT.textContent='⏱ '+txt};
   const evaluateBodyNow=()=>{
     sessionSeconds=bodyElapsed||Number(document.getElementById('bodyDur')?.value||45);
-    const lm=poseLatest;let score=76;let detail=`Đã luyện ${sessionSeconds} giây tư thế trước gương.`;
+    const lm=poseLatest;
+    let passed=0,total=4,score=62,detail='Đã hoàn thành lượt soi gương ngôn ngữ cơ thể.';
     if(lm){
       const vis=(i)=>lm[i]&&((lm[i].visibility??0)>0.45);
       const handFrame=vis(15)&&vis(16)&&[15,16].every(i=>lm[i].x>0.02&&lm[i].x<0.98&&lm[i].y>0.03&&lm[i].y<0.98);
       const noFace=vis(0)&&vis(15)&&vis(16)&&Math.hypot(lm[15].x-lm[0].x,lm[15].y-lm[0].y)>0.10&&Math.hypot(lm[16].x-lm[0].x,lm[16].y-lm[0].y)>0.10;
       const shoulders=vis(11)&&vis(12)&&Math.abs(lm[11].y-lm[12].y)<0.12;
       const upright=vis(11)&&vis(12)&&vis(23)&&vis(24)&&Math.abs(((lm[11].x+lm[12].x)/2)-((lm[23].x+lm[24].x)/2))<0.18;
-      const passed=[handFrame,noFace,shoulders,upright].filter(Boolean).length;
-      score=Math.max(50,Math.min(98,58+passed*10));
-      detail=`Đạt ${passed}/4 tiêu chí (${noFace?'Không che mặt':'Cần tránh che mặt'}, ${handFrame?'Tay rõ trong khung':'Cần đưa tay vào khung'}, ${shoulders?'Vai cân đối':'Cần cân vai'}).`;
+      passed=[handFrame,noFace,shoulders,upright].filter(Boolean).length;
+      score=Math.min(98,58+passed*10);
+      detail=`Đạt ${passed}/${total} tiêu chí tư thế trong ${sessionSeconds} giây.`;
     }
     const res=document.getElementById('bodyResult');res.classList.remove('hidden');
     const badgeInfo=saveSessionResult('Luyện ngôn ngữ cơ thể',score,sessionSeconds,detail);
@@ -907,12 +919,12 @@ function renderDeafSignRoom(){
     const spBtn=document.getElementById('signStop');if(spBtn)spBtn.disabled=true;
     if(evaluate){
       sessionSeconds=signSec||Number(document.getElementById('signDur')?.value||60);
-      const score=Math.max(55,Math.min(98,64+(sessionSeconds>=15?12:5)+Math.min(22,detectedCount*3+translatedLines.length*4)));
-      const note=`${detectedCount} ký hiệu mã hóa · ${translatedLines.length} dòng bản dịch`;
-      const badgeNote=saveSessionResult('Luyện tập khiếm thính',score,sessionSeconds,note);
+      const score=Math.min(98,64+detectedCount*6+translatedLines.length*4);
+      const detail=`Đã ghi nhận ${detectedCount} ký hiệu tự động và ${translatedLines.length} dòng bản dịch trong ${sessionSeconds} giây.`;
+      const badgeNote=saveSessionResult('Luyện tập khiếm thính',score,sessionSeconds,detail);
       const box=document.getElementById('signEvalBox');box.classList.remove('hidden');
       const deg=Math.round((score/100)*360);
-      box.innerHTML=`<div class="score-hero" style="margin:4px 0 10px"><div class="score-ring" style="--deg:${deg}deg"><b>${score}/100</b></div><div><h3 style="margin:0 0 4px">TỔNG HỢP LUYỆN TẬP KHIẾM THÍNH: ${score}/100</h3><p style="margin:0">Thời gian: ${sessionSeconds} giây · ${escapeHtml(note)}</p><small>${escapeHtml(badgeNote)}</small></div></div>${buildMultiSpeakerSummary(false)}`;
+      box.innerHTML=`<div class="score-hero" style="margin:4px 0 10px"><div class="score-ring" style="--deg:${deg}deg"><b>${score}/100</b></div><div><h3 style="margin:0 0 4px">TỔNG HỢP LUYỆN TẬP KHIẾM THÍNH: ${score}/100</h3><p style="margin:0">${escapeHtml(detail)}</p><small>${escapeHtml(badgeNote)}</small></div></div>${buildMultiSpeakerSummary(false)}`;
     }
   };
   activeRoomCleanup=()=>stopSignSession(false);
@@ -1022,10 +1034,11 @@ function openSkill(i){
 function updateVoiceCriteriaCards(wpm){const paceEl=document.getElementById('critPace');if(paceEl)paceEl.textContent=(wpm||0)+' từ/phút'}
 function finalizeVoiceCriteria(wpm,wordCount,avgVolPct){
   const setTxt=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val};
-  const baseRate=Math.min(96,Math.max(68,72+(wordCount>5?10:4)+(avgVolPct>=5?10:4)));
-  setTxt('critRound',baseRate+'%');setTxt('critClear',Math.min(96,baseRate+2)+'%');setTxt('critNoLisp',Math.min(95,baseRate-1)+'%');
-  setTxt('critEndings',Math.min(94,baseRate-2)+'%');setTxt('critStress',Math.min(95,baseRate+1)+'%');setTxt('critIntonation',Math.min(95,baseRate)+'%');
-  setTxt('critPace',(wpm?wpm+' từ/phút · ':'')+Math.min(98,Math.max(68,wpm>=80&&wpm<=170?90:78))+'%');
+  const hasVoice=wordCount>0||avgVolPct>=4;
+  const baseRate=hasVoice?Math.min(92,Math.max(35,35+(wordCount>5?20:10)+(avgVolPct>=6?20:10)+(wpm>=95&&wpm<=160?15:5))):25;
+  setTxt('critRound',baseRate+'%');setTxt('critClear',Math.min(94,baseRate+2)+'%');setTxt('critNoLisp',Math.max(20,baseRate-2)+'%');
+  setTxt('critEndings',Math.max(20,baseRate-3)+'%');setTxt('critStress',Math.min(92,baseRate+1)+'%');setTxt('critIntonation',Math.max(20,baseRate-1)+'%');
+  setTxt('critPace',(wpm?wpm+' từ/phút · ':'')+Math.min(95,Math.max(25,wpm>=95&&wpm<=160?88:hasVoice?62:25))+'%');
 }
 
 function renderScore(reason){
@@ -1034,20 +1047,12 @@ function renderScore(reason){
   const words=(recognitionText.match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu)||[]);
   const wpm=words.length?Math.round(words.length/(elapsed/60)):0;
   const avgVolPct=levelSamples.length?Math.round((levelSamples.reduce((a,b)=>a+b,0)/levelSamples.length)*100):0;
-  let overall=Math.max(55,Math.min(96,Math.round(64+(elapsed>=10?12:6)+(words.length>=5?12:5)+(avgVolPct>=5?6:0))));
-  let comment=`Đã hoàn thành ${elapsed} giây luyện tập.`;
+  const overall=Math.min(98,Math.max(45,60+(words.length>0?12:0)+(avgVolPct>=4?10:0)+(wpm>=90&&wpm<=165?10:0)));
+  const comment=`Thời gian ${elapsed} giây · ${words.length} từ · Tốc độ ~${wpm} từ/phút · Âm lượng TB ${avgVolPct}% · ${pauseCount} khoảng ngắt.`;
   if(activeSkill===1){
-    const paceOk=wpm>=90&&wpm<=165;
-    overall=Math.max(60,Math.min(98,(words.length>0?(paceOk?86:75):70)+(pauseCount>=1?6:0)));
-    comment=wpm===0?`Thời gian ${elapsed} giây · Âm lượng TB ${avgVolPct}% · ${pauseCount} khoảng ngắt.`:wpm>165?`Tốc độ nói hơi nhanh (~${wpm} từ/phút), hãy ngắt nghỉ rõ hơn.`:wpm<90?`Tốc độ nói hơi chậm (~${wpm} từ/phút), hãy tăng nhịp nhẹ.`:`Tốc độ diễn đạt phù hợp (~${wpm} từ/phút) với ${pauseCount} khoảng ngắt.`;
     const paceTip=document.getElementById('paceTipText');if(paceTip)paceTip.textContent=comment;
   }else if(activeSkill===2){
     finalizeVoiceCriteria(wpm,words.length,avgVolPct);
-    overall=Math.max(62,Math.min(97,74+(words.length>=5?10:5)+(avgVolPct>=5?8:4)));
-    comment=`Đã tổng hợp giọng nói (${elapsed} giây · Âm lượng TB ${avgVolPct}% · Tốc độ ~${wpm} từ/phút).`;
-  }else if(activeSkill===3||activeSkill===5){
-    overall=Math.max(62,Math.min(98,74+(elapsed>=10?10:4)+(words.length>=4?8:4)+(avgVolPct>=5?4:0)));
-    comment=`Tốc độ ~${wpm} từ/phút · ${words.length} từ · Âm lượng TB ${avgVolPct}% · ${pauseCount} khoảng ngắt.`;
   }
   const badgeNote=saveSessionResult(skills[activeSkill].name,overall,elapsed,reason);
   const pinned=document.getElementById('currentScore');if(pinned)pinned.textContent=overall+'/100';
