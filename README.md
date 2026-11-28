@@ -553,9 +553,9 @@ function cleanupPractice(){
   if(audioCtx){try{audioCtx.close()}catch(e){} audioCtx=null}
   analyser=null;
   const video=document.getElementById('cam');if(video){video.srcObject=null;video.classList.add('hidden')}
-  const placeholder=document.getElementById('cameraPlaceholder');if(placeholder)placeholder.classList.remove('hidden')}
+  const placeholder=document.getElementById('cameraPlaceholder');if(placeholder)placeholder.classList.remove('hidden');
   const btn=document.getElementById('cameraBtn');if(btn){btn.textContent='Bắt đầu buổi luyện';btn.disabled=false}
-  const pill=document.getElementById('livePill');if(pill)pill.classList.add('hidden')}
+  const pill=document.getElementById('livePill');if(pill)pill.classList.add('hidden');
 }
 
 function home(){
@@ -684,7 +684,7 @@ function renderBodyLanguageRoom(){
     poseLoop=false;exitFullScreenMode(frame);
     if(streamLocal){streamLocal.getTracks().forEach(t=>t.stop());streamLocal=null}
     const v=document.getElementById('bodyCam');if(v){v.srcObject=null;v.classList.add('hidden')}
-    const ph=document.getElementById('bodyCamPlaceholder');if(ph)ph.classList.remove('hidden')}
+    const ph=document.getElementById('bodyCamPlaceholder');if(ph)ph.classList.remove('hidden');
     const stBtn=document.getElementById('bodyCamStart');if(stBtn)stBtn.disabled=false;
     const spBtn=document.getElementById('bodyCamStop');if(spBtn)spBtn.disabled=true;
     if(autoEvaluate)evaluateBodyNow();
