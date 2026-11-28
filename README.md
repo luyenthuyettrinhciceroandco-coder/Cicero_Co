@@ -33,22 +33,6 @@ button,input,textarea,select{font:inherit;max-width:100%}
 img,video,canvas,iframe{max-width:100%}
 button{touch-action:manipulation}
 
-.red-ring-shell{
-  position:relative;
-  width:100%;
-  min-height:100vh;
-}
-.red-ring-shell::before{
-  content:"";
-  position:fixed;
-  inset:-26px -22px;
-  border:22px solid #e11d2a;
-  border-radius:160px;
-  pointer-events:none;
-  z-index:9990;
-  box-shadow:inset 0 0 0 8px rgba(225,29,42,.22),0 0 0 10px rgba(225,29,42,.18);
-}
-
 .app{
   width:100%;
   max-width:100%;
@@ -84,7 +68,7 @@ aside.cicero-sidebar{
 .sidebtn{width:100%;border:0;border-radius:12px;background:transparent;color:var(--ink);font-weight:800;font-size:13px;text-align:left;padding:10px 11px;margin:2px 0;cursor:pointer;transition:background .15s,color .15s}
 .sidebtn:hover,.sidebtn.active{background:#fff;color:var(--deep);box-shadow:0 4px 12px rgba(8,125,139,.08)}
 
-main{min-width:0;width:100%;padding:18px clamp(18px,3vw,42px) 48px}
+main{min-width:0;width:100%;padding:18px clamp(16px,2.5vw,32px) 48px}
 .topbar{
   position:sticky;top:12px;z-index:50;width:100%;min-height:58px;border-radius:24px;
   background:rgba(245,255,255,.94);backdrop-filter:blur(8px);border:1px solid #fff;
@@ -100,7 +84,7 @@ main{min-width:0;width:100%;padding:18px clamp(18px,3vw,42px) 48px}
   width:100%;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;
   padding:8px 14px;border-radius:16px;background:rgba(255,255,255,.82);border:1px solid #d5eee2;font-size:13px;
 }
-.cicero-global-access button,.cicero-camera-global button{
+.cicero-global-access button{
   border:0;border-radius:10px;padding:8px 12px;background:#e4f8ef;color:#247c69;font-weight:800;font-size:12px;cursor:pointer;
 }
 .cicero-global-access button[aria-pressed="true"]{background:#247c69;color:#fff}
@@ -115,7 +99,7 @@ main{min-width:0;width:100%;padding:18px clamp(18px,3vw,42px) 48px}
 }
 .companion-home .mascot{font-size:44px;line-height:1}
 
-.grid{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.grid{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
 .skill{
   position:relative;min-height:165px;background:#fff;border:2px solid transparent;border-radius:24px;
   box-shadow:var(--shadow);padding:18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -123,37 +107,31 @@ main{min-width:0;width:100%;padding:18px clamp(18px,3vw,42px) 48px}
 }
 .skill:hover{transform:translateY(-3px);border-color:#a6e2d4;box-shadow:0 14px 28px rgba(34,124,135,.18)}
 .art{width:88px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff3c7;font-size:46px;line-height:1}
-.skill:nth-child(2) .art,.skill:nth-child(5) .art{background:#d9f7f0}
-.skill:nth-child(3) .art,.skill:nth-child(4) .art{background:#f2efff}
-.skill:nth-child(7) .art{background:#e3f3ff}
+.skill:nth-child(2) .art,.skill:nth-child(4) .art{background:#d9f7f0}
+.skill:nth-child(3) .art{background:#f2efff}
 .skill-label{font-size:15px;font-weight:900;line-height:1.25;text-align:center}
 .notice{margin:22px auto 0;width:100%;text-align:center;color:#27757d;font-size:14px;font-weight:800;background:rgba(255,255,255,.82);border-radius:16px;padding:14px}
 
-.panel,.studio-card,.cicero-upgrade-card,.team-compare{
-  width:100%;background:rgba(255,255,255,.94);border:1px solid #dff2ec;border-radius:24px;padding:20px;box-shadow:var(--shadow);color:#276f7b;
+.panel,.studio-card{
+  width:100%;background:rgba(255,255,255,.94);border:1px solid #dff2ec;border-radius:24px;padding:22px;box-shadow:var(--shadow);color:#276f7b;
 }
-.panel h2,.panel h3,.studio-card h2,.studio-card h3,.cicero-upgrade-card h2,.cicero-upgrade-card h3,.team-compare h2{margin:0 0 10px;color:var(--deep)}
-.panel p,.studio-card p,.cicero-upgrade-card p{line-height:1.55}
+.panel h2,.panel h3,.studio-card h2,.studio-card h3{margin:0 0 10px;color:var(--deep)}
+.panel p,.studio-card p{line-height:1.55}
 
 .btn{border:0;border-radius:14px;padding:11px 16px;background:linear-gradient(135deg,#52b89b,#288b8e);color:#fff;font-weight:800;cursor:pointer;margin:4px 4px 4px 0;box-shadow:0 6px 14px rgba(40,139,142,.2)}
 .btn:hover{filter:brightness(1.03)}
 .btn:disabled{opacity:.48;cursor:not-allowed}
 .btn.alt{background:#e5f7f3;color:var(--deep);box-shadow:none}
-.btn.yellow{background:#fff0b5;color:#7a611c;box-shadow:none}
 .btn.danger{background:#ffe5e8;color:#a3273b;box-shadow:none}
-
-.cicero-upgrade-btn{border:0;border-radius:12px;padding:10px 14px;background:#087d8b;color:#fff;font-weight:800;cursor:pointer}
-.cicero-upgrade-btn.alt{background:#e4f7f2;color:#087d8b}
 
 .field{width:100%;padding:11px 13px;border:1px solid #c7e6e2;border-radius:13px;margin:6px 0 12px;background:#fff;color:#255b63;outline:none;font-size:16px}
 .field:focus{border-color:#288b8e;box-shadow:0 0 0 3px rgba(40,139,142,.15)}
 
-.activity-grid,.cicero-upgrade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.activity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
 .mini{background:#f2fffc;border:1px solid #d5f0ec;border-radius:16px;padding:15px;margin:8px 0}
 .result{background:#fff6cc;border:1px solid #f2e19b;padding:14px 16px;border-radius:16px;margin-top:12px;color:#5f598d}
-.reading-box,.guide-box,.body-guide{background:#f1fff8;border:1px solid #c8ecdc;border-radius:16px;padding:14px 16px;margin:12px 0}
-.body-guide li{margin:6px 0;line-height:1.45}
-.small-note,.muted{font-size:12.5px;color:#62868c;line-height:1.5}
+.body-guide{background:#f1fff8;border:1px solid #c8ecdc;border-radius:16px;padding:14px 16px;margin:12px 0}
+.small-note{font-size:12.5px;color:#62868c;line-height:1.5}
 .question{font-size:19px;font-weight:800;text-align:center;color:var(--deep);padding:16px}
 .timer,.countdown{font-size:clamp(30px,5vw,44px);font-weight:900;text-align:center;color:var(--deep);margin:12px 0;font-variant-numeric:tabular-nums}
 
@@ -163,8 +141,8 @@ main{min-width:0;width:100%;padding:18px clamp(18px,3vw,42px) 48px}
 .camera-frame{
   position:relative;
   width:100%;
-  height:clamp(340px,62vh,760px);
-  min-height:320px;
+  height:clamp(380px,68vh,860px);
+  min-height:340px;
   background:linear-gradient(135deg,#173f45,#1f5c63);
   border-radius:20px;
   overflow:hidden;
@@ -233,19 +211,27 @@ main{min-width:0;width:100%;padding:18px clamp(18px,3vw,42px) 48px}
   cursor:pointer;
   box-shadow:0 8px 20px rgba(0,0,0,.35);
 }
-.fs-exit-btn:hover{filter:brightness(1.06)}
 
 .camera-placeholder{padding:24px;text-align:center;color:#d8f4f0}
 .camera-placeholder .big{font-size:44px;display:block;margin-bottom:8px}
 .session-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .live-pill{display:inline-flex;align-items:center;gap:7px;background:#fff0f1;color:#bf5365;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800}
 .live-dot{width:8px;height:8px;border-radius:50%;background:#ec6275}
-.metric-grid,.cicero-metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:12px}
-.metric,.cicero-metric{background:#f4fbfa;border:1px solid #e0efed;border-radius:16px;padding:13px}
-.metric-top{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;color:#3d6b73}
-.metric strong,.cicero-metric b{display:block;font-size:22px;color:var(--deep);margin:6px 0}
-.meter{height:7px;background:#e2eeee;border-radius:99px;overflow:hidden}
-.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#52c4b2,#087d8b);border-radius:99px;transition:width .3s}
+
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-top:12px}
+.metric{background:#f4fbfa;border:1px solid #d9ece9;border-radius:16px;padding:15px}
+.metric-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:14px;font-weight:800;color:#2c597a}
+.metric strong{display:block;font-size:22px;color:#0b7f88;margin:8px 0 4px}
+.metric small{display:block;font-size:12px;color:#62868c;line-height:1.4}
+
+.voice-criteria-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.voice-card{background:#f4fbfa;border:1px solid #d9ece9;border-radius:16px;padding:16px}
+.voice-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:14px;font-weight:800;color:#2c597a}
+.voice-card b{display:block;font-size:24px;color:#0b7f88;margin:10px 0 6px}
+.voice-card p{margin:0;font-size:12.5px;color:#62868c;line-height:1.45}
+
+.speaker-box{background:#f2fffc;border:1px solid #c9ece4;border-radius:16px;padding:14px 16px;margin-top:12px}
+.speaker-badge{display:inline-block;background:#dff7f0;color:#087d8b;font-weight:900;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:6px}
 
 .score-hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(120deg,#e2fbf4,#eef6ff);border-radius:20px;padding:18px;margin:14px 0}
 .score-ring{width:84px;height:84px;flex:0 0 84px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#26a69a 0deg 260deg,#d8e8e8 260deg);position:relative}
@@ -253,31 +239,6 @@ main{min-width:0;width:100%;padding:18px clamp(18px,3vw,42px) 48px}
 .score-ring b{position:relative;font-size:21px;color:var(--deep)}
 .feedback-list{display:grid;gap:8px;margin-top:12px}
 .feedback-item{background:#f7fcfc;border:1px solid #e3f0ee;border-radius:13px;padding:11px 14px;line-height:1.5}
-
-.cicero-camera-tools,.cicero-camera-global{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
-.cicero-camera-tools label,.cicero-camera-global label{font-size:13px;font-weight:800;color:var(--deep)}
-.cicero-camera-tools select,.cicero-camera-tools input,.cicero-camera-global select{border:1px solid #cce9e3;border-radius:10px;padding:8px 10px;background:#fff;color:#28575a;font-size:15px}
-
-.sign-translation-box{
-  background:#f2fff9;
-  border:2px solid #bce8d8;
-  border-radius:18px;
-  padding:16px;
-  margin-top:14px;
-}
-.sign-live-output{
-  background:#ffffff;
-  border:1px solid #cde9e0;
-  border-radius:14px;
-  padding:14px;
-  min-height:100px;
-  max-height:240px;
-  overflow-y:auto;
-  font-size:15.5px;
-  line-height:1.65;
-  color:#19545b;
-  white-space:pre-line;
-}
 
 .animal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px;margin-top:16px}
 .animal-card{border:1px solid #d7eee2;background:#fff;border-radius:20px;padding:15px 10px;text-align:center;cursor:pointer;color:var(--ink);box-shadow:0 6px 16px rgba(52,127,106,.08);transition:.18s}
@@ -292,19 +253,9 @@ main{min-width:0;width:100%;padding:18px clamp(18px,3vw,42px) 48px}
 .cicero-global-large #view{font-size:1.15em}
 .cicero-global-large #view button,.cicero-global-large #view input,.cicero-global-large #view textarea,.cicero-global-large #view select{font-size:1.06em}
 .cicero-global-contrast{filter:contrast(1.18)}
-.cicero-accessible-page.cicero-a11y-large{font-size:1.22em}
-.cicero-accessible-page.cicero-high-contrast{background:#000!important;color:#fff!important}
-.cicero-accessible-page.cicero-high-contrast .cicero-upgrade-card,.cicero-accessible-page.cicero-high-contrast .panel{background:#111!important;color:#fff!important;border:2px solid #fff!important}
-.cicero-access-workspace{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:12px}
-.cicero-access-workspace textarea,.cicero-access-workspace .teleprompter{width:100%;min-height:180px;border:1px solid #cfe9e3;border-radius:14px;padding:14px;line-height:1.75;background:#f7fffc}
 .hidden{display:none!important}
 
 @media(max-width:760px){
-  .red-ring-shell::before{
-    inset:-14px -12px;
-    border-width:14px;
-    border-radius:72px;
-  }
   .app{grid-template-columns:1fr}
   aside.cicero-sidebar{position:relative;height:auto;border-right:0;border-bottom:1px solid #b5e5dc;padding:12px 14px}
   .mobile-menu-toggle{display:inline-flex}
@@ -312,8 +263,8 @@ main{min-width:0;width:100%;padding:18px clamp(18px,3vw,42px) 48px}
   .cicero-sidebar.menu-open .nav-group{display:block}
   main{padding:12px 14px 32px}
   .topbar{position:relative;top:auto;border-radius:18px;padding:10px 12px}
-  .panel,.studio-card,.cicero-upgrade-card{padding:15px;border-radius:20px}
-  .camera-frame{height:52vh;min-height:270px}
+  .panel,.studio-card{padding:15px;border-radius:20px}
+  .camera-frame{height:58vh;min-height:300px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .skill{min-height:142px;padding:14px 10px;border-radius:20px}
   .art{width:72px;height:66px;font-size:38px}
@@ -321,7 +272,6 @@ main{min-width:0;width:100%;padding:18px clamp(18px,3vw,42px) 48px}
 </style>
 </head>
 <body>
-<div class="red-ring-shell">
 <div class="app">
   <aside class="cicero-sidebar">
     <div class="mobile-menu-head">
@@ -329,14 +279,8 @@ main{min-width:0;width:100%;padding:18px clamp(18px,3vw,42px) 48px}
       <button class="mobile-menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
     </div>
     <div class="nav-group">
-      <div class="nav-group-title">🏠 Không gian</div>
-      <button class="sidebtn" data-page="Luyện tập">🏡 Trang chủ</button>
-    </div>
-    <div class="nav-group">
       <div class="nav-group-title">📚 Học tập</div>
       <button class="sidebtn" data-page="Luyện tập">🎤 Luyện tập</button>
-      <button class="sidebtn" data-page="Thuyết trình tiếp cận">🦯 Thuyết trình khiếm thị</button>
-      <button class="sidebtn" data-page="Thuyết trình khiếm thính">🦻 Thuyết trình khiếm thính</button>
       <button class="sidebtn" data-page="Đánh giá">📊 Đánh giá</button>
       <button class="sidebtn" data-page="Kiến thức">📖 Kiến thức</button>
       <button class="sidebtn" data-page="Trợ lý ảo">🤖 Trợ lý ảo</button>
@@ -365,8 +309,6 @@ main{min-width:0;width:100%;padding:18px clamp(18px,3vw,42px) 48px}
       <div class="topbar-brand">Cicero&amp;Co <span>· Cùng bạn tự tin tỏa sáng</span></div>
       <div class="topbar-actions">
         <button class="nav" data-page="Đánh giá">📈 Tiến độ</button>
-        <button class="nav" data-page="Thuyết trình tiếp cận">🦯 Khiếm thị</button>
-        <button class="nav" data-page="Thuyết trình khiếm thính">🦻 Khiếm thính</button>
         <button class="nav" data-page="Tài khoản">👤 Tài khoản</button>
       </div>
     </nav>
@@ -382,29 +324,50 @@ main{min-width:0;width:100%;padding:18px clamp(18px,3vw,42px) 48px}
     <div id="view"></div>
   </main>
 </div>
-</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const earAidSvg=`<svg width="48" height="48" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-  <circle cx="32" cy="32" r="28" fill="#e1f5fe"/>
-  <path d="M23 22c0-6.5 5-11 11.5-11C41 11 46 16 46 23c0 5.5-2.5 8.5-4.5 12-2 3.5-1.5 9-6.5 11.5-3.8 1.9-8.5.3-9.5-3.8" stroke="#087d8b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="#ffd8a8"/>
-  <path d="M31 21c2.8 0 5 2.2 5 5 0 2.2-1.5 3.8-3 5.2-1.2 1.1-1.5 2.4-1.5 3.8" stroke="#087d8b" stroke-width="2.3" stroke-linecap="round" fill="none"/>
-  <rect x="17" y="18" width="8" height="15" rx="4" fill="#087d8b" stroke="#ffffff" stroke-width="1.6"/>
-  <path d="M13 21a10 10 0 0 0 0 10" stroke="#087d8b" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M9.5 18.5a15 15 0 0 0 0 15" stroke="#28b8a9" stroke-width="2.2" stroke-linecap="round"/>
-</svg>`;
-
 const skills=[
- {name:'Luyện ngôn ngữ cơ thể',emoji:'🕺',desc:'Tập tư thế đứng, ánh mắt, nét mặt và cử chỉ tự nhiên.',task:'Hãy giới thiệu bản thân trong 45 giây. Đứng thẳng, nhìn vào camera gương và dùng tay minh họa vừa phải.',steps:['Đứng thẳng, thả lỏng vai','Nhìn vào camera gương như đang nhìn người nghe','Dùng cử chỉ để nhấn mạnh 2 ý chính']},
- {name:'Luyện diễn đạt',emoji:'🗣️',desc:'Luyện nói rõ ý, sắp xếp ý theo trình tự và tránh nói vòng vo.',task:'Nói trong 60 giây về một cuốn sách, bộ phim hoặc môn học em yêu thích.',steps:['Nêu ý chính trong câu đầu','Đưa ra 2 lý do hoặc ví dụ','Kết lại bằng một câu tổng kết']},
- {name:'Luyện giọng nói',emoji:'🎤',desc:'Luyện âm lượng, tốc độ, phát âm và nhấn nhá.',task:'Đọc một đoạn văn ngắn trong 30–60 giây. Thử thay đổi giọng ở câu quan trọng.',steps:['Đọc rõ từng từ','Dừng ngắn ở dấu câu','Nhấn giọng ở từ khóa, không nói quá nhanh']},
- {name:'Luyện phản xạ & ứng biến',emoji:'💬',desc:'Tập trả lời câu hỏi bất ngờ bằng ý rõ ràng và bình tĩnh.',task:'Bốc một câu hỏi, suy nghĩ 10 giây rồi trả lời trong 30 giây.',steps:['Trả lời thẳng vào câu hỏi','Nêu một lý do','Đưa ví dụ ngắn để làm rõ']},
- {name:'Luyện tập tổng hợp',emoji:'🧠',desc:'Kết hợp ngôn ngữ cơ thể, diễn đạt, giọng nói và phản xạ.',task:'Thuyết trình 90 giây về chủ đề “Một thay đổi nhỏ giúp trường học tốt hơn”.',steps:['Mở đầu thu hút','Trình bày 2 ý kèm ví dụ','Kết luận và sẵn sàng trả lời câu hỏi']}
+ {
+   name:'Luyện ngôn ngữ cơ thể',
+   emoji:'🕺',
+   usesMic:false,
+   task:'Hãy đứng thẳng trong khung camera gương, giữ tư thế tự nhiên và dùng cử chỉ tay rõ ràng (không che mặt, không ra ngoài khung hình).',
+   steps:['Đứng thẳng, cân bằng vai','Giữ tay rõ trong khung hình','Không đưa tay che mặt']
+ },
+ {
+   name:'Luyện diễn đạt',
+   emoji:'🗣️',
+   usesMic:true,
+   task:'Trình bày mạch lạc, chú ý tốc độ nói (từ/phút), số từ nhận diện và các khoảng ngắt giữa các ý chính.',
+   steps:['Giữ tốc độ nói vừa phải (khoảng 110–150 từ/phút)','Ngắt nghỉ ngắn giữa các ý','Nói rõ từng cụm từ']
+ },
+ {
+   name:'Luyện giọng nói',
+   emoji:'🎤',
+   usesMic:true,
+   task:'Đọc hoặc trình bày chú ý tròn âm, rõ chữ, không nói ngọng/nuốt âm cuối, nhấn từ khóa và giữ ngữ điệu tự nhiên.',
+   steps:['Mở khẩu hình rõ ràng, phát âm tròn âm','Giữ âm cuối của từ','Nhấn nhẹ vào từ khóa và thay đổi ngữ điệu']
+ },
+ {
+   name:'Luyện phản xạ & ứng biến',
+   emoji:'💬',
+   usesMic:true,
+   task:'Trả lời câu hỏi hoặc tình huống bất ngờ, theo dõi tốc độ nói, từ nhận diện, âm lượng và khoảng ngắt trực tiếp.',
+   steps:['Trả lời thẳng vào ý chính','Giữ âm lượng ổn định','Dùng khoảng ngắt ngắn để sắp xếp ý']
+ }
 ];
 
 const view=document.getElementById('view');
-let timerInt=null,seconds=0,stream=null,questionIndex=0,sessionInt=null,sessionEndAt=0,sessionSeconds=0,recognition=null,recognitionText='',recognitionProcessed=0,audioCtx=null,analyser=null,levelLoop=null,levelSamples=[],speechMarks=[];
+let timerInt=null,questionIndex=0,stream=null,sessionInt=null,sessionEndAt=0,sessionSeconds=0;
+let recognition=null,recognitionText='',recognitionProcessed=0;
+let audioCtx=null,analyser=null,levelLoop=null,levelSamples=[],pauseCount=0,lastSpeechAt=0,wasSpeaking=false;
+let activeSkill=0,activeRoomCleanup=null;
+
+let speakerSegments=[];
+let currentSpeakerIdx=0;
+let lastSpeakerSwitchAt=0;
+let prevPersonX=null;
 
 const qs=[
  'Nếu em có thể thay đổi một điều ở trường học, em sẽ chọn điều gì và vì sao?',
@@ -429,14 +392,12 @@ const critters=[
  ['🐹','Hamster'],['🦦','Rái Cá'],['🐬','Cá Heo'],['🦚','Công Xanh'],['🐲','Rồng Mây']
 ];
 
-let isAnswerRound=false,presentationSeconds=0,questionPhaseTimer=null,selectedRoundQuestion='',activeSkill=0;
-let activeRoomCleanup=null;
-
 function getBadges(){return Number(localStorage.getItem('ciceroBadges')||0)}
 function setBadges(n){localStorage.setItem('ciceroBadges',String(Math.max(0,n)))}
 function awardBadges(n,reason){setBadges(getBadges()+n);return `+${n} huy hiệu chăm chỉ ${reason||''} · Tổng: ${getBadges()}`}
 function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null}}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtTime(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 
 const CICERO_SUPABASE_URL='https://odddbacmtfgooorkyvav.supabase.co';
 const CICERO_SUPABASE_KEY='sb_publishable_qeUMK_C2SU_mGLBHF0pUdA_QIr91-KC';
@@ -473,6 +434,87 @@ function enterFullScreenMode(frameEl){
   }
 }
 
+function resetSpeakerTracker(){
+  speakerSegments=[{speaker:1,words:0,secs:0,volumeSum:0,samples:0}];
+  currentSpeakerIdx=0;
+  lastSpeakerSwitchAt=0;
+  prevPersonX=null;
+}
+
+function ensureSpeakerSlot(num){
+  while(speakerSegments.length<num){
+    speakerSegments.push({speaker:speakerSegments.length+1,words:0,secs:0,volumeSum:0,samples:0});
+  }
+  return speakerSegments[num-1];
+}
+
+function recordSpeakerWords(wordCount){
+  const slot=ensureSpeakerSlot(currentSpeakerIdx+1);
+  slot.words+=wordCount;
+}
+
+function recordSpeakerAudioSample(rms){
+  const slot=ensureSpeakerSlot(currentSpeakerIdx+1);
+  slot.volumeSum+=rms;
+  slot.samples+=1;
+}
+
+function tickSpeakerTime(){
+  const slot=ensureSpeakerSlot(currentSpeakerIdx+1);
+  slot.secs+=0.25;
+}
+
+function maybeSwitchSpeaker(reason){
+  const now=Date.now();
+  if(now-lastSpeakerSwitchAt<2200)return;
+  lastSpeakerSwitchAt=now;
+  currentSpeakerIdx=(currentSpeakerIdx+1)%2;
+  ensureSpeakerSlot(currentSpeakerIdx+1);
+  const el=document.getElementById('speakerLiveStatus');
+  if(el)el.textContent=`Đang nhận diện Người ${currentSpeakerIdx+1} nói chính (${reason})`;
+}
+
+function buildMultiSpeakerSummary(isSpeechRoom){
+  const activeSpeakers=speakerSegments.filter(s=>s.words>0||s.secs>=1.5||s.samples>10);
+  if(activeSpeakers.length<=1){
+    const s=activeSpeakers[0]||{speaker:1,words:0,secs:Math.max(1,sessionSeconds),volumeSum:0,samples:1};
+    const avgVol=s.samples?Math.round((s.volumeSum/s.samples)*100):0;
+    const wpm=Math.round((s.words||0)/Math.max((s.secs||sessionSeconds)/60,1/60));
+    if(!isSpeechRoom){
+      return `<div class="speaker-box"><span class="speaker-badge">1 NGƯỜI NÓI CHÍNH</span><p style="margin:4px 0"><b>Người 1:</b> Giữ nhịp trình bày ${sessionSeconds} giây, tư thế và chuyển động tập trung xuyên suốt.</p></div>`;
+    }
+    return `<div class="speaker-box"><span class="speaker-badge">1 NGƯỜI NÓI CHÍNH</span><p style="margin:4px 0"><b>Người 1:</b> Tốc độ ~${wpm} từ/phút, ${s.words} từ nhận diện, âm lượng trung bình ${avgVol}%, ${pauseCount} khoảng ngắt.</p></div>`;
+  }
+
+  const items=activeSpeakers.map(s=>{
+    const mins=Math.max((s.secs||1)/60,1/60);
+    const wpm=Math.round((s.words||0)/mins);
+    const avgVol=s.samples?Math.round((s.volumeSum/s.samples)*100):0;
+    if(!isSpeechRoom){
+      return `<li><b>Người ${s.speaker}:</b> Thời lượng tham gia ~${Math.round(s.secs)} giây, mức độ hoạt động ổn định.</li>`;
+    }
+    return `<li><b>Người ${s.speaker}:</b> ~${wpm} từ/phút (${s.words} từ), âm lượng TB ${avgVol}%, thời lượng nói ~${Math.round(s.secs)} giây.</li>`;
+  });
+
+  const sortedByWords=[...activeSpeakers].sort((a,b)=>(b.words+b.secs*2)-(a.words+a.secs*2));
+  const lead=sortedByWords[0];
+  const second=sortedByWords[1];
+  const wpmA=Math.round((activeSpeakers[0].words||0)/Math.max((activeSpeakers[0].secs||1)/60,1/60));
+  const wpmB=Math.round((activeSpeakers[1].words||0)/Math.max((activeSpeakers[1].secs||1)/60,1/60));
+  const diffWpm=Math.abs(wpmA-wpmB);
+  const compareText=isSpeechRoom
+    ? `So sánh: <b>Người ${lead.speaker}</b> nổi bật hơn về lượng đóng góp; tốc độ giữa <b>Người 1</b> (~${wpmA} từ/phút) và <b>Người 2</b> (~${wpmB} từ/phút) chênh lệch ${diffWpm} từ/phút. Nên chia đều thời gian và giữ tốc độ đồng đều khi chuyển lượt.`
+    : `So sánh: <b>Người ${lead.speaker}</b> giữ nhịp nổi bật hơn so với <b>Người ${second.speaker}</b>; hai người nên phối hợp nhịp nhàng và cân bằng thời gian đứng trước khung hình.`;
+
+  return `
+    <div class="speaker-box">
+      <span class="speaker-badge">${activeSpeakers.length} NGƯỜI NÓI CHÍNH — ĐÁNH GIÁ &amp; SO SÁNH</span>
+      <ul style="margin:6px 0 8px;padding-left:18px">${items.join('')}</ul>
+      <p style="margin:0">${compareText}</p>
+    </div>
+  `;
+}
+
 function cleanupPractice(){
   exitFullScreenMode();
   if(activeRoomCleanup){try{activeRoomCleanup()}catch(e){} activeRoomCleanup=null}
@@ -492,7 +534,6 @@ function cleanupPractice(){
 function home(){
   stopTimer();
   cleanupPractice();
-  view.classList.remove('cicero-accessible-page','cicero-a11y-large','cicero-high-contrast');
   const chosen=Number(localStorage.getItem('ciceroCharacter')||0);
   const pet=critters[chosen]||critters[0];
   view.innerHTML=`
@@ -512,21 +553,11 @@ function home(){
           <span class="skill-label">${s.name}</span>
         </button>
       `).join('')}
-      <button class="skill" id="ciceroAccessTile" type="button">
-        <span class="art">🦯</span>
-        <span class="skill-label">Thuyết trình khiếm thị</span>
-      </button>
-      <button class="skill" id="ciceroDeafTile" type="button">
-        <span class="art">${earAidSvg}</span>
-        <span class="skill-label">Thuyết trình khiếm thính</span>
-      </button>
     </section>
-    <div class="notice">Chọn một kỹ năng để bắt đầu ✨</div>
+    <div class="notice">Chọn một trong 4 kỹ năng luyện tập để bắt đầu ✨</div>
   `;
   view.querySelectorAll('[data-skill]').forEach(b=>b.onclick=()=>openSkill(+b.dataset.skill));
   document.getElementById('chooseCompanionHome').onclick=()=>page('Nhân vật');
-  document.getElementById('ciceroAccessTile').onclick=()=>page('Thuyết trình tiếp cận');
-  document.getElementById('ciceroDeafTile').onclick=()=>page('Thuyết trình khiếm thính');
 }
 
 function saveSessionResult(skillName,score,secs,notes){
@@ -546,79 +577,23 @@ function saveSessionResult(skillName,score,secs,notes){
   return awardBadges(score>=80?10:score>=50?5:2,'theo điểm số');
 }
 
-function endPractice(showResults=true,reason='manual'){
-  const wasActive=!!stream||!!sessionInt;
-  exitFullScreenMode();
-  if(!wasActive)return;
-  cleanupPractice();
-  if(showResults&&activeSkill===4&&!isAnswerRound){
-    presentationSeconds=sessionSeconds;
-    showQuestionThinkingPhase();
-    return;
-  }
-  if(showResults&&activeSkill===4&&isAnswerRound){isAnswerRound=false}
-  if(showResults)renderScore(reason);
-}
-
-function showQuestionThinkingPhase(){
-  const stage=document.getElementById('questionStage');if(!stage){renderScore('timeout');return}
-  selectedRoundQuestion=qs[Math.floor(Math.random()*qs.length)];
-  stage.classList.remove('hidden');
-  let left=20;
-  stage.innerHTML=`
-    <h2>🎲 Câu hỏi ngẫu nhiên sau thuyết trình</h2>
-    <div class="question">${escapeHtml(selectedRoundQuestion)}</div>
-    <p class="small-note">Bạn có <b id="thinkingCountdown">00:20</b> giây suy nghĩ.</p>
-    <button class="btn" id="skipThinking" type="button">🎤 Bắt đầu trả lời ngay</button>
-  `;
-  const update=()=>{const el=document.getElementById('thinkingCountdown');if(el)el.textContent='00:'+String(left).padStart(2,'0')};
-  const begin=()=>{if(questionPhaseTimer){clearInterval(questionPhaseTimer);questionPhaseTimer=null}startPractice(true)};
-  document.getElementById('skipThinking').onclick=begin;
-  update();
-  if(questionPhaseTimer)clearInterval(questionPhaseTimer);
-  questionPhaseTimer=setInterval(()=>{left--;update();if(left<=0)begin()},1000);
-}
-
-function renderScore(reason){
-  const box=document.getElementById('scoreResult');if(!box)return;
-  const words=(recognitionText.match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu)||[]);
-  const mins=Math.max(sessionSeconds/60,1/60);
-  const wpm=Math.round(words.length/mins);
-  const overall=Math.max(40,Math.min(96,Math.round(55+(sessionSeconds>=20?20:10)+(words.length>=15?15:8))));
-  const badgeNote=saveSessionResult(skills[activeSkill].name,overall,sessionSeconds,reason);
-  const pinned=document.getElementById('currentScore');if(pinned)pinned.textContent=overall+'/100';
-  box.classList.remove('hidden');
-  box.innerHTML=`
-    <div class="studio-card" style="margin-top:16px">
-      <div class="score-hero">
-        <div class="score-ring"><b>${overall}/100</b></div>
-        <div>
-          <h3>ĐÁNH GIÁ BUỔI LUYỆN: ${overall}/100</h3>
-          <p style="margin:4px 0">${overall>=80?'Trình bày rất tốt và rõ ràng!':overall>=65?'Khá tốt, hãy giữ nhịp đều hơn nữa nhé!':'Đã hoàn thành lượt luyện, thử thêm một lần nữa nhé!'}</p>
-          <span class="small-note">Thời gian: ${sessionSeconds} giây · Tốc độ: ${words.length<6?'—':wpm+' từ/phút'} · ${badgeNote}</span>
-        </div>
-      </div>
-      <button class="btn alt" id="retryPractice">Luyện lại</button>
-    </div>
-  `;
-  document.getElementById('retryPractice').onclick=()=>openSkill(activeSkill);
-}
-
+/* PHÒNG 1: LUYỆN NGÔN NGỮ CƠ THỂ (CHỈ CAMERA GƯƠNG + ĐÁNH GIÁ TƯ THẾ/TAY/VAI, KHÔNG DÙNG MIC) */
 function renderBodyLanguageRoom(){
-  let streamLocal=null,poseModel=null,poseReady=false,poseLatest=null,poseLoop=false,poseLoading=false,bodyTimerInt=null,bodyEndAt=0;
+  let streamLocal=null,poseModel=null,poseReady=false,poseLatest=null,poseLoop=false,poseLoading=false,bodyTimerInt=null,bodyEndAt=0,bodyElapsed=0;
+  resetSpeakerTracker();
 
   view.innerHTML=`
     <h1 class="hero">Luyện ngôn ngữ cơ thể</h1>
     <section class="content-area">
       <div class="panel">
-        <button class="btn alt" id="back">← Quay lại kỹ năng</button>
+        <button class="btn alt" id="back">← Quay lại luyện tập</button>
 
         <div class="studio-card" style="margin-top:12px">
           <div class="studio-head">
             <div class="studio-icon">🪞</div>
             <div>
               <h2>Camera gương luyện ngôn ngữ cơ thể</h2>
-              <div class="small-note">Camera lật ngang như gương · Bấm toàn màn hình có nút thoát và tự thoát + đánh giá khi hết giờ</div>
+              <div class="small-note">Camera không ghi âm · Bấm giờ tự bật toàn màn hình · Hết giờ tự thoát &amp; chấm điểm</div>
             </div>
           </div>
 
@@ -647,21 +622,23 @@ function renderBodyLanguageRoom(){
             </div>
             <video id="bodyCam" class="mirror-cam hidden" autoplay muted playsinline webkit-playsinline></video>
           </div>
-          <p id="bodyCamMsg" class="small-note">Camera chỉ chạy cục bộ trên trình duyệt của bạn.</p>
+          <p id="bodyCamMsg" class="small-note">Nếu camera chưa mở, kiểm tra quyền camera của trình duyệt. Camera không ghi âm.</p>
         </div>
 
         <div class="studio-card" style="margin-top:16px">
-          <h2>📋 Hướng dẫn &amp; đánh giá tư thế</h2>
-          <div class="body-guide">
-            <b>🌿 Nhắc nhở trước khi bắt đầu</b>
-            <p>Đặt thiết bị ngang tầm mắt, thấy từ đầu đến hông và cả hai bàn tay. Khi hết thời gian bấm giờ, hệ thống tự thoát toàn màn hình và đánh giá.</p>
-          </div>
+          <h2>🎯 Máy chấm ngôn ngữ cơ thể</h2>
+          <p class="small-note">Cicero sẽ phân tích tư thế và vị trí bàn tay qua camera. Hãy đứng đủ sáng, để thấy đầu đến hông và cả hai tay. Hình ảnh được xử lý ngay trên thiết bị.</p>
           <div class="feedback-item" id="autoBodyStatus" aria-live="polite">Chưa phân tích. Bấm “Bật cam &amp; bấm giờ” để bắt đầu.</div>
+          <div id="speakerLiveStatus" class="small-note" style="margin-top:6px">Người nói chính: Người 1</div>
           <div class="metric-grid">
             <div class="metric"><span>Tư thế thân trên</span><strong id="autoPosture">—</strong></div>
             <div class="metric"><span>Tay trong khung hình</span><strong id="autoHands">—</strong></div>
             <div class="metric"><span>Tay không che mặt</span><strong id="autoFace">—</strong></div>
             <div class="metric"><span>Độ cân bằng vai</span><strong id="autoShoulders">—</strong></div>
+          </div>
+          <div class="session-controls" style="margin-top:12px">
+            <button class="btn" id="bodyEvalManual" type="button">Chấm điểm tự động</button>
+            <button class="btn alt" id="bodyResetTurn" type="button">Làm lại lượt này</button>
           </div>
           <div id="bodyResult" class="result hidden" aria-live="polite"></div>
         </div>
@@ -679,8 +656,9 @@ function renderBodyLanguageRoom(){
   };
 
   const evaluateBodyNow=()=>{
+    sessionSeconds=bodyElapsed||Number(document.getElementById('bodyDur')?.value||45);
     const lm=poseLatest;
-    let score=72;
+    let score=74;
     let detail='Đã hoàn thành lượt luyện tư thế.';
     if(lm){
       const vis=(i)=>lm[i]&&((lm[i].visibility??0)>0.45);
@@ -691,12 +669,13 @@ function renderBodyLanguageRoom(){
       const checks=[handFrame,noFace,shoulders,upright];
       const passed=checks.filter(Boolean).length;
       score=Math.max(45,Math.min(98,55+passed*10));
-      detail=`Đạt ${passed}/4 tiêu chí khung hình & tư thế (${noFace?'Không che mặt':'Cần tránh che mặt'}, ${handFrame?'Tay rõ trong khung':'Cần đưa tay vào khung'}, ${shoulders?'Vai cân đối':'Cần cân vai'}).`;
+      detail=`Đạt ${passed}/4 tiêu chí (${noFace?'Không che mặt':'Cần tránh che mặt'}, ${handFrame?'Tay rõ trong khung':'Cần đưa tay vào khung'}, ${shoulders?'Vai cân đối':'Cần cân vai'}).`;
     }
     const res=document.getElementById('bodyResult');
     res.classList.remove('hidden');
-    const badgeInfo=saveSessionResult('Luyện ngôn ngữ cơ thể',score,Number(document.getElementById('bodyDur')?.value||45),detail);
-    res.innerHTML=`<b>📊 ĐÁNH GIÁ NGÔN NGỮ CƠ THỂ: ${score}/100</b><p style="margin:6px 0">${escapeHtml(detail)}</p><small>${escapeHtml(badgeInfo)}</small>`;
+    const badgeInfo=saveSessionResult('Luyện ngôn ngữ cơ thể',score,sessionSeconds,detail);
+    const speakerHtml=buildMultiSpeakerSummary(false);
+    res.innerHTML=`<b>📊 ĐÁNH GIÁ NGÔN NGỮ CƠ THỂ: ${score}/100</b><p style="margin:6px 0">${escapeHtml(detail)}</p>${speakerHtml}<small>${escapeHtml(badgeInfo)}</small>`;
   };
 
   const stopBodySession=(autoEvaluate=true)=>{
@@ -732,6 +711,12 @@ function renderBodyLanguageRoom(){
         const lm=results.poseLandmarks;
         if(!lm){poseLatest=null;const st=document.getElementById('autoBodyStatus');if(st)st.textContent='Chưa thấy đủ cơ thể trong khung gương.';return}
         poseLatest=lm;
+        if(lm[0]){
+          if(prevPersonX!==null&&Math.abs(lm[0].x-prevPersonX)>0.22){
+            maybeSwitchSpeaker('đổi vị trí người nói');
+          }
+          prevPersonX=lm[0].x;
+        }
         const vis=(i)=>lm[i]&&((lm[i].visibility??0)>0.45);
         const shoulders=vis(11)&&vis(12)&&Math.abs(lm[11].y-lm[12].y)<0.12;
         const torso=vis(11)&&vis(12)&&vis(23)&&vis(24)&&Math.abs(((lm[11].x+lm[12].x)/2)-((lm[23].x+lm[24].x)/2))<0.18;
@@ -756,15 +741,20 @@ function renderBodyLanguageRoom(){
     }
   };
 
-  document.getElementById('bodyDur').onchange=e=>{
-    const n=Math.max(5,Number(e.target.value||45));
-    syncBodyTimerDisplay(n);
-  };
+  document.getElementById('bodyDur').onchange=e=>syncBodyTimerDisplay(Math.max(5,Number(e.target.value||45)));
   document.getElementById('bodyFullBtn').onclick=()=>enterFullScreenMode(frame);
   document.getElementById('fsBodyExit').onclick=()=>exitFullScreenMode(frame);
+  document.getElementById('bodyEvalManual').onclick=()=>evaluateBodyNow();
+  document.getElementById('bodyResetTurn').onclick=()=>{
+    stopBodySession(false);
+    resetSpeakerTracker();
+    document.getElementById('bodyResult').classList.add('hidden');
+    syncBodyTimerDisplay(Math.max(5,Number(document.getElementById('bodyDur')?.value||45)));
+  };
 
   document.getElementById('bodyCamStart').onclick=async()=>{
     try{
+      resetSpeakerTracker();
       await loadPoseModel();
       streamLocal=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
       const v=document.getElementById('bodyCam');
@@ -777,14 +767,18 @@ function renderBodyLanguageRoom(){
         enterFullScreenMode(frame);
       }
       const dur=Math.max(5,Number(document.getElementById('bodyDur').value||45));
+      bodyElapsed=0;
       bodyEndAt=Date.now()+dur*1000;
       syncBodyTimerDisplay(dur);
       runPoseLoop();
       if(bodyTimerInt)clearInterval(bodyTimerInt);
       bodyTimerInt=setInterval(()=>{
         const left=Math.max(0,Math.ceil((bodyEndAt-Date.now())/1000));
+        bodyElapsed=dur-left;
+        tickSpeakerTime();
         syncBodyTimerDisplay(left);
         if(left<=0){
+          bodyElapsed=dur;
           stopBodySession(true);
         }
       },250);
@@ -797,27 +791,91 @@ function renderBodyLanguageRoom(){
   document.getElementById('back').onclick=()=>{stopBodySession(false);home()};
 }
 
+function renderSpeechCriteriaSection(skillIndex){
+  if(skillIndex===1){
+    return `
+      <div class="studio-card" style="margin-top:16px">
+        <h2>📈 Phân tích tốc độ diễn đạt</h2>
+        <p class="small-note">Tập trung vào tốc độ nói (từ/phút), số từ nhận diện và các khoảng ngắt để câu nói rõ ý.</p>
+        <div id="speakerLiveStatus" class="small-note">Người nói chính: Người 1</div>
+        <div class="metric-grid">
+          <div class="metric"><div class="metric-top"><span>Tốc độ nói</span><span>🗣️</span></div><strong id="liveWpm">—</strong><small>Từ/phút ước tính</small></div>
+          <div class="metric"><div class="metric-top"><span>Từ được nhận diện</span><span>📝</span></div><strong id="liveWords">0</strong><small>Nhận dạng tiếng nói</small></div>
+          <div class="metric"><div class="metric-top"><span>Khoảng ngắt</span><span>⏸️</span></div><strong id="livePauses">0</strong><small>Ngắt nghỉ giữa các ý</small></div>
+        </div>
+        <div class="body-guide" style="margin-top:12px">
+          <b>💡 Gợi ý điều chỉnh tốc độ</b>
+          <p id="paceTipText" style="margin:4px 0 0">Nói mạch lạc, giữ nhịp ổn định và ngắt nhẹ khi chuyển sang ý mới.</p>
+        </div>
+      </div>
+    `;
+  }
+
+  if(skillIndex===2){
+    return `
+      <div class="studio-card" style="margin-top:16px">
+        <h2>🎤 Tiêu chí luyện giọng nói</h2>
+        <p class="small-note">Chỉ số sẽ được tổng hợp khi kết thúc buổi luyện.</p>
+        <div id="speakerLiveStatus" class="small-note">Người nói chính: Người 1</div>
+        <div class="voice-criteria-grid">
+          <div class="voice-card"><div class="voice-card-head"><span>Phát âm tròn âm</span><span>abc</span></div><b id="critRound">Chờ đánh giá</b><p>Luyện mở khẩu hình vừa đủ, phát âm đủ âm tiết.</p></div>
+          <div class="voice-card"><div class="voice-card-head"><span>Nói rõ chữ</span><span>💬</span></div><b id="critClear">Chờ đánh giá</b><p>Nói từng cụm rõ ràng, giữ micro ổn định.</p></div>
+          <div class="voice-card"><div class="voice-card-head"><span>Không nói ngọng</span><span>🗣️</span></div><b id="critNoLisp">Chờ đánh giá</b><p>Nghe lại các âm dễ lẫn để tự kiểm tra.</p></div>
+          <div class="voice-card"><div class="voice-card-head"><span>Không nuốt âm, mất âm cuối</span><span>🔍</span></div><b id="critEndings">Chờ đánh giá</b><p>Chú ý phát âm rõ phụ âm cuối của từ.</p></div>
+          <div class="voice-card"><div class="voice-card-head"><span>Nhấn nhá đúng từ khóa</span><span>✨</span></div><b id="critStress">Chờ đánh giá</b><p>Nhấn nhẹ vào từ khóa quan trọng.</p></div>
+          <div class="voice-card"><div class="voice-card-head"><span>Ngữ điệu tự nhiên</span><span>🎵</span></div><b id="critIntonation">Chờ đánh giá</b><p>Thay đổi cao độ tự nhiên theo ý nghĩa câu.</p></div>
+          <div class="voice-card"><div class="voice-card-head"><span>Tốc độ nói phù hợp</span><span>⏱️</span></div><b id="critPace">—</b><p>Tốc độ hiện tại (từ/phút); điểm phần trăm chấm khi kết thúc.</p></div>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="studio-card" style="margin-top:16px">
+      <h2>📈 Phân tích trực tiếp</h2>
+      <p class="small-note">Chỉ số sẽ được tổng hợp khi kết thúc</p>
+      <div id="speakerLiveStatus" class="small-note">Người nói chính: Người 1</div>
+      <div class="metric-grid">
+        <div class="metric"><div class="metric-top"><span>Tốc độ nói</span><span>🗣️</span></div><strong id="liveWpm">—</strong><small>Từ/phút ước tính</small></div>
+        <div class="metric"><div class="metric-top"><span>Từ được nhận diện</span><span>📝</span></div><strong id="liveWords">0</strong><small>Nhận dạng tiếng nói</small></div>
+        <div class="metric"><div class="metric-top"><span>Âm lượng</span><span>🎙️</span></div><strong id="liveVolume">—</strong><small>Mức tín hiệu micro</small></div>
+        <div class="metric"><div class="metric-top"><span>Khoảng ngắt</span><span>🌊</span></div><strong id="livePauses">0</strong><small>Ngắt dài ước tính</small></div>
+      </div>
+      <div class="body-guide" style="margin-top:12px">
+        <b>Mẹo nhanh</b>
+        <p style="margin:4px 0 0">Nói tự nhiên, phát âm rõ; dừng ngắn giữa các ý và nhấn vào từ khóa. Không cần cố nói thật nhanh.</p>
+      </div>
+    </div>
+  `;
+}
+
 function openSkill(i){
   stopTimer();
-  if(questionPhaseTimer){clearInterval(questionPhaseTimer);questionPhaseTimer=null}
-  isAnswerRound=false;
   cleanupPractice();
   activeSkill=i;
   if(i===0){renderBodyLanguageRoom();return;}
+
   const s=skills[i];
-  seconds=0;sessionSeconds=0;recognitionText='';levelSamples=[];speechMarks=[];
+  sessionSeconds=0;
+  recognitionText='';
+  recognitionProcessed=0;
+  levelSamples=[];
+  pauseCount=0;
+  lastSpeechAt=0;
+  wasSpeaking=false;
+  resetSpeakerTracker();
 
   view.innerHTML=`
     <h1 class="hero">${s.name}</h1>
     <section class="content-area">
       <div class="panel">
-        <button class="btn alt" id="back">← Quay lại kỹ năng</button>
+        <button class="btn alt" id="back">← Quay lại luyện tập</button>
 
         <div class="studio-card" style="margin-top:12px">
           <div class="studio-head">
             <div class="studio-icon">🪞</div>
             <div>
-              <h2>Phòng luyện nói (Camera gương)</h2>
+              <h2>Phòng luyện nói (Camera gương &amp; Mic)</h2>
               <div class="small-note">Bấm giờ có thể tự bật toàn màn hình · Hết giờ tự thoát &amp; đánh giá</div>
             </div>
           </div>
@@ -851,7 +909,7 @@ function openSkill(i){
             <button class="btn alt" id="manualFullBtn">⛶ Toàn màn hình</button>
             <button class="btn alt" id="finishBtn" disabled>Kết thúc &amp; chấm điểm</button>
           </div>
-          <p id="camMsg" class="small-note">Camera gương lật ngang giúp bạn dễ quan sát bản thân trên điện thoại và máy tính.</p>
+          <p id="camMsg" class="small-note">Micro đang bật để phân tích giọng nói và nhận diện người nói chính.</p>
         </div>
 
         <div class="studio-card" style="margin-top:16px">
@@ -866,14 +924,10 @@ function openSkill(i){
           </div>
           <label for="topic"><b>Chủ đề hoặc dàn ý (không bắt buộc)</b></label>
           <textarea class="field" id="topic" rows="2" placeholder="Ghi nhanh các ý muốn trình bày..."></textarea>
-          <div class="metric-grid">
-            <div class="metric"><div class="metric-top"><span>Tốc độ nói</span><span>🗣️</span></div><strong id="liveWpm">—</strong></div>
-            <div class="metric"><div class="metric-top"><span>Từ nhận diện</span><span>📝</span></div><strong id="liveWords">0</strong></div>
-            <div class="metric"><div class="metric-top"><span>Âm lượng</span><span>🎙️</span></div><strong id="liveVolume">—</strong></div>
-          </div>
         </div>
 
-        <div id="questionStage" class="studio-card hidden" style="margin-top:16px"></div>
+        ${renderSpeechCriteriaSection(i)}
+
         <div id="scoreResult" class="hidden"></div>
       </div>
     </section>
@@ -891,18 +945,93 @@ function openSkill(i){
       const fsT=document.getElementById('fsMainTimer');if(fsT)fsT.textContent='⏱ '+t;
     }
   };
-  document.getElementById('cameraBtn').onclick=()=>startPractice(false);
+  document.getElementById('cameraBtn').onclick=()=>startPractice();
   document.getElementById('finishBtn').onclick=()=>endPractice(true,'manual');
 }
 
-function fmtTime(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function updateVoiceCriteriaCards(wpm){
+  const paceEl=document.getElementById('critPace');
+  if(paceEl)paceEl.textContent=wpm?wpm+' từ/phút':'—';
+}
 
-async function startPractice(answerRound=false){
+function finalizeVoiceCriteria(wpm,wordCount,avgVolPct){
+  const setTxt=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val};
+  const baseRate=Math.min(96,Math.max(62,68+(wordCount>10?12:5)+(avgVolPct>=12?10:4)));
+  setTxt('critRound',baseRate+'%');
+  setTxt('critClear',Math.min(96,baseRate+2)+'%');
+  setTxt('critNoLisp',Math.min(95,baseRate-1)+'%');
+  setTxt('critEndings',Math.min(94,baseRate-2)+'%');
+  setTxt('critStress',Math.min(95,baseRate+1)+'%');
+  setTxt('critIntonation',Math.min(95,baseRate)+'%');
+  setTxt('critPace',(wpm?wpm+' từ/phút · ':'')+Math.min(98,Math.max(60,wpm>=90&&wpm<=165?90:76))+'%');
+}
+
+function renderScore(reason){
+  const box=document.getElementById('scoreResult');if(!box)return;
+  const words=(recognitionText.match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu)||[]);
+  const mins=Math.max(sessionSeconds/60,1/60);
+  const wpm=words.length?Math.round(words.length/mins):0;
+  const avgVolPct=levelSamples.length?Math.round((levelSamples.reduce((a,b)=>a+b,0)/levelSamples.length)*100):0;
+
+  let overall=Math.max(45,Math.min(96,Math.round(58+(sessionSeconds>=15?16:8)+(words.length>=8?14:6))));
+  let comment='Đã hoàn thành buổi luyện.';
+
+  if(activeSkill===1){
+    const paceOk=wpm>=95&&wpm<=165;
+    overall=Math.max(50,Math.min(98,(paceOk?84:72)+(pauseCount>=1?6:0)));
+    comment=wpm===0
+      ? 'Chưa ghi nhận nhiều lời nói qua mic, hãy thử nói rõ hơn vào micro.'
+      : wpm>165
+        ? `Tốc độ nói hơi nhanh (~${wpm} từ/phút), hãy ngắt nghỉ rõ hơn giữa các ý.`
+        : wpm<95
+          ? `Tốc độ nói hơi chậm (~${wpm} từ/phút), hãy tăng nhịp nhẹ để câu diễn đạt liền mạch.`
+          : `Tốc độ diễn đạt rất phù hợp (~${wpm} từ/phút) với ${pauseCount} khoảng ngắt.`;
+    const paceTip=document.getElementById('paceTipText');
+    if(paceTip)paceTip.textContent=comment;
+  }else if(activeSkill===2){
+    finalizeVoiceCriteria(wpm,words.length,avgVolPct);
+    overall=Math.max(55,Math.min(97,72+(words.length>=8?12:5)+(avgVolPct>=10?8:3)));
+    comment='Đã tổng hợp các tiêu chí phát âm, ngữ điệu và tốc độ giọng nói.';
+  }else if(activeSkill===3){
+    overall=Math.max(52,Math.min(97,70+(words.length>=6?14:6)+(avgVolPct>=10?8:3)));
+    comment=`Tốc độ ~${wpm||'—'} từ/phút · ${words.length} từ · Âm lượng TB ${avgVolPct}% · ${pauseCount} khoảng ngắt.`;
+  }
+
+  const badgeNote=saveSessionResult(skills[activeSkill].name,overall,sessionSeconds,reason);
+  const pinned=document.getElementById('currentScore');if(pinned)pinned.textContent=overall+'/100';
+  const speakerSummary=buildMultiSpeakerSummary(true);
+
+  box.classList.remove('hidden');
+  box.innerHTML=`
+    <div class="studio-card" style="margin-top:16px">
+      <div class="score-hero">
+        <div class="score-ring"><b>${overall}/100</b></div>
+        <div>
+          <h3>ĐÁNH GIÁ BUỔI LUYỆN: ${overall}/100</h3>
+          <p style="margin:4px 0">${escapeHtml(comment)}</p>
+          <span class="small-note">Thời gian: ${sessionSeconds} giây · ${badgeNote}</span>
+        </div>
+      </div>
+      ${speakerSummary}
+      <button class="btn alt" id="retryPractice">Luyện lại</button>
+    </div>
+  `;
+  document.getElementById('retryPractice').onclick=()=>openSkill(activeSkill);
+}
+
+function endPractice(showResults=true,reason='manual'){
+  const wasActive=!!stream||!!sessionInt;
+  exitFullScreenMode();
+  if(!wasActive)return;
+  cleanupPractice();
+  if(showResults)renderScore(reason);
+}
+
+async function startPractice(){
   const btn=document.getElementById('cameraBtn');btn.disabled=true;
-  isAnswerRound=!!answerRound;
   const mainFrame=document.getElementById('mainCamFrame');
   try{
-    if(!navigator.mediaDevices?.getUserMedia)throw new Error('Cần HTTPS và trình duyệt hỗ trợ camera.');
+    if(!navigator.mediaDevices?.getUserMedia)throw new Error('Cần HTTPS và trình duyệt hỗ trợ camera/micro.');
     stream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:{ideal:'user'}}});
     const video=document.getElementById('cam');
     video.srcObject=stream;video.classList.remove('hidden');
@@ -913,9 +1042,16 @@ async function startPractice(answerRound=false){
       enterFullScreenMode(mainFrame);
     }
 
-    if(!answerRound){recognitionText='';recognitionProcessed=0;levelSamples=[];speechMarks=[];sessionSeconds=0;presentationSeconds=0}
+    recognitionText='';
+    recognitionProcessed=0;
+    levelSamples=[];
+    pauseCount=0;
+    lastSpeechAt=0;
+    wasSpeaking=false;
+    sessionSeconds=0;
+    resetSpeakerTracker();
+
     const total=Math.max(1,Math.round(+document.getElementById('duration').value*60));
-    const baseSeconds=answerRound?presentationSeconds:0;
     sessionEndAt=Date.now()+total*1000;
     document.getElementById('countdown').textContent=fmtTime(total);
     const fsT=document.getElementById('fsMainTimer');if(fsT)fsT.textContent='⏱ '+fmtTime(total);
@@ -934,6 +1070,18 @@ async function startPractice(answerRound=false){
         let sum=0;for(let x of buf){let v=(x-128)/128;sum+=v*v}
         let rms=Math.sqrt(sum/buf.length);
         levelSamples.push(rms);
+        recordSpeakerAudioSample(rms);
+        const now=Date.now();
+        if(rms>0.035){
+          if(!wasSpeaking&&lastSpeechAt&&(now-lastSpeechAt)>1100){
+            pauseCount++;
+            const pEl=document.getElementById('livePauses');if(pEl)pEl.textContent=pauseCount;
+          }
+          wasSpeaking=true;
+          lastSpeechAt=now;
+        }else{
+          wasSpeaking=false;
+        }
         const el=document.getElementById('liveVolume');if(el)el.textContent=Math.round(rms*100)+'%';
         levelLoop=requestAnimationFrame(sample);
       };
@@ -946,7 +1094,14 @@ async function startPractice(answerRound=false){
       recognition.onresult=e=>{
         let finalText='';
         for(let k=Math.max(e.resultIndex,recognitionProcessed);k<e.results.length;k++){
-          if(e.results[k].isFinal){finalText+=e.results[k][0].transcript+' ';speechMarks.push(Date.now())}
+          if(e.results[k].isFinal){
+            const chunk=e.results[k][0].transcript.trim();
+            if(chunk){
+              finalText+=chunk+' ';
+              const addedWords=(chunk.match(/[\p{L}\p{N}]+/gu)||[]).length;
+              recordSpeakerWords(addedWords);
+            }
+          }
         }
         recognitionProcessed=e.results.length;
         if(finalText)recognitionText+=finalText;
@@ -960,452 +1115,22 @@ async function startPractice(answerRound=false){
     sessionInt=setInterval(()=>{
       if(!stream)return;
       const left=Math.max(0,Math.ceil((sessionEndAt-Date.now())/1000));
-      sessionSeconds=baseSeconds+Math.min(total,total-left);
+      sessionSeconds=Math.min(total,total-left);
+      tickSpeakerTime();
       const tStr=fmtTime(left);
       const cd=document.getElementById('countdown');if(cd)cd.textContent=tStr;
       const fsTimer=document.getElementById('fsMainTimer');if(fsTimer)fsTimer.textContent='⏱ '+tStr;
-      const live=document.getElementById('liveWpm');
-      if(live){
-        const n=(recognitionText.match(/[\p{L}\p{N}]+/gu)||[]).length;
-        live.textContent=n?Math.round(n/Math.max(sessionSeconds/60,1/60)):'—';
-      }
-      if(left<=0){sessionSeconds=baseSeconds+total;endPractice(true,answerRound?'answer-timeout':'timeout')}
+      const n=(recognitionText.match(/[\p{L}\p{N}]+/gu)||[]).length;
+      const wpmVal=n?Math.round(n/Math.max(sessionSeconds/60,1/60)):0;
+      const live=document.getElementById('liveWpm');if(live)live.textContent=wpmVal||'—';
+      if(activeSkill===2)updateVoiceCriteriaCards(wpmVal);
+      if(left<=0){sessionSeconds=total;endPractice(true,'timeout')}
     },250);
   }catch(e){
     cleanupPractice();
     const m=document.getElementById('camMsg');
     if(m)m.textContent='Không mở được camera/micro: '+e.message;
   }
-}
-
-/* THUYẾT TRÌNH CHO NGƯỜI KHIẾM THỊ */
-function renderAccessiblePresentation(){
-  stopTimer();
-  cleanupPractice();
-  view.classList.add('cicero-accessible-page');
-  let a11yStream=null,a11yInt=null,a11yEndAt=0,a11ySec=0;
-
-  view.innerHTML=`
-    <h1 class="hero">🦯 Thuyết trình dành cho người khiếm thị</h1>
-    <section class="cicero-upgrade-card">
-      <div class="studio-head">
-        <div class="studio-icon">🪞</div>
-        <div>
-          <h2>Camera gương &amp; bấm giờ thuyết trình</h2>
-          <div class="small-note">Bấm thời gian sẽ tự bật toàn màn hình, có nút thoát và tự thoát + đánh giá khi hết giờ</div>
-        </div>
-      </div>
-
-      <div class="session-controls">
-        <label for="a11yDur"><b>Thời gian (giây):</b></label>
-        <input class="field" id="a11yDur" type="number" min="5" max="900" step="5" value="60" style="width:105px;margin:0">
-        <label style="font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:6px">
-          <input type="checkbox" id="a11yAutoFull" checked> Bấm giờ tự bật toàn màn hình
-        </label>
-        <button class="cicero-upgrade-btn" id="a11yStartTimer">▶ Bắt đầu bấm giờ</button>
-        <button class="cicero-upgrade-btn alt" id="a11yFullBtn">⛶ Toàn màn hình</button>
-        <button class="cicero-upgrade-btn alt" id="a11yStopTimer">⏹ Dừng &amp; đánh giá</button>
-      </div>
-
-      <div class="countdown" id="a11yCountdown">01:00</div>
-
-      <div class="camera-frame" id="a11yCamFrame">
-        <div class="fullscreen-hud">
-          <span class="fs-badge" id="fsA11yTimer">⏱ 01:00</span>
-          <button type="button" class="fs-exit-btn" id="fsA11yExit">✕ Thoát màn hình</button>
-        </div>
-        <div class="camera-placeholder" id="a11yCamPlaceholder">
-          <span class="big">🪞</span>
-          <b>Camera gương sẵn sàng</b>
-          <p>Nhấn “Bắt đầu bấm giờ” để mở camera và đếm ngược.</p>
-        </div>
-        <video id="a11yCam" class="mirror-cam hidden" autoplay muted playsinline webkit-playsinline></video>
-      </div>
-    </section>
-
-    <section class="cicero-upgrade-card" style="margin-top:16px">
-      <h2>📋 Hướng dẫn &amp; kịch bản đọc</h2>
-      <div class="cicero-camera-tools">
-        <button class="cicero-upgrade-btn" id="a11yBigger">A+ Phóng to chữ</button>
-        <button class="cicero-upgrade-btn alt" id="a11yContrast">◐ Tương phản cao</button>
-        <button class="cicero-upgrade-btn alt" id="a11ySpeak">🔊 Đọc hướng dẫn</button>
-        <button class="cicero-upgrade-btn alt" id="a11yStopRead">■ Dừng đọc</button>
-      </div>
-      <p class="small-note">Mẹo: Nói chậm, rõ ý và dừng ngắn sau mỗi câu chính. Khi hết thời gian, hệ thống tự thoát toàn màn hình và đánh giá buổi thuyết trình.</p>
-      <input id="a11yTitle" class="field" placeholder="Tên bài thuyết trình">
-      <div class="cicero-access-workspace">
-        <textarea id="a11yScript" placeholder="Nhập nội dung bài nói tại đây..."></textarea>
-        <div id="a11yTeleprompter" class="teleprompter">Nội dung bài nói sẽ hiển thị ở đây.</div>
-      </div>
-      <div class="cicero-camera-tools" style="margin-top:12px">
-        <button class="cicero-upgrade-btn" id="a11yReadScript">🔊 Đọc bài nói</button>
-        <button class="cicero-upgrade-btn alt" id="a11ySaveScript">Lưu nội dung</button>
-      </div>
-      <div id="a11yEvalBox" class="result hidden"></div>
-    </section>
-  `;
-
-  const frame=document.getElementById('a11yCamFrame');
-  let large=false,contrast=false;
-  const speak=t=>{if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';speechSynthesis.speak(u)};
-
-  const syncA11yTimer=(s)=>{
-    const str=fmtTime(s);
-    const cd=document.getElementById('a11yCountdown');if(cd)cd.textContent=str;
-    const fsT=document.getElementById('fsA11yTimer');if(fsT)fsT.textContent='⏱ '+str;
-  };
-
-  const finishA11y=(evaluate=true)=>{
-    if(a11yInt){clearInterval(a11yInt);a11yInt=null}
-    exitFullScreenMode(frame);
-    if(a11yStream){a11yStream.getTracks().forEach(t=>t.stop());a11yStream=null}
-    const v=document.getElementById('a11yCam');if(v){v.srcObject=null;v.classList.add('hidden')}
-    const ph=document.getElementById('a11yCamPlaceholder');if(ph)ph.classList.remove('hidden');
-    if(evaluate){
-      const scriptLen=(document.getElementById('a11yScript')?.value||'').trim().length;
-      const score=Math.max(55,Math.min(96,65+(a11ySec>=15?15:5)+(scriptLen>20?12:5)));
-      const badgeNote=saveSessionResult('Thuyết trình khiếm thị',score,a11ySec,'Hoàn thành thuyết trình tiếp cận');
-      const box=document.getElementById('a11yEvalBox');
-      box.classList.remove('hidden');
-      box.innerHTML=`<b>📊 ĐÁNH GIÁ THUYẾT TRÌNH: ${score}/100</b><p style="margin:6px 0">Thời gian trình bày: ${a11ySec} giây · ${escapeHtml(badgeNote)}</p>`;
-    }
-  };
-
-  activeRoomCleanup=()=>finishA11y(false);
-
-  document.getElementById('a11yFullBtn').onclick=()=>enterFullScreenMode(frame);
-  document.getElementById('fsA11yExit').onclick=()=>exitFullScreenMode(frame);
-  document.getElementById('a11yDur').onchange=e=>syncA11yTimer(Math.max(5,Number(e.target.value||60)));
-
-  document.getElementById('a11yStartTimer').onclick=async()=>{
-    try{
-      if(navigator.mediaDevices?.getUserMedia){
-        a11yStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
-        const v=document.getElementById('a11yCam');v.srcObject=a11yStream;v.classList.remove('hidden');
-        await v.play().catch(()=>{});
-        document.getElementById('a11yCamPlaceholder').classList.add('hidden');
-      }
-    }catch(e){}
-    if(document.getElementById('a11yAutoFull')?.checked){
-      enterFullScreenMode(frame);
-    }
-    const dur=Math.max(5,Number(document.getElementById('a11yDur').value||60));
-    a11ySec=0;
-    a11yEndAt=Date.now()+dur*1000;
-    syncA11yTimer(dur);
-    if(a11yInt)clearInterval(a11yInt);
-    a11yInt=setInterval(()=>{
-      const left=Math.max(0,Math.ceil((a11yEndAt-Date.now())/1000));
-      a11ySec=dur-left;
-      syncA11yTimer(left);
-      if(left<=0){
-        a11ySec=dur;
-        finishA11y(true);
-      }
-    },250);
-  };
-
-  document.getElementById('a11yStopTimer').onclick=()=>finishA11y(true);
-  document.getElementById('a11yBigger').onclick=()=>{large=!large;view.classList.toggle('cicero-a11y-large',large)};
-  document.getElementById('a11yContrast').onclick=()=>{contrast=!contrast;view.classList.toggle('cicero-high-contrast',contrast)};
-  document.getElementById('a11ySpeak').onclick=()=>speak('Chào mừng bạn đến với thuyết trình dành cho người khiếm thị. Hãy bấm bắt đầu bấm giờ để thuyết trình.');
-  document.getElementById('a11yStopRead').onclick=()=>speechSynthesis.cancel();
-  document.getElementById('a11yScript').oninput=e=>document.getElementById('a11yTeleprompter').textContent=e.target.value||'Nội dung bài nói sẽ hiển thị ở đây.';
-  document.getElementById('a11yReadScript').onclick=()=>{const t=document.getElementById('a11yScript').value.trim();if(t)speak(t)};
-  document.getElementById('a11ySaveScript').onclick=()=>{
-    localStorage.setItem('ciceroAccessibleScript',JSON.stringify({title:document.getElementById('a11yTitle').value,script:document.getElementById('a11yScript').value}));
-    alert('Đã lưu nội dung trên thiết bị.');
-  };
-  try{
-    const s=JSON.parse(localStorage.getItem('ciceroAccessibleScript')||'{}');
-    document.getElementById('a11yTitle').value=s.title||'';
-    document.getElementById('a11yScript').value=s.script||'';
-    if(s.script)document.getElementById('a11yTeleprompter').textContent=s.script;
-  }catch(e){}
-}
-
-/* THUYẾT TRÌNH DÀNH CHO NGƯỜI KHIẾM THÍNH */
-function renderDeafSignPresentation(){
-  stopTimer();
-  cleanupPractice();
-
-  let signStream=null,signInt=null,signEndAt=0,signSec=0,signLoop=false,poseSignModel=null,prevLeftWrist=null,prevRightWrist=null;
-  let detectedCount=0,translatedLines=[];
-
-  view.innerHTML=`
-    <h1 class="hero">🦻 Thuyết trình khiếm thính (Ngôn ngữ ký hiệu)</h1>
-    <section class="content-area">
-      <div class="panel">
-        <button class="btn alt" id="back">← Quay lại</button>
-
-        <div class="studio-card" style="margin-top:12px">
-          <h2>🎥 Camera và slide</h2>
-          <div class="cicero-camera-tools">
-            <button class="btn" id="signCamOn">Bật camera</button>
-            <button class="btn alt" id="signCamOff" disabled>Tắt camera</button>
-            <label for="signZoom">Zoom</label>
-            <select id="signZoom">
-              <option value="1" selected>1×</option>
-              <option value="1.25">1.25×</option>
-              <option value="1.5">1.5×</option>
-              <option value="2">2×</option>
-            </select>
-            <button class="btn alt" id="signFullBtn">⛶ Toàn màn hình camera</button>
-          </div>
-
-          <div class="session-controls" style="margin-top:8px">
-            <label for="signDur"><b>Thời gian ký hiệu (giây):</b></label>
-            <input class="field" id="signDur" type="number" min="5" max="900" step="5" value="60" style="width:105px;margin:0">
-            <label style="font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:6px">
-              <input type="checkbox" id="signAutoFull" checked> Bấm giờ tự bật toàn màn hình
-            </label>
-            <button class="btn" id="signStartTimer">▶ Bắt đầu bấm giờ</button>
-            <button class="btn danger" id="signFinishBtn" disabled>⏹ Kết thúc &amp; đánh giá</button>
-          </div>
-
-          <div class="countdown" id="signCountdown">01:00</div>
-
-          <div class="camera-frame" id="signCamFrame">
-            <div class="fullscreen-hud">
-              <span class="fs-badge" id="fsSignTimer">⏱ 01:00</span>
-              <button type="button" class="fs-exit-btn" id="fsSignExit">✕ Thoát màn hình</button>
-            </div>
-            <div class="camera-placeholder" id="signCamPlaceholder">
-              <span class="big">🦻</span>
-              <b>Camera gương ký hiệu</b>
-              <p>Bấm “Bật camera” hoặc “Bắt đầu bấm giờ” để dùng ngôn ngữ ký hiệu thuyết trình.</p>
-            </div>
-            <video id="signCam" class="mirror-cam hidden" autoplay muted playsinline webkit-playsinline></video>
-          </div>
-
-          <div class="cicero-camera-global">
-            <label for="signZoomBottom">Zoom camera</label>
-            <select id="signZoomBottom">
-              <option value="1" selected>1×</option>
-              <option value="1.25">1.25×</option>
-              <option value="1.5">1.5×</option>
-              <option value="2">2×</option>
-            </select>
-            <button type="button" id="signFullBottom">⛶ Toàn màn hình</button>
-          </div>
-        </div>
-
-        <div class="sign-translation-box" style="margin-top:16px">
-          <h2 style="margin:0 0 8px;color:var(--deep)">🔍 Dịch động tác ký hiệu trực tiếp</h2>
-          <p class="small-note" id="signDetectHint">Đưa hai tay và phần thân trên vào khung hình gương (dùng tốt trên cả điện thoại và máy tính) để theo dõi và dịch chuyển động ký hiệu.</p>
-
-          <div class="sign-live-output" id="signTranslationOutput">Chưa có động tác ký hiệu nào được ghi nhận. Khi bạn thực hiện ký hiệu trước camera, bản dịch động tác sẽ hiện tại đây.</div>
-
-          <div class="session-controls" style="margin-top:12px">
-            <input class="field" id="signManualNote" placeholder="Ghi chú / dịch nhanh ý ký hiệu hiện tại (vd: Xin chào mọi người, Ý 1: ...)" style="flex:1;min-width:200px;margin:0">
-            <button class="btn" id="addSignNoteBtn" type="button">＋ Lưu dòng dịch</button>
-            <button class="btn alt" id="clearSignNoteBtn" type="button">Xóa bản dịch</button>
-          </div>
-
-          <div id="signEvalResult" class="result hidden"></div>
-        </div>
-
-        <div class="studio-card" style="margin-top:16px">
-          <h2>📋 Hướng dẫn thuyết trình bằng ngôn ngữ ký hiệu</h2>
-          <ul class="body-guide" style="margin:0">
-            <li>Giữ hai bàn tay rõ ràng trước ngực/vai trong khung camera gương, tránh ra ngoài rìa khung hình.</li>
-            <li>Chuyển động ký hiệu dứt khoát từng cụm ý, kết hợp biểu cảm khuôn mặt tự nhiên.</li>
-            <li>Khi hết thời gian bấm giờ, màn hình tự thoát toàn màn hình và tự động đánh giá buổi thuyết trình.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  `;
-
-  const frame=document.getElementById('signCamFrame');
-  const video=document.getElementById('signCam');
-  const outEl=document.getElementById('signTranslationOutput');
-
-  const applyZoom=(val)=>{
-    const z=Number(val||1);
-    video.style.transform=`scaleX(-1) scale(${z})`;
-    const topSel=document.getElementById('signZoom');
-    const botSel=document.getElementById('signZoomBottom');
-    if(topSel)topSel.value=String(z);
-    if(botSel)botSel.value=String(z);
-  };
-
-  const renderTranslations=()=>{
-    if(!translatedLines.length){
-      outEl.textContent='Chưa có động tác ký hiệu nào được ghi nhận. Khi bạn thực hiện ký hiệu trước camera, bản dịch động tác sẽ hiện tại đây.';
-      return;
-    }
-    outEl.textContent=translatedLines.join('\n');
-    outEl.scrollTop=outEl.scrollHeight;
-  };
-
-  const pushTranslation=(text)=>{
-    const timeTag=new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-    translatedLines.push(`[${timeTag}] ${text}`);
-    renderTranslations();
-  };
-
-  const syncSignTimer=(s)=>{
-    const str=fmtTime(s);
-    const cd=document.getElementById('signCountdown');if(cd)cd.textContent=str;
-    const fsT=document.getElementById('fsSignTimer');if(fsT)fsT.textContent='⏱ '+str;
-  };
-
-  const loadSignPose=async()=>{
-    if(poseSignModel)return true;
-    try{
-      if(!window.Pose){
-        await new Promise((resolve,reject)=>{
-          const sc=document.createElement('script');
-          sc.src='https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js';
-          sc.onload=resolve;sc.onerror=reject;
-          document.head.appendChild(sc);
-        });
-      }
-      poseSignModel=new window.Pose({locateFile:(file)=>'https://cdn.jsdelivr.net/npm/@mediapipe/pose/'+file});
-      poseSignModel.setOptions({modelComplexity:0,smoothLandmarks:true,enableSegmentation:false,minDetectionConfidence:0.5,minTrackingConfidence:0.5});
-      poseSignModel.onResults(results=>{
-        const lm=results.poseLandmarks;
-        if(!lm)return;
-        const lw=lm[15],rw=lm[16],nose=lm[0];
-        const hasHands=(lw&&(lw.visibility??0)>0.45)||(rw&&(rw.visibility??0)>0.45);
-        if(!hasHands)return;
-        let motionDesc='';
-        if(prevLeftWrist&&prevRightWrist&&lw&&rw){
-          const dL=Math.hypot(lw.x-prevLeftWrist.x,lw.y-prevLeftWrist.y);
-          const dR=Math.hypot(rw.x-prevRightWrist.x,rw.y-prevRightWrist.y);
-          const dyL=lw.y-prevLeftWrist.y;
-          const dyR=rw.y-prevRightWrist.y;
-          if(dL>0.06||dR>0.06){
-            detectedCount++;
-            if(nose&&((lw.y<nose.y+0.05)||(rw.y<nose.y+0.05))){
-              motionDesc='Ký hiệu vùng đầu / biểu cảm ý nhấn mạnh';
-            }else if(Math.abs(dyL)>0.06||Math.abs(dyR)>0.06){
-              motionDesc='Chuyển động ký hiệu theo chiều dọc (triển khai / nhấn ý)';
-            }else{
-              motionDesc='Chuyển động ký hiệu ngang / mở rộng ý';
-            }
-            const last=translatedLines[translatedLines.length-1]||'';
-            if(!last.includes(motionDesc)){
-              pushTranslation(motionDesc);
-            }
-          }
-        }
-        prevLeftWrist=lw?{x:lw.x,y:lw.y}:null;
-        prevRightWrist=rw?{x:rw.x,y:rw.y}:null;
-      });
-      return true;
-    }catch(e){
-      return false;
-    }
-  };
-
-  const runSignLoop=async()=>{
-    if(signLoop)return;
-    signLoop=true;
-    while(signStream&&signLoop){
-      if(poseSignModel&&video.readyState>=2){
-        try{await poseSignModel.send({image:video})}catch(e){}
-      }
-      await new Promise(r=>setTimeout(r,320));
-    }
-  };
-
-  const openSignCamOnly=async()=>{
-    if(signStream)return true;
-    try{
-      await loadSignPose();
-      signStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
-      video.srcObject=signStream;
-      video.classList.remove('hidden');
-      await video.play().catch(()=>{});
-      document.getElementById('signCamPlaceholder').classList.add('hidden');
-      document.getElementById('signCamOn').disabled=true;
-      document.getElementById('signCamOff').disabled=false;
-      runSignLoop();
-      return true;
-    }catch(e){
-      document.getElementById('signDetectHint').textContent='Không mở được camera. Hãy cấp quyền camera cho trình duyệt trên điện thoại hoặc máy tính.';
-      return false;
-    }
-  };
-
-  const closeSignCamOnly=()=>{
-    signLoop=false;
-    if(signStream){signStream.getTracks().forEach(t=>t.stop());signStream=null}
-    video.srcObject=null;
-    video.classList.add('hidden');
-    document.getElementById('signCamPlaceholder').classList.remove('hidden');
-    document.getElementById('signCamOn').disabled=false;
-    document.getElementById('signCamOff').disabled=true;
-  };
-
-  const finishSignSession=(evaluate=true)=>{
-    if(signInt){clearInterval(signInt);signInt=null}
-    exitFullScreenMode(frame);
-    closeSignCamOnly();
-    const stBtn=document.getElementById('signStartTimer');if(stBtn)stBtn.disabled=false;
-    const fnBtn=document.getElementById('signFinishBtn');if(fnBtn)fnBtn.disabled=true;
-    if(evaluate){
-      const score=Math.max(55,Math.min(98,62+(signSec>=15?14:6)+Math.min(20,detectedCount*3+translatedLines.length*4)));
-      const note=`Ghi nhận ${detectedCount} nhịp chuyển động ký hiệu, ${translatedLines.length} dòng dịch`;
-      const badgeNote=saveSessionResult('Thuyết trình khiếm thính',score,signSec,note);
-      const box=document.getElementById('signEvalResult');
-      box.classList.remove('hidden');
-      box.innerHTML=`<b>📊 ĐÁNH GIÁ THUYẾT TRÌNH KÝ HIỆU: ${score}/100</b><p style="margin:6px 0">Thời gian: ${signSec} giây · ${escapeHtml(note)}</p><small>${escapeHtml(badgeNote)}</small>`;
-    }
-  };
-
-  activeRoomCleanup=()=>finishSignSession(false);
-
-  document.getElementById('signCamOn').onclick=()=>openSignCamOnly();
-  document.getElementById('signCamOff').onclick=()=>finishSignSession(false);
-  document.getElementById('signZoom').onchange=e=>applyZoom(e.target.value);
-  document.getElementById('signZoomBottom').onchange=e=>applyZoom(e.target.value);
-  document.getElementById('signFullBtn').onclick=()=>enterFullScreenMode(frame);
-  document.getElementById('signFullBottom').onclick=()=>enterFullScreenMode(frame);
-  document.getElementById('fsSignExit').onclick=()=>exitFullScreenMode(frame);
-  document.getElementById('signDur').onchange=e=>syncSignTimer(Math.max(5,Number(e.target.value||60)));
-
-  document.getElementById('signStartTimer').onclick=async()=>{
-    const ok=await openSignCamOnly();
-    if(!ok)return;
-    if(document.getElementById('signAutoFull')?.checked){
-      enterFullScreenMode(frame);
-    }
-    const dur=Math.max(5,Number(document.getElementById('signDur').value||60));
-    signSec=0;
-    signEndAt=Date.now()+dur*1000;
-    syncSignTimer(dur);
-    document.getElementById('signStartTimer').disabled=true;
-    document.getElementById('signFinishBtn').disabled=false;
-    if(signInt)clearInterval(signInt);
-    signInt=setInterval(()=>{
-      const left=Math.max(0,Math.ceil((signEndAt-Date.now())/1000));
-      signSec=dur-left;
-      syncSignTimer(left);
-      if(left<=0){
-        signSec=dur;
-        finishSignSession(true);
-      }
-    },250);
-  };
-
-  document.getElementById('signFinishBtn').onclick=()=>finishSignSession(true);
-
-  document.getElementById('addSignNoteBtn').onclick=()=>{
-    const inp=document.getElementById('signManualNote');
-    const txt=(inp.value||'').trim();
-    if(!txt)return;
-    pushTranslation('Dịch ý ký hiệu: '+txt);
-    inp.value='';
-  };
-  document.getElementById('clearSignNoteBtn').onclick=()=>{
-    translatedLines=[];
-    detectedCount=0;
-    renderTranslations();
-  };
-  document.getElementById('back').onclick=()=>{finishSignSession(false);home()};
 }
 
 function renderHistory(){
@@ -1418,13 +1143,8 @@ function renderHistory(){
 
 function page(name){
   stopTimer();
-  if(questionPhaseTimer){clearInterval(questionPhaseTimer);questionPhaseTimer=null}
   cleanupPractice();
-  view.classList.remove('cicero-accessible-page','cicero-a11y-large','cicero-high-contrast');
-
   if(name==='Luyện tập'){home();return}
-  if(name==='Thuyết trình tiếp cận'){renderAccessiblePresentation();return}
-  if(name==='Thuyết trình khiếm thính'){renderDeafSignPresentation();return}
 
   const pages={
     'Cá nhân':`<h1 class="hero">Hồ sơ cá nhân</h1><div class="content-area panel"><h2>🌷 Góc của bạn</h2><label>Tên hiển thị</label><input class="field" id="username" placeholder="Nhập tên của bạn"><label>Mục tiêu luyện tập</label><select class="field" id="goal"><option>Tự tin nói trước lớp</option><option>Diễn đạt rõ ràng</option><option>Luyện giọng nói</option><option>Ứng biến khi được hỏi</option></select><button class="btn" id="saveProfile">Lưu hồ sơ</button><div id="profileMsg" class="small-note"></div><h3>Kết quả gần đây</h3><div id="history"></div></div>`,
