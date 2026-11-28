@@ -1031,14 +1031,48 @@ function openSkill(i){
   document.getElementById('finishBtn').onclick=()=>endPractice(true,'manual');
 }
 
-function updateVoiceCriteriaCards(wpm){const paceEl=document.getElementById('critPace');if(paceEl)paceEl.textContent=(wpm||0)+' từ/phút'}
+function updateVoiceCriteriaCards(wpm){
+  const paceEl=document.getElementById('critPace');
+  if(paceEl)paceEl.textContent=(wpm||0)+' từ/phút';
+}
+
 function finalizeVoiceCriteria(wpm,wordCount,avgVolPct){
   const setTxt=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val};
-  const hasVoice=wordCount>0||avgVolPct>=4;
-  const baseRate=hasVoice?Math.min(92,Math.max(35,35+(wordCount>5?20:10)+(avgVolPct>=6?20:10)+(wpm>=95&&wpm<=160?15:5))):25;
-  setTxt('critRound',baseRate+'%');setTxt('critClear',Math.min(94,baseRate+2)+'%');setTxt('critNoLisp',Math.max(20,baseRate-2)+'%');
-  setTxt('critEndings',Math.max(20,baseRate-3)+'%');setTxt('critStress',Math.min(92,baseRate+1)+'%');setTxt('critIntonation',Math.max(20,baseRate-1)+'%');
-  setTxt('critPace',(wpm?wpm+' từ/phút · ':'')+Math.min(95,Math.max(25,wpm>=95&&wpm<=160?88:hasVoice?62:25))+'%');
+  if(wordCount===0&&avgVolPct<4){
+    ['critRound','critClear','critNoLisp','critEndings','critStress','critIntonation'].forEach(id=>setTxt(id,'Chưa nghe rõ giọng'));
+    setTxt('critPace','0 từ/phút · Chưa đo được');
+    return;
+  }
+  const speechBonus=wordCount>0?15:0;
+  const volScore=avgVolPct>=6?80:avgVolPct>=3?60:35;
+  const paceScore=wordCount===0?30:(wpm>=95&&wpm<=160?88:65);
+  setTxt('critRound',Math.min(92,volScore+speechBonus)+'%');
+  setTxt('critClear',Math.min(94,volScore+speechBonus+2)+'%');
+  setTxt('critNoLisp',wordCount>0?'Cần tự nghe lại':'Chưa đủ từ để kiểm tra');
+  setTxt('critEndings',wordCount>0?'Cần giữ âm cuối':'Chưa đủ từ để kiểm tra');
+  setTxt('critStress',wordCount>=5?'Có nhịp nhấn':'Chưa đủ câu dài');
+  setTxt('critIntonation',avgVolPct>=4?'Có thay đổi âm':'Khá đều');
+  setTxt('critPace',(wpm||0)+' từ/phút · '+paceScore+'%');
+}
+
+function buildVoiceReviewBeforeScore(wordsCount,wpm,avgVolPct,pauses,elapsed){
+  const remarks=[];
+  if(wordsCount===0){
+    remarks.push('<b>Nhận diện giọng nói:</b> Chưa bắt được chữ nào (trên điện thoại/iOS thường do trình duyệt không hỗ trợ nhận diện tiếng nói trực tiếp hoặc micro chưa cấp quyền/bị thu nhỏ).');
+  }else{
+    remarks.push(`<b>Nhận diện giọng nói:</b> Đã bắt được <b>${wordsCount} từ</b> trong <b>${elapsed} giây</b>.`);
+  }
+  if(wordsCount===0){
+    remarks.push('<b>Tốc độ nói:</b> Chưa tính được tốc độ từ/phút vì chưa nhận diện được từ.');
+  }else if(wpm<90){
+    remarks.push(`<b>Tốc độ nói:</b> Khoảng <b>${wpm} từ/phút</b> — hơi chậm, có thể tăng nhịp nhẹ cho liền mạch.`);
+  }else if(wpm>165){
+    remarks.push(`<b>Tốc độ nói:</b> Khoảng <b>${wpm} từ/phút</b> — hơi nhanh, nên ngắt nghỉ rõ hơn giữa các ý.`);
+  }else{
+    remarks.push(`<b>Tốc độ nói:</b> Khoảng <b>${wpm} từ/phút</b> — nhịp nói vừa tai, dễ theo dõi.`);
+  }
+  remarks.push(`<b>Âm lượng &amp; khoảng ngắt:</b> Mức tín hiệu trung bình <b>${avgVolPct}%</b>, ghi nhận <b>${pauses}</b> khoảng ngắt.`);
+  return remarks;
 }
 
 function renderScore(reason){
@@ -1047,10 +1081,21 @@ function renderScore(reason){
   const words=(recognitionText.match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu)||[]);
   const wpm=words.length?Math.round(words.length/(elapsed/60)):0;
   const avgVolPct=levelSamples.length?Math.round((levelSamples.reduce((a,b)=>a+b,0)/levelSamples.length)*100):0;
-  const overall=Math.min(98,Math.max(45,60+(words.length>0?12:0)+(avgVolPct>=4?10:0)+(wpm>=90&&wpm<=165?10:0)));
-  const comment=`Thời gian ${elapsed} giây · ${words.length} từ · Tốc độ ~${wpm} từ/phút · Âm lượng TB ${avgVolPct}% · ${pauseCount} khoảng ngắt.`;
+
+  let overall=35;
+  if(words.length>0){
+    overall+=25;
+    if(wpm>=90&&wpm<=165)overall+=15;
+    else if(wpm>=65&&wpm<=190)overall+=8;
+  }
+  if(avgVolPct>=5)overall+=10;
+  if(pauseCount>=1)overall+=5;
+  overall=Math.min(98,Math.max(20,overall));
+
+  const remarks=buildVoiceReviewBeforeScore(words.length,wpm,avgVolPct,pauseCount,elapsed);
   if(activeSkill===1){
-    const paceTip=document.getElementById('paceTipText');if(paceTip)paceTip.textContent=comment;
+    const paceTip=document.getElementById('paceTipText');
+    if(paceTip)paceTip.innerHTML=remarks.join(' ');
   }else if(activeSkill===2){
     finalizeVoiceCriteria(wpm,words.length,avgVolPct);
   }
@@ -1058,7 +1103,23 @@ function renderScore(reason){
   const pinned=document.getElementById('currentScore');if(pinned)pinned.textContent=overall+'/100';
   const deg=Math.round((overall/100)*360);
   box.classList.remove('hidden');
-  box.innerHTML=`<div class="studio-card" style="margin-top:16px"><div class="score-hero"><div class="score-ring" style="--deg:${deg}deg"><b>${overall}/100</b></div><div><h3>ĐÁNH GIÁ TỔNG HỢP: ${overall}/100</h3><p style="margin:4px 0">${escapeHtml(comment)}</p><span class="small-note">Thời gian: ${elapsed} giây · ${badgeNote}</span></div></div>${buildMultiSpeakerSummary(true)}<button class="btn alt" id="retryPractice">Luyện lại</button></div>`;
+  box.innerHTML=`
+    <div class="studio-card" style="margin-top:16px">
+      <h3>📝 NHẬN XÉT TRƯỚC KHI CHẤM ĐIỂM</h3>
+      <div style="display:grid;gap:8px;margin:10px 0 14px">
+        ${remarks.map(r=>`<div class="feedback-item">${r}</div>`).join('')}
+      </div>
+      <div class="score-hero">
+        <div class="score-ring" style="--deg:${deg}deg"><b>${overall}/100</b></div>
+        <div>
+          <h3>ĐIỂM TỔNG HỢP: ${overall}/100</h3>
+          <span class="small-note">Thời gian: ${elapsed} giây · ${badgeNote}</span>
+        </div>
+      </div>
+      ${buildMultiSpeakerSummary(true)}
+      <button class="btn alt" id="retryPractice">Luyện lại</button>
+    </div>
+  `;
   document.getElementById('retryPractice').onclick=()=>openSkill(activeSkill);
   box.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -1109,6 +1170,10 @@ async function startPractice(){
       sample();
     }catch(e){}
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){
+      const m=document.getElementById('camMsg');
+      if(m)m.textContent='Trình duyệt điện thoại này không hỗ trợ nhận diện giọng nói trực tiếp; micro vẫn đo âm lượng & khoảng ngắt.';
+    }
     if(SR){
       recognition=new SR();recognition.lang='vi-VN';recognition.continuous=true;recognition.interimResults=true;
       recognition.onresult=e=>{
