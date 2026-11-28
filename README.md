@@ -75,7 +75,8 @@ main{min-width:0;width:100%;padding:18px clamp(16px,2.5vw,32px) 48px}
   box-shadow:var(--shadow);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
 .topbar-brand{font-weight:900;font-size:15px;color:var(--deep)}
-.topbar-brand span{font-weight:600;color:#538c91}
+.topbar-brand .brand-mark{font-family:Georgia,serif;font-style:italic;font-weight:900;color:var(--deep)}
+.topbar-brand span:not(.brand-mark){font-weight:700;color:var(--deep)}
 .topbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .nav{border:0;border-radius:999px;background:#e5f7f3;color:var(--deep);font-weight:800;font-size:13px;padding:8px 14px;cursor:pointer}
 .nav:hover,.nav.active{background:#287b69;color:#fff}
@@ -329,7 +330,7 @@ select.field.inline-select{width:auto;min-width:200px;max-width:100%;padding:8px
 
   <main>
     <nav class="topbar">
-      <div class="topbar-brand">Cicero&amp;Co <span>· Cùng bạn tự tin tỏa sáng</span></div>
+      <div class="topbar-brand"><span class="brand-mark">Cicero&amp;Co</span> <span>· Cùng bạn tự tin tỏa sáng</span></div>
       <div class="topbar-actions">
         <button class="nav" data-page="Đánh giá">📈 Tiến độ</button>
         <button class="nav" data-page="Tài khoản">👤 Tài khoản</button>
@@ -891,8 +892,7 @@ function renderBodyLanguageRoom(){
 /* PHÒNG 5: LUYỆN TẬP KHIẾM THÍNH (CAMERA GƯƠNG Ở TRÊN + BẢN DỊCH KÝ HIỆU TAY Ở PHÍA DƯỚI) */
 function renderDeafSignRoom(){
   let signStream=null,signInt=null,signEndAt=0,signSec=0,signLoop=false,poseSignModel=null;
-  let strokeActive=false,strokeStart=null,strokePeak=null,lastCommittedAt=0,lastWord='';
-  let detectedCount=0,translatedLines=[];
+  let motionTrace=[],lastCommittedAt=0,lastWord='',detectedCount=0,translatedLines=[];
   resetSpeakerTracker();
 
   const quickWords=[
@@ -944,12 +944,12 @@ function renderDeafSignRoom(){
             </div>
             <video id="signCam" class="mirror-cam hidden" autoplay muted playsinline webkit-playsinline></video>
           </div>
-          <p id="signCamMsg" class="small-note">Đưa tay vào khung camera gương và làm từng động tác ký hiệu dứt khoát.</p>
+          <p id="signCamMsg" class="small-note">Đưa tay vào khung camera gương, giữ rõ nửa thân trên và làm từng nhịp ký hiệu dứt khoát.</p>
         </div>
 
         <div class="sign-translation-box">
           <h2>✋ Bản dịch ký hiệu tay</h2>
-          <p class="small-note" id="signHint">Mỗi động tác tay hoàn chỉnh sẽ hiện trực tiếp thành từ/cụm từ trên bản dịch.</p>
+          <p class="small-note" id="signHint">Động tác tay chuẩn hóa theo tỷ lệ cơ thể sẽ hiện trực tiếp thành từ/cụm từ; bạn cũng có thể bấm từ nhanh hoặc tự nhập câu chuẩn.</p>
           <div id="speakerLiveStatus" class="small-note">Người ký hiệu chính: Người 1</div>
 
           <div class="sign-live-output" id="signTranslationOutput">Chưa có ký hiệu nào được dịch. Hãy làm 1 động tác tay trước camera hoặc chọn từ nhanh bên dưới.</div>
@@ -959,7 +959,7 @@ function renderDeafSignRoom(){
           </div>
 
           <div class="session-controls" style="margin-top:12px">
-            <input class="field" id="signManualInput" placeholder="Gõ từ hoặc câu dịch nếu muốn thêm thủ công..." style="flex:1;min-width:200px;margin:0">
+            <input class="field" id="signManualInput" placeholder="Gõ từ hoặc câu chuẩn người ký hiệu muốn nói..." style="flex:1;min-width:200px;margin:0">
             <button class="btn" id="signAddLine" type="button">＋ Thêm từ dịch</button>
             <button class="btn alt" id="signClearLines" type="button">Xóa bản dịch</button>
           </div>
@@ -996,25 +996,50 @@ function renderDeafSignRoom(){
     renderTranslations();
   };
 
-  const classifyHandGesture=(startPt,peakPt,nosePt,hipY)=>{
-    const dx=peakPt.x-startPt.x;
-    const dy=peakPt.y-startPt.y;
-    const absX=Math.abs(dx);
-    const absY=Math.abs(dy);
+  const countDirectionReversals=(vals,minStep=0.06)=>{
+    let lastDir=0,flips=0;
+    for(let i=1;i<vals.length;i++){
+      const diff=vals[i]-vals[i-1];
+      if(Math.abs(diff)<minStep)continue;
+      const dir=diff>0?1:-1;
+      if(lastDir!==0&&dir!==lastDir)flips++;
+      lastDir=dir;
+    }
+    return flips;
+  };
 
-    if(nosePt&&peakPt.y<nosePt.y-0.03){
+  const classifyNormalizedTrace=(trace)=>{
+    if(trace.length<4)return null;
+    const xs=trace.map(p=>p.nx);
+    const ys=trace.map(p=>p.ny);
+    const minX=Math.min(...xs),maxX=Math.max(...xs);
+    const minY=Math.min(...ys),maxY=Math.max(...ys);
+    const spanX=maxX-minX;
+    const spanY=maxY-minY;
+    const netX=xs[xs.length-1]-xs[0];
+    const netY=ys[ys.length-1]-ys[0];
+    const avgY=ys.reduce((a,b)=>a+b,0)/ys.length;
+    const flipsX=countDirectionReversals(xs,0.08);
+    const flipsY=countDirectionReversals(ys,0.08);
+
+    if(Math.max(spanX,spanY)<0.22)return null;
+
+    if(avgY<-0.25&&spanY>=0.24){
       return 'Quan trọng';
     }
-    if(nosePt&&peakPt.y>=nosePt.y-0.02&&peakPt.y<=nosePt.y+0.14&&absX>0.09&&absY<0.09){
-      return dx>0?'Xin chào':'Tạm biệt';
+    if(flipsX>=2&&spanX>spanY*1.15){
+      return avgY>-0.1?'Xin chào':'Tạm biệt';
     }
-    if(hipY!==null&&peakPt.y>nosePt?.y+0.14&&peakPt.y<hipY+0.05&&absX>0.08){
-      return absY>0.07?'Không đồng ý':'Cảm ơn';
+    if(flipsY>=2&&spanY>spanX*1.15&&avgY>0.05){
+      return 'Không đồng ý';
     }
-    if(absX>=absY){
-      return dx>0?'Tiếp tục':'Đồng ý';
+    if(avgY>0.15&&netY<0&&spanY>=0.22){
+      return 'Cảm ơn';
     }
-    return dy<0?'Xin chào':'Dừng lại';
+    if(spanX>=spanY){
+      return netX>=0?'Tiếp tục':'Đồng ý';
+    }
+    return netY<0?'Xin chào':'Dừng lại';
   };
 
   const syncSignTimer=(s)=>{
@@ -1046,47 +1071,39 @@ function renderDeafSignRoom(){
           prevPersonX=lm[0].x;
         }
         const lw=lm[15],rw=lm[16],nose=lm[0];
-        const lVis=(lw?.visibility??0)>0.45;
-        const rVis=(rw?.visibility??0)>0.45;
+        const lVis=(lw?.visibility??0)>0.5;
+        const rVis=(rw?.visibility??0)>0.5;
         if(!lVis&&!rVis)return;
 
         const activeHand=lVis&&rVis
           ? (Math.hypot(lw.x-(nose?.x??0.5),lw.y-(nose?.y??0.3))<=Math.hypot(rw.x-(nose?.x??0.5),rw.y-(nose?.y??0.3))?lw:rw)
           : (lVis?lw:rw);
 
-        const hipY=(lm[23]&&lm[24])?((lm[23].y+lm[24].y)/2):null;
-        const distFromStart=strokeStart?Math.hypot(activeHand.x-strokeStart.x,activeHand.y-strokeStart.y):0;
+        const lSh=lm[11],rSh=lm[12];
+        const shoulderMid=(lSh&&rSh)?{x:(lSh.x+rSh.x)/2,y:(lSh.y+rSh.y)/2}:(lSh||rSh||{x:0.5,y:0.35});
+        const hipMid=(lm[23]&&lm[24])?{x:(lm[23].x+lm[24].x)/2,y:(lm[23].y+lm[24].y)/2}:null;
+        const torsoLen=hipMid?Math.max(0.14,Math.hypot(shoulderMid.x-hipMid.x,shoulderMid.y-hipMid.y)):0.25;
 
-        if(!strokeActive){
-          if(distFromStart>0.06){
-            strokeActive=true;
-            strokePeak={x:activeHand.x,y:activeHand.y};
-          }else{
-            strokeStart={x:activeHand.x,y:activeHand.y};
-          }
-          return;
-        }
-
-        if(strokePeak&&Math.hypot(activeHand.x-strokeStart.x,activeHand.y-strokeStart.y)>Math.hypot(strokePeak.x-strokeStart.x,strokePeak.y-strokeStart.y)){
-          strokePeak={x:activeHand.x,y:activeHand.y};
-        }
-
+        const nx=(activeHand.x-shoulderMid.x)/torsoLen;
+        const ny=(activeHand.y-shoulderMid.y)/torsoLen;
         const now=Date.now();
-        const movedEnough=strokePeak&&Math.hypot(strokePeak.x-strokeStart.x,strokePeak.y-strokeStart.y)>0.085;
-        const settling=distFromStart<0.055||(now-lastCommittedAt>1400);
 
-        if(movedEnough&&settling&&(now-lastCommittedAt>950)){
-          const word=classifyHandGesture(strokeStart,strokePeak,nose,hipY);
-          if(word&&(word!==lastWord||(now-lastCommittedAt>2200))){
+        const prevPt=motionTrace[motionTrace.length-1];
+        const moved=prevPt?Math.hypot(nx-prevPt.nx,ny-prevPt.ny):0.1;
+
+        if(moved>0.035){
+          motionTrace.push({nx,ny,t:now});
+          if(motionTrace.length>28)motionTrace.shift();
+        }else if(motionTrace.length>=4&&(now-lastCommittedAt>1300)){
+          const word=classifyNormalizedTrace(motionTrace);
+          if(word&&(word!==lastWord||(now-lastCommittedAt>2600))){
             detectedCount++;
             lastCommittedAt=now;
             lastWord=word;
             recordSpeakerWords((word.match(/[\p{L}\p{N}]+/gu)||[]).length);
             pushWordLine(word);
           }
-          strokeActive=false;
-          strokeStart={x:activeHand.x,y:activeHand.y};
-          strokePeak=null;
+          motionTrace=[{nx,ny,t:now}];
         }
       });
       return true;
@@ -1102,16 +1119,14 @@ function renderDeafSignRoom(){
       if(poseSignModel&&video.readyState>=2){
         try{await poseSignModel.send({image:video})}catch(e){}
       }
-      await new Promise(r=>setTimeout(r,220));
+      await new Promise(r=>setTimeout(r,180));
     }
   };
 
   const stopSignSession=(evaluate=true)=>{
     if(signInt){clearInterval(signInt);signInt=null}
     signLoop=false;
-    strokeActive=false;
-    strokeStart=null;
-    strokePeak=null;
+    motionTrace=[];
     exitFullScreenMode(frame);
     if(signStream){signStream.getTracks().forEach(t=>t.stop());signStream=null}
     video.srcObject=null;
@@ -1151,7 +1166,8 @@ function renderDeafSignRoom(){
   document.getElementById('signStart').onclick=async()=>{
     try{
       resetSpeakerTracker();
-      strokeActive=false;strokeStart=null;strokePeak=null;lastWord='';
+      motionTrace=[];
+      lastWord='';
       await loadSignPose();
       signStream=await navigator.mediaDevices.getUserMedia({video:buildVideoConstraints(camSelect),audio:false});
       await populateCameraSelect(camSelect);
@@ -1211,6 +1227,7 @@ function renderDeafSignRoom(){
     detectedCount=0;
     lastWord='';
     lastCommittedAt=0;
+    motionTrace=[];
     renderTranslations();
   };
   document.getElementById('back').onclick=()=>{stopSignSession(false);home()};
