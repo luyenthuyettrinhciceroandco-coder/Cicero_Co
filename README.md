@@ -1,15 +1,13 @@
 /* PHÒNG 5: LUYỆN TẬP KHIẾM THÍNH (CAMERA GƯƠNG Ở TRÊN + BẢN DỊCH KÝ HIỆU TAY Ở PHÍA DƯỚI) */
 function renderDeafSignRoom(){
-  let signStream=null,signInt=null,signEndAt=0,signSec=0,signLoop=false,poseSignModel=null,prevLeftWrist=null,prevRightWrist=null;
-  let detectedCount=0,translatedLines=[],lastAutoPhraseAt=0,lastAutoKind='';
+  let signStream=null,signInt=null,signEndAt=0,signSec=0,signLoop=false,poseSignModel=null;
+  let strokeActive=false,strokeStart=null,strokePeak=null,lastCommittedAt=0,lastWord='';
+  let detectedCount=0,translatedLines=[];
   resetSpeakerTracker();
 
-  const quickPhrases=[
-    'Xin chào mọi người!',
-    'Mình muốn chia sẻ một ý này.',
-    'Ý thứ nhất rất quan trọng.',
-    'Mình xin bổ sung thêm ý này.',
-    'Cảm ơn các bạn đã theo dõi!'
+  const quickWords=[
+    'Xin chào','Tạm biệt','Cảm ơn','Đồng ý',
+    'Không đồng ý','Quan trọng','Tiếp tục','Dừng lại'
   ];
 
   view.innerHTML=`
@@ -56,23 +54,23 @@ function renderDeafSignRoom(){
             </div>
             <video id="signCam" class="mirror-cam hidden" autoplay muted playsinline webkit-playsinline></video>
           </div>
-          <p id="signCamMsg" class="small-note">Đưa cả hai tay vào khung camera gương để theo dõi động tác ký hiệu.</p>
+          <p id="signCamMsg" class="small-note">Đưa tay vào khung camera gương và làm từng động tác ký hiệu dứt khoát.</p>
         </div>
 
         <div class="sign-translation-box">
-          <h2>✋ Người ký hiệu muốn nói</h2>
-          <p class="small-note" id="signHint">Hiển thị câu ý nghĩa mà người ký hiệu đang truyền đạt (kèm gợi ý theo nhịp tay &amp; câu bạn thêm).</p>
+          <h2>✋ Bản dịch ký hiệu tay</h2>
+          <p class="small-note" id="signHint">Mỗi động tác tay hoàn chỉnh sẽ hiện trực tiếp thành từ/cụm từ trên bản dịch.</p>
           <div id="speakerLiveStatus" class="small-note">Người ký hiệu chính: Người 1</div>
 
-          <div class="sign-live-output" id="signTranslationOutput">Chưa có nội dung nào được dịch. Khi bạn ký hiệu trước camera hoặc chọn/nhập câu bên dưới, điều người ký hiệu muốn nói sẽ hiện tại đây.</div>
+          <div class="sign-live-output" id="signTranslationOutput">Chưa có ký hiệu nào được dịch. Hãy làm 1 động tác tay trước camera hoặc chọn từ nhanh bên dưới.</div>
 
           <div class="session-controls" style="margin-top:10px">
-            ${quickPhrases.map(p=>`<button class="btn alt" type="button" data-quick="${escapeHtml(p)}">${escapeHtml(p)}</button>`).join('')}
+            ${quickWords.map(w=>`<button class="btn alt" type="button" data-quickword="${escapeHtml(w)}">${escapeHtml(w)}</button>`).join('')}
           </div>
 
           <div class="session-controls" style="margin-top:12px">
-            <input class="field" id="signManualInput" placeholder="Gõ điều người ký hiệu muốn nói (vd: Hôm nay mình trình bày về...)" style="flex:1;min-width:200px;margin:0">
-            <button class="btn" id="signAddLine" type="button">＋ Thêm câu dịch</button>
+            <input class="field" id="signManualInput" placeholder="Gõ từ hoặc câu dịch nếu muốn thêm thủ công..." style="flex:1;min-width:200px;margin:0">
+            <button class="btn" id="signAddLine" type="button">＋ Thêm từ dịch</button>
             <button class="btn alt" id="signClearLines" type="button">Xóa bản dịch</button>
           </div>
 
@@ -93,18 +91,40 @@ function renderDeafSignRoom(){
 
   const renderTranslations=()=>{
     if(!translatedLines.length){
-      outEl.textContent='Chưa có nội dung nào được dịch. Khi bạn ký hiệu trước camera hoặc chọn/nhập câu bên dưới, điều người ký hiệu muốn nói sẽ hiện tại đây.';
+      outEl.textContent='Chưa có ký hiệu nào được dịch. Hãy làm 1 động tác tay trước camera hoặc chọn từ nhanh bên dưới.';
       return;
     }
     outEl.textContent=translatedLines.join('\n');
     outEl.scrollTop=outEl.scrollHeight;
   };
 
-  const pushTranslation=(spokenMeaning,isGuess=false)=>{
+  const pushWordLine=(word)=>{
+    const clean=String(word||'').trim();
+    if(!clean)return;
     const timeTag=new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-    const prefix=isGuess?`[Gợi ý theo nhịp tay · ${timeTag}]`:`[${timeTag}]`;
-    translatedLines.push(`${prefix} Người ${currentSpeakerIdx+1} muốn nói: “${spokenMeaning}”`);
+    translatedLines.push(`[${timeTag}] Người ${currentSpeakerIdx+1}: ${clean}`);
     renderTranslations();
+  };
+
+  const classifyHandGesture=(startPt,peakPt,nosePt,hipY)=>{
+    const dx=peakPt.x-startPt.x;
+    const dy=peakPt.y-startPt.y;
+    const absX=Math.abs(dx);
+    const absY=Math.abs(dy);
+
+    if(nosePt&&peakPt.y<nosePt.y-0.03){
+      return 'Quan trọng';
+    }
+    if(nosePt&&peakPt.y>=nosePt.y-0.02&&peakPt.y<=nosePt.y+0.14&&absX>0.09&&absY<0.09){
+      return dx>0?'Xin chào':'Tạm biệt';
+    }
+    if(hipY!==null&&peakPt.y>nosePt?.y+0.14&&peakPt.y<hipY+0.05&&absX>0.08){
+      return absY>0.07?'Không đồng ý':'Cảm ơn';
+    }
+    if(absX>=absY){
+      return dx>0?'Tiếp tục':'Đồng ý';
+    }
+    return dy<0?'Xin chào':'Dừng lại';
   };
 
   const syncSignTimer=(s)=>{
@@ -136,41 +156,48 @@ function renderDeafSignRoom(){
           prevPersonX=lm[0].x;
         }
         const lw=lm[15],rw=lm[16],nose=lm[0];
-        const hasHands=(lw&&(lw.visibility??0)>0.45)||(rw&&(rw.visibility??0)>0.45);
-        if(!hasHands)return;
-        if(prevLeftWrist&&prevRightWrist&&lw&&rw){
-          const dL=Math.hypot(lw.x-prevLeftWrist.x,lw.y-prevLeftWrist.y);
-          const dR=Math.hypot(rw.x-prevRightWrist.x,rw.y-prevRightWrist.y);
-          const dyL=lw.y-prevLeftWrist.y;
-          const dyR=rw.y-prevRightWrist.y;
-          if(dL>0.07||dR>0.07){
-            detectedCount++;
-            recordSpeakerWords(2);
-            const now=Date.now();
-            if(now-lastAutoPhraseAt<3200)return;
+        const lVis=(lw?.visibility??0)>0.45;
+        const rVis=(rw?.visibility??0)>0.45;
+        if(!lVis&&!rVis)return;
 
-            let kind='';
-            let meaning='';
-            if(nose&&((lw.y<nose.y+0.04)||(rw.y<nose.y+0.04))){
-              kind='head';
-              meaning='Mình đang nhấn mạnh một điều quan trọng!';
-            }else if(Math.abs(dyL)>0.06||Math.abs(dyR)>0.06){
-              kind='vert';
-              meaning=detectedCount<=3?'Mình bắt đầu trình bày ý chính.':'Mình muốn nói thêm một ý nữa.';
-            }else{
-              kind='horiz';
-              meaning='Mình đang giải thích rõ hơn cho ý này.';
-            }
+        const activeHand=lVis&&rVis
+          ? (Math.hypot(lw.x-(nose?.x??0.5),lw.y-(nose?.y??0.3))<=Math.hypot(rw.x-(nose?.x??0.5),rw.y-(nose?.y??0.3))?lw:rw)
+          : (lVis?lw:rw);
 
-            if(kind!==lastAutoKind||(now-lastAutoPhraseAt>6500)){
-              lastAutoKind=kind;
-              lastAutoPhraseAt=now;
-              pushTranslation(meaning,true);
-            }
+        const hipY=(lm[23]&&lm[24])?((lm[23].y+lm[24].y)/2):null;
+        const distFromStart=strokeStart?Math.hypot(activeHand.x-strokeStart.x,activeHand.y-strokeStart.y):0;
+
+        if(!strokeActive){
+          if(distFromStart>0.06){
+            strokeActive=true;
+            strokePeak={x:activeHand.x,y:activeHand.y};
+          }else{
+            strokeStart={x:activeHand.x,y:activeHand.y};
           }
+          return;
         }
-        prevLeftWrist=lw?{x:lw.x,y:lw.y}:null;
-        prevRightWrist=rw?{x:rw.x,y:rw.y}:null;
+
+        if(strokePeak&&Math.hypot(activeHand.x-strokeStart.x,activeHand.y-strokeStart.y)>Math.hypot(strokePeak.x-strokeStart.x,strokePeak.y-strokeStart.y)){
+          strokePeak={x:activeHand.x,y:activeHand.y};
+        }
+
+        const now=Date.now();
+        const movedEnough=strokePeak&&Math.hypot(strokePeak.x-strokeStart.x,strokePeak.y-strokeStart.y)>0.085;
+        const settling=distFromStart<0.055||(now-lastCommittedAt>1400);
+
+        if(movedEnough&&settling&&(now-lastCommittedAt>950)){
+          const word=classifyHandGesture(strokeStart,strokePeak,nose,hipY);
+          if(word&&(word!==lastWord||(now-lastCommittedAt>2200))){
+            detectedCount++;
+            lastCommittedAt=now;
+            lastWord=word;
+            recordSpeakerWords((word.match(/[\p{L}\p{N}]+/gu)||[]).length);
+            pushWordLine(word);
+          }
+          strokeActive=false;
+          strokeStart={x:activeHand.x,y:activeHand.y};
+          strokePeak=null;
+        }
       });
       return true;
     }catch(e){
@@ -185,13 +212,16 @@ function renderDeafSignRoom(){
       if(poseSignModel&&video.readyState>=2){
         try{await poseSignModel.send({image:video})}catch(e){}
       }
-      await new Promise(r=>setTimeout(r,320));
+      await new Promise(r=>setTimeout(r,220));
     }
   };
 
   const stopSignSession=(evaluate=true)=>{
     if(signInt){clearInterval(signInt);signInt=null}
     signLoop=false;
+    strokeActive=false;
+    strokeStart=null;
+    strokePeak=null;
     exitFullScreenMode(frame);
     if(signStream){signStream.getTracks().forEach(t=>t.stop());signStream=null}
     video.srcObject=null;
@@ -202,7 +232,7 @@ function renderDeafSignRoom(){
     if(evaluate){
       sessionSeconds=signSec||Number(document.getElementById('signDur')?.value||60);
       const score=Math.max(55,Math.min(98,64+(sessionSeconds>=15?12:5)+Math.min(22,detectedCount*3+translatedLines.length*4)));
-      const note=`${detectedCount} nhịp ký hiệu tay · ${translatedLines.length} dòng bản dịch`;
+      const note=`${detectedCount} động tác ký hiệu · ${translatedLines.length} từ/câu dịch`;
       const badgeNote=saveSessionResult('Luyện tập khiếm thính',score,sessionSeconds,note);
       const speakerHtml=buildMultiSpeakerSummary(false);
       const box=document.getElementById('signEvalBox');
@@ -231,6 +261,7 @@ function renderDeafSignRoom(){
   document.getElementById('signStart').onclick=async()=>{
     try{
       resetSpeakerTracker();
+      strokeActive=false;strokeStart=null;strokePeak=null;lastWord='';
       await loadSignPose();
       signStream=await navigator.mediaDevices.getUserMedia({video:buildVideoConstraints(camSelect),audio:false});
       await populateCameraSelect(camSelect);
@@ -266,12 +297,13 @@ function renderDeafSignRoom(){
 
   document.getElementById('signStop').onclick=()=>stopSignSession(true);
 
-  document.querySelectorAll('[data-quick]').forEach(btn=>{
+  document.querySelectorAll('[data-quickword]').forEach(btn=>{
     btn.onclick=()=>{
-      const txt=btn.dataset.quick||'';
-      if(!txt)return;
-      recordSpeakerWords((txt.match(/[\p{L}\p{N}]+/gu)||[]).length);
-      pushTranslation(txt,false);
+      const word=btn.dataset.quickword||'';
+      if(!word)return;
+      detectedCount++;
+      recordSpeakerWords((word.match(/[\p{L}\p{N}]+/gu)||[]).length);
+      pushWordLine(word);
     };
   });
 
@@ -279,15 +311,16 @@ function renderDeafSignRoom(){
     const inp=document.getElementById('signManualInput');
     const txt=(inp.value||'').trim();
     if(!txt)return;
+    detectedCount++;
     recordSpeakerWords((txt.match(/[\p{L}\p{N}]+/gu)||[]).length);
-    pushTranslation(txt,false);
+    pushWordLine(txt);
     inp.value='';
   };
   document.getElementById('signClearLines').onclick=()=>{
     translatedLines=[];
     detectedCount=0;
-    lastAutoPhraseAt=0;
-    lastAutoKind='';
+    lastWord='';
+    lastCommittedAt=0;
     renderTranslations();
   };
   document.getElementById('back').onclick=()=>{stopSignSession(false);home()};
