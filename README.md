@@ -415,6 +415,81 @@ function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null}}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmtTime(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 
+function computeAccurateScore({ elapsed, wordsCount, wpm, avgVolPct, pauses, poseStats, signStats }){
+  if(poseStats){
+    if(elapsed<5||!poseStats.hasPose){
+      return {
+        score:elapsed<5?20:30,
+        detail:!poseStats.hasPose
+          ?'Chưa nhận diện rõ cơ thể trong khung camera nên chưa đủ cơ sở chấm cao.'
+          :'Thời gian luyện quá ngắn (< 5 giây) để đánh giá tư thế.'
+      };
+    }
+    const ratio=poseStats.passed/Math.max(1,poseStats.total);
+    const timeFactor=Math.min(1,elapsed/20);
+    const score=Math.round(ratio*80*timeFactor+(ratio>=0.75&&elapsed>=15?12:0));
+    return {
+      score:Math.max(10,Math.min(98,score)),
+      detail:`Đạt ${poseStats.passed}/${poseStats.total} tiêu chí tư thế trong ${elapsed} giây (${Math.round(ratio*100)}% khớp khung).`
+    };
+  }
+
+  if(signStats){
+    const activeSignals=signStats.detectedCount+signStats.linesCount;
+    if(elapsed<5||activeSignals===0){
+      return {
+        score:activeSignals===0?25:30,
+        detail:activeSignals===0
+          ?'Chưa ghi nhận ký hiệu tay hoặc bản dịch nào trong lượt này.'
+          :'Thời gian thực hành còn quá ngắn (< 5 giây).'
+      };
+    }
+    const timeFactor=Math.min(1,elapsed/20);
+    const signalFactor=Math.min(1,activeSignals/5);
+    const score=Math.round(signalFactor*70+timeFactor*25);
+    return {
+      score:Math.max(15,Math.min(98,score)),
+      detail:`Ghi nhận ${signStats.detectedCount} ký hiệu tự động và ${signStats.linesCount} dòng bản dịch trong ${elapsed} giây.`
+    };
+  }
+
+  if(elapsed<5){
+    return {
+      score:20,
+      detail:`Buổi luyện mới kéo dài ${elapsed} giây, cần nói tối thiểu 10–15 giây để đánh giá chính xác.`
+    };
+  }
+  if(wordsCount===0&&avgVolPct<3){
+    return {
+      score:22,
+      detail:`Không phát hiện tiếng nói rõ ràng (âm lượng TB ${avgVolPct}%, 0 từ nhận diện). Hãy kiểm tra mic hoặc nói to, rõ hơn.`
+    };
+  }
+
+  let score=25;
+  score+=Math.min(20,Math.round((elapsed/30)*20));
+  if(wordsCount===0)score-=10;
+  else score+=Math.min(25,Math.round((wordsCount/25)*25));
+  if(avgVolPct<3)score-=10;
+  else score+=Math.min(15,Math.round((avgVolPct/25)*15));
+  if(wpm>0){
+    if(wpm>=95&&wpm<=160)score+=20;
+    else if((wpm>=70&&wpm<95)||(wpm>160&&wpm<=190))score+=11;
+    else score+=4;
+  }
+
+  const finalScore=Math.max(10,Math.min(98,score));
+  let comment=`Thời gian ${elapsed} giây · ${wordsCount} từ · Tốc độ ~${wpm} từ/phút · Âm lượng TB ${avgVolPct}% · ${pauses} khoảng ngắt.`;
+  if(wordsCount===0&&avgVolPct>=3){
+    comment+=' (Có tín hiệu mic nhưng trình duyệt chưa nhận diện được mặt chữ tiếng Việt — hãy nói chậm và rõ hơn.)';
+  }else if(wpm>160){
+    comment+=' Tốc độ đang hơi nhanh, nên ngắt nghỉ rõ giữa các ý.';
+  }else if(wpm>0&&wpm<95){
+    comment+=' Tốc độ đang hơi chậm, có thể tăng nhịp tự nhiên hơn.';
+  }
+  return {score:finalScore,detail:comment};
+}
+
 async function populateCameraSelect(selectEl){
   if(!selectEl||!navigator.mediaDevices?.enumerateDevices)return;
   try{
@@ -653,7 +728,8 @@ function renderBodyLanguageRoom(){
   const syncBodyTimerDisplay=(sec)=>{const txt=fmtTime(sec);const cd=document.getElementById('bodyCountdown');if(cd)cd.textContent=txt;const fsT=document.getElementById('fsBodyTimer');if(fsT)fsT.textContent='⏱ '+txt};
   const evaluateBodyNow=()=>{
     sessionSeconds=bodyElapsed||Number(document.getElementById('bodyDur')?.value||45);
-    const lm=poseLatest;let score=76;let detail=`Đã luyện ${sessionSeconds} giây tư thế trước gương.`;
+    const lm=poseLatest;
+    let poseStats={hasPose:false,passed:0,total:4};
     if(lm){
       const vis=(i)=>lm[i]&&((lm[i].visibility??0)>0.45);
       const handFrame=vis(15)&&vis(16)&&[15,16].every(i=>lm[i].x>0.02&&lm[i].x<0.98&&lm[i].y>0.03&&lm[i].y<0.98);
@@ -661,9 +737,9 @@ function renderBodyLanguageRoom(){
       const shoulders=vis(11)&&vis(12)&&Math.abs(lm[11].y-lm[12].y)<0.12;
       const upright=vis(11)&&vis(12)&&vis(23)&&vis(24)&&Math.abs(((lm[11].x+lm[12].x)/2)-((lm[23].x+lm[24].x)/2))<0.18;
       const passed=[handFrame,noFace,shoulders,upright].filter(Boolean).length;
-      score=Math.max(50,Math.min(98,58+passed*10));
-      detail=`Đạt ${passed}/4 tiêu chí (${noFace?'Không che mặt':'Cần tránh che mặt'}, ${handFrame?'Tay rõ trong khung':'Cần đưa tay vào khung'}, ${shoulders?'Vai cân đối':'Cần cân vai'}).`;
+      poseStats={hasPose:true,passed,total:4};
     }
+    const {score,detail}=computeAccurateScore({elapsed:sessionSeconds,poseStats});
     const res=document.getElementById('bodyResult');res.classList.remove('hidden');
     const badgeInfo=saveSessionResult('Luyện ngôn ngữ cơ thể',score,sessionSeconds,detail);
     const deg=Math.round((score/100)*360);
@@ -897,12 +973,14 @@ function renderDeafSignRoom(){
     const spBtn=document.getElementById('signStop');if(spBtn)spBtn.disabled=true;
     if(evaluate){
       sessionSeconds=signSec||Number(document.getElementById('signDur')?.value||60);
-      const score=Math.max(55,Math.min(98,64+(sessionSeconds>=15?12:5)+Math.min(22,detectedCount*3+translatedLines.length*4)));
-      const note=`${detectedCount} ký hiệu mã hóa · ${translatedLines.length} dòng bản dịch`;
-      const badgeNote=saveSessionResult('Luyện tập khiếm thính',score,sessionSeconds,note);
+      const {score,detail}=computeAccurateScore({
+        elapsed:sessionSeconds,
+        signStats:{detectedCount,linesCount:translatedLines.length}
+      });
+      const badgeNote=saveSessionResult('Luyện tập khiếm thính',score,sessionSeconds,detail);
       const box=document.getElementById('signEvalBox');box.classList.remove('hidden');
       const deg=Math.round((score/100)*360);
-      box.innerHTML=`<div class="score-hero" style="margin:4px 0 10px"><div class="score-ring" style="--deg:${deg}deg"><b>${score}/100</b></div><div><h3 style="margin:0 0 4px">TỔNG HỢP LUYỆN TẬP KHIẾM THÍNH: ${score}/100</h3><p style="margin:0">Thời gian: ${sessionSeconds} giây · ${escapeHtml(note)}</p><small>${escapeHtml(badgeNote)}</small></div></div>${buildMultiSpeakerSummary(false)}`;
+      box.innerHTML=`<div class="score-hero" style="margin:4px 0 10px"><div class="score-ring" style="--deg:${deg}deg"><b>${score}/100</b></div><div><h3 style="margin:0 0 4px">TỔNG HỢP LUYỆN TẬP KHIẾM THÍNH: ${score}/100</h3><p style="margin:0">${escapeHtml(detail)}</p><small>${escapeHtml(badgeNote)}</small></div></div>${buildMultiSpeakerSummary(false)}`;
     }
   };
   activeRoomCleanup=()=>stopSignSession(false);
@@ -1012,10 +1090,11 @@ function openSkill(i){
 function updateVoiceCriteriaCards(wpm){const paceEl=document.getElementById('critPace');if(paceEl)paceEl.textContent=(wpm||0)+' từ/phút'}
 function finalizeVoiceCriteria(wpm,wordCount,avgVolPct){
   const setTxt=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val};
-  const baseRate=Math.min(96,Math.max(68,72+(wordCount>5?10:4)+(avgVolPct>=5?10:4)));
-  setTxt('critRound',baseRate+'%');setTxt('critClear',Math.min(96,baseRate+2)+'%');setTxt('critNoLisp',Math.min(95,baseRate-1)+'%');
-  setTxt('critEndings',Math.min(94,baseRate-2)+'%');setTxt('critStress',Math.min(95,baseRate+1)+'%');setTxt('critIntonation',Math.min(95,baseRate)+'%');
-  setTxt('critPace',(wpm?wpm+' từ/phút · ':'')+Math.min(98,Math.max(68,wpm>=80&&wpm<=170?90:78))+'%');
+  const hasVoice=wordCount>0||avgVolPct>=4;
+  const baseRate=hasVoice?Math.min(92,Math.max(35,35+(wordCount>5?20:10)+(avgVolPct>=6?20:10)+(wpm>=95&&wpm<=160?15:5))):25;
+  setTxt('critRound',baseRate+'%');setTxt('critClear',Math.min(94,baseRate+2)+'%');setTxt('critNoLisp',Math.max(20,baseRate-2)+'%');
+  setTxt('critEndings',Math.max(20,baseRate-3)+'%');setTxt('critStress',Math.min(92,baseRate+1)+'%');setTxt('critIntonation',Math.max(20,baseRate-1)+'%');
+  setTxt('critPace',(wpm?wpm+' từ/phút · ':'')+Math.min(95,Math.max(25,wpm>=95&&wpm<=160?88:hasVoice?62:25))+'%');
 }
 
 function renderScore(reason){
@@ -1024,20 +1103,17 @@ function renderScore(reason){
   const words=(recognitionText.match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu)||[]);
   const wpm=words.length?Math.round(words.length/(elapsed/60)):0;
   const avgVolPct=levelSamples.length?Math.round((levelSamples.reduce((a,b)=>a+b,0)/levelSamples.length)*100):0;
-  let overall=Math.max(55,Math.min(96,Math.round(64+(elapsed>=10?12:6)+(words.length>=5?12:5)+(avgVolPct>=5?6:0))));
-  let comment=`Đã hoàn thành ${elapsed} giây luyện tập.`;
+  const {score:overall,detail:comment}=computeAccurateScore({
+    elapsed,
+    wordsCount:words.length,
+    wpm,
+    avgVolPct,
+    pauses:pauseCount
+  });
   if(activeSkill===1){
-    const paceOk=wpm>=90&&wpm<=165;
-    overall=Math.max(60,Math.min(98,(words.length>0?(paceOk?86:75):70)+(pauseCount>=1?6:0)));
-    comment=wpm===0?`Thời gian ${elapsed} giây · Âm lượng TB ${avgVolPct}% · ${pauseCount} khoảng ngắt.`:wpm>165?`Tốc độ nói hơi nhanh (~${wpm} từ/phút), hãy ngắt nghỉ rõ hơn.`:wpm<90?`Tốc độ nói hơi chậm (~${wpm} từ/phút), hãy tăng nhịp nhẹ.`:`Tốc độ diễn đạt phù hợp (~${wpm} từ/phút) với ${pauseCount} khoảng ngắt.`;
     const paceTip=document.getElementById('paceTipText');if(paceTip)paceTip.textContent=comment;
   }else if(activeSkill===2){
     finalizeVoiceCriteria(wpm,words.length,avgVolPct);
-    overall=Math.max(62,Math.min(97,74+(words.length>=5?10:5)+(avgVolPct>=5?8:4)));
-    comment=`Đã tổng hợp giọng nói (${elapsed} giây · Âm lượng TB ${avgVolPct}% · Tốc độ ~${wpm} từ/phút).`;
-  }else if(activeSkill===3||activeSkill===5){
-    overall=Math.max(62,Math.min(98,74+(elapsed>=10?10:4)+(words.length>=4?8:4)+(avgVolPct>=5?4:0)));
-    comment=`Tốc độ ~${wpm} từ/phút · ${words.length} từ · Âm lượng TB ${avgVolPct}% · ${pauseCount} khoảng ngắt.`;
   }
   const badgeNote=saveSessionResult(skills[activeSkill].name,overall,elapsed,reason);
   const pinned=document.getElementById('currentScore');if(pinned)pinned.textContent=overall+'/100';
