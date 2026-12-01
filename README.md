@@ -142,7 +142,7 @@ main{
 
 .field{width:100%;padding:11px 13px;border:1px solid #c7e6e2;border-radius:13px;margin:6px 0 12px;background:#fff;color:#255b63;outline:none;font-size:16px}
 .field:focus{border-color:#288b8e;box-shadow:0 0 0 3px rgba(40,139,142,.15)}
-select.field.inline-select{width:auto;min-width:200px;max-width:100%;padding:8px 12px;margin:0;font-size:13.5px;font-weight:700}
+select.field.inline-select{width:auto;min-width:190px;max-width:100%;padding:8px 12px;margin:0;font-size:13.5px;font-weight:700}
 
 .activity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .mini{background:#f2fffc;border:1px solid #d5f0ec;border-radius:16px;padding:15px;margin:8px 0}
@@ -268,6 +268,26 @@ select.field.inline-select{width:auto;min-width:200px;max-width:100%;padding:8px
   color:#19545b;
   white-space:pre-line;
 }
+.letter-compose-bar{
+  background:#e9fbf5;
+  border:1px solid #bce8d8;
+  border-radius:14px;
+  padding:12px 14px;
+  margin-top:10px;
+}
+.letter-chip{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:34px;
+  height:34px;
+  padding:0 8px;
+  border-radius:10px;
+  background:#fff2bd;
+  color:#087d8b;
+  font-weight:900;
+  border:1px solid #ebd586;
+}
 
 .speaker-box{background:#f2fffc;border:1px solid #c9ece4;border-radius:16px;padding:14px 16px;margin-top:12px}
 .speaker-badge{display:inline-block;background:#dff7f0;color:#087d8b;font-weight:900;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:6px}
@@ -283,6 +303,10 @@ select.field.inline-select{width:auto;min-width:200px;max-width:100%;padding:8px
 .chat-msg.me{align-self:flex-end;background:#d9fff0;color:#17545a;border:1px solid #b5ebd6}
 .chat-msg.other{align-self:flex-start;background:#fff6cc;color:#3f565c;border:1px solid #f0e19c}
 .chat-meta{font-size:11.5px;font-weight:800;opacity:.75;margin-bottom:3px}
+
+.outline-card{background:#f4fbfa;border:1px solid #cfeae5;border-radius:16px;padding:15px;margin-top:12px}
+.outline-card ul{margin:6px 0 0;padding-left:20px}
+.outline-card li{margin:4px 0;line-height:1.5}
 
 .animal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px;margin-top:16px}
 .animal-card{border:1px solid #d7eee2;background:#fff;border-radius:20px;padding:15px 10px;text-align:center;cursor:pointer;color:var(--ink);box-shadow:0 6px 16px rgba(52,127,106,.08);transition:.18s}
@@ -398,7 +422,7 @@ const skills=[
  {name:'Luyện diễn đạt',emoji:'🗣️',usesMic:true,task:'Trình bày mạch lạc, chú ý tốc độ nói (từ/phút), số từ nhận diện và các khoảng ngắt giữa các ý chính.',steps:['Giữ tốc độ nói vừa phải (khoảng 110–150 từ/phút)','Ngắt nghỉ ngắn giữa các ý','Nói rõ từng cụm từ']},
  {name:'Luyện giọng nói',emoji:'🎤',usesMic:true,task:'Đọc hoặc trình bày chú ý tròn âm, rõ chữ, không nói ngọng/nuốt âm cuối, nhấn từ khóa và giữ ngữ điệu tự nhiên.',steps:['Mở khẩu hình rõ ràng, phát âm tròn âm','Giữ âm cuối của từ','Nhấn nhẹ vào từ khóa và thay đổi ngữ điệu']},
  {name:'Luyện phản xạ & ứng biến',emoji:'💬',usesMic:true,task:'Trả lời câu hỏi hoặc tình huống bất ngờ, theo dõi tốc độ nói, từ nhận diện, âm lượng và khoảng ngắt trực tiếp.',steps:['Trả lời thẳng vào ý chính','Giữ âm lượng ổn định','Dùng khoảng ngắt ngắn để sắp xếp ý']},
- {name:DEAF_SKILL_NAME,emoji:earAidSvg,usesMic:false,task:'Thực hành thuyết trình bằng ký hiệu tay trước camera gương và theo dõi bản dịch ký hiệu tay ngay ở phía dưới.',steps:['Đưa tay rõ ràng trong khung camera','Thực hiện từng cụm ký hiệu dứt khoát','Xem và lưu bản dịch ký hiệu tay phía dưới']},
+ {name:DEAF_SKILL_NAME,emoji:earAidSvg,usesMic:false,task:'Giơ từng chữ cái hoặc ký hiệu tay trước camera gương để hệ thống nhận diện và ghép thành từ/câu ở phía dưới.',steps:['Giơ tay rõ ràng, đủ sáng trong khung camera','Giữ ổn định dáng chữ cái khoảng 0,8 giây để chốt','Ghép các chữ cái thành từ hoặc lưu câu hoàn chỉnh']},
  {name:'Luyện tổng hợp',emoji:'🌟',usesMic:true,task:'Kết hợp toàn diện giọng nói, tốc độ, khoảng ngắt, tư thế trước camera và nhận bảng tổng hợp đánh giá chi tiết khi kết thúc.',steps:['Mở đầu rõ ràng, giữ tư thế tự tin','Điều chỉnh âm lượng và tốc độ hợp lý','Bấm Kết thúc & chấm điểm để xem báo cáo tổng hợp']}
 ];
 
@@ -645,12 +669,12 @@ function saveSessionResult(skillName,score,secs,notes){
 
   if(ciceroSupabase){
     const payload={
-      user_id:ciceroCloudUser?.id||null,
       client_id:clientId,
       display_name:playerName,
-      skill:skillName,
       score,
-      seconds:secs||0
+      skill:skillName,
+      seconds:secs||0,
+      updated_at:new Date().toISOString()
     };
     ciceroSupabase.from('practice_results').insert({
       user_id:ciceroCloudUser?.id||null,
@@ -658,7 +682,7 @@ function saveSessionResult(skillName,score,secs,notes){
       score,
       details:{seconds:secs||0,display_name:playerName,client_id:clientId}
     }).then(()=>{});
-    ciceroSupabase.from('cicero_leaderboard').upsert(payload,{onConflict:'client_id'}).then(()=>{});
+    ciceroSupabase.from('cicero_leaderboard_v2').upsert(payload,{onConflict:'client_id'}).then(()=>{});
   }
   return awardBadges(score>=80?10:score>=50?5:2,'theo điểm số');
 }
@@ -674,7 +698,7 @@ async function fetchAllUsersLeaderboard(){
   if(ciceroSupabase){
     try{
       const {data,error}=await ciceroSupabase
-        .from('cicero_leaderboard')
+        .from('cicero_leaderboard_v2')
         .select('client_id,display_name,score,skill,updated_at')
         .order('score',{ascending:false})
         .limit(100);
@@ -726,7 +750,7 @@ function buildScoreHero(score,title,subtitle){
 
 function renderBodyLanguageRoom(){
   let streamLocal=null,poseModel=null,poseReady=false,poseLatest=null,poseLoop=false,poseLoading=false,bodyTimerInt=null,bodyEndAt=0,bodyElapsed=0;
-  let totalFrames=0,detectedFrames=0,postureOk=0,handsOk=0,faceOk=0,shouldersOk=0;
+  let detectedFrames=0,postureOk=0,handsOk=0,faceOk=0,shouldersOk=0;
   resetSpeakerTracker();
   view.innerHTML=`
     <h1 class="hero">Luyện ngôn ngữ cơ thể</h1>
@@ -837,7 +861,6 @@ function renderBodyLanguageRoom(){
       poseModel=new window.Pose({locateFile:(file)=>'https://cdn.jsdelivr.net/npm/@mediapipe/pose/'+file});
       poseModel.setOptions({modelComplexity:0,smoothLandmarks:true,enableSegmentation:false,minDetectionConfidence:0.5,minTrackingConfidence:0.5});
       poseModel.onResults(results=>{
-        totalFrames++;
         const lm=results.poseLandmarks;
         if(!lm){poseLatest=null;const st=document.getElementById('autoBodyStatus');if(st)st.textContent='Chưa thấy đủ cơ thể trong khung gương.';return}
         detectedFrames++;
@@ -865,12 +888,12 @@ function renderBodyLanguageRoom(){
   document.getElementById('bodyEvalManual').onclick=()=>evaluateBodyNow();
   document.getElementById('bodyResetTurn').onclick=()=>{
     stopBodySession(false);resetSpeakerTracker();
-    totalFrames=0;detectedFrames=0;postureOk=0;handsOk=0;faceOk=0;shouldersOk=0;
+    detectedFrames=0;postureOk=0;handsOk=0;faceOk=0;shouldersOk=0;
     document.getElementById('bodyResult').classList.add('hidden');syncBodyTimerDisplay(Math.max(5,Number(document.getElementById('bodyDur')?.value||45)));
   };
   document.getElementById('bodyCamStart').onclick=async()=>{
     try{
-      resetSpeakerTracker();totalFrames=0;detectedFrames=0;postureOk=0;handsOk=0;faceOk=0;shouldersOk=0;
+      resetSpeakerTracker();detectedFrames=0;postureOk=0;handsOk=0;faceOk=0;shouldersOk=0;
       await loadPoseModel();
       streamLocal=await navigator.mediaDevices.getUserMedia({video:buildVideoConstraints(camSelect),audio:false});
       await populateCameraSelect(camSelect);
@@ -895,16 +918,38 @@ function renderBodyLanguageRoom(){
 function renderDeafSignRoom(){
   let signStream=null,signInt=null,signEndAt=0,signSec=0,signLoop=false;
   let poseSignModel=null,handsSignModel=null,latestHands=null;
-  let handTrace=[],lastCommittedAt=0,lastOutput='',detectedCount=0,translatedLines=[];
+  let holdCandidate=null,holdSince=0,lastCommittedAt=0,lastCommittedLetter='',detectedCount=0;
+  let spellLetters=[],translatedLines=[];
   resetSpeakerTracker();
-  const quickItems=['A','B','C','L','O','V','Y','Xin chào','Cảm ơn','Đồng ý','Không đồng ý','Quan trọng','Dừng lại'];
+
+  const alphabetGuide=[
+    ['A','Nắm tay, ngón cái áp sát bên ngón trỏ'],
+    ['B','4 ngón thẳng sát nhau, ngón cái gập ngang lòng bàn tay'],
+    ['C','Bàn tay cong mở hình chữ C'],
+    ['D','Ngón trỏ giơ thẳng, các ngón còn lại chạm ngón cái'],
+    ['E','Các ngón gập xuống chạm đầu ngón cái'],
+    ['F','Ngón trỏ và ngón cái chạm tròn, 3 ngón kia xòe thẳng'],
+    ['G','Ngón trỏ và ngón cái duỗi ngang song song'],
+    ['I','Chỉ duỗi ngón út thẳng lên'],
+    ['K','Ngón trỏ và ngón giữa duỗi chữ V, ngón cái chạm giữa'],
+    ['L','Ngón trỏ thẳng đứng + ngón cái duỗi ngang tạo góc L'],
+    ['M','Ngón cái luồn dưới 3 ngón (trỏ, giữa, áp út)'],
+    ['N','Ngón cái luồn dưới 2 ngón (trỏ, giữa)'],
+    ['O','Các đầu ngón tay chụm tròn chạm ngón cái'],
+    ['R','Ngón trỏ và ngón giữa bắt chéo nhau'],
+    ['U','Ngón trỏ và ngón giữa thẳng đứng sát nhau'],
+    ['V','Ngón trỏ và ngón giữa mở rộng chữ V'],
+    ['W','3 ngón (trỏ, giữa, áp út) duỗi thẳng mở rộng'],
+    ['Y','Ngón cái và ngón út duỗi ra, 3 ngón giữa gập']
+  ];
+
   view.innerHTML=`
     <h1 class="hero">${DEAF_SKILL_NAME}</h1>
     <section class="content-area">
       <div class="panel">
         <button class="btn alt" id="back">← Quay lại luyện tập</button>
         <div class="studio-card" style="margin-top:12px">
-          <div class="studio-head"><div class="studio-icon">🦻</div><div><h2>Camera gương ký hiệu tay</h2><div class="small-note">Tự động theo dõi bàn tay &amp; mã hóa động tác thành chữ cái / từ · Hỗ trợ camera ngoại vi</div></div></div>
+          <div class="studio-head"><div class="studio-icon">🦻</div><div><h2>Camera gương nhận diện chữ cái ký hiệu tay</h2><div class="small-note">Nhớ &amp; phân biệt từng chữ cái (A–Y) theo dáng ngón tay · Hỗ trợ camera ngoại vi</div></div></div>
           <div class="session-controls">
             <select class="field inline-select" id="signCamSelect" aria-label="Chọn camera hoặc camera ngoại vi"><option value="">📹 Camera mặc định (Tự động)</option></select>
             <button class="btn alt" id="signRefreshCam" type="button">↻ Quét cam</button>
@@ -918,27 +963,54 @@ function renderDeafSignRoom(){
           <div class="countdown" id="signCountdown">01:00</div>
           <div class="camera-frame" id="signCamFrame">
             <div class="fullscreen-hud"><span class="fs-badge" id="fsSignTimer">⏱ 01:00</span><button type="button" class="fs-exit-btn" id="fsSignExit">✕ Thoát màn hình</button></div>
-            <div class="camera-placeholder" id="signCamPlaceholder"><span class="big">🦻</span><b>Camera gương ký hiệu tay</b><p>Bấm “Bật cam &amp; bấm giờ” và đưa tay rõ vào khung để tự động mã hóa chữ cái / từ.</p></div>
+            <div class="camera-placeholder" id="signCamPlaceholder"><span class="big">🦻</span><b>Camera gương chữ cái ký hiệu tay</b><p>Bấm “Bật cam &amp; bấm giờ”, giơ 1 chữ cái rõ trước camera và giữ ~0,8 giây để hệ thống nhận diện.</p></div>
             <video id="signCam" class="mirror-cam hidden" autoplay muted playsinline webkit-playsinline></video>
           </div>
-          <p id="signCamMsg" class="small-note">Đưa bàn tay vào vùng sáng rõ trước camera, giữ một nhịp động tác rồi thả lỏng/chuyển nhịp để chốt chữ.</p>
+          <p id="signCamMsg" class="small-note">Giơ bàn tay hướng về camera, giữ dáng chữ cái ổn định khoảng 0,8s để chốt chữ; đổi chữ khác hoặc bấm nút nhanh để ghép từ.</p>
         </div>
+
         <div class="sign-translation-box">
-          <h2>✋ Bản dịch ký hiệu tay</h2>
-          <p class="small-note" id="signHint">Tự động mã hóa dáng tay &amp; chuyển động của người trên màn hình thành chữ cái hoặc từ muốn nói.</p>
-          <div id="speakerLiveStatus" class="small-note">Người ký hiệu chính: Người 1 · Trạng thái tay: Chờ camera</div>
-          <div class="sign-live-output" id="signTranslationOutput">Chưa có ký hiệu nào được dịch. Hãy làm 1 động tác tay trước camera hoặc chọn chữ/từ nhanh bên dưới.</div>
-          <div class="session-controls" style="margin-top:10px">${quickItems.map(w=>`<button class="btn alt" type="button" data-quickword="${escapeHtml(w)}">${escapeHtml(w)}</button>`).join('')}</div>
+          <h2>✋ Nhận diện chữ cái &amp; bản dịch ký hiệu tay</h2>
+          <div id="speakerLiveStatus" class="small-note">Người ký hiệu chính: Người 1 · Dáng tay hiện tại: Chờ camera</div>
+
+          <div class="letter-compose-bar">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <b>🔤 Chuỗi chữ cái đang nhận / ghép thành từ:</b>
+              <span class="small-note" id="holdProgressLabel">Giữ chữ cái để chốt</span>
+            </div>
+            <div id="letterChipsRow" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;min-height:36px;align-items:center">
+              <span class="small-note">Chưa có chữ cái nào được chốt.</span>
+            </div>
+            <div class="session-controls">
+              <button class="btn" id="commitWordBtn" type="button">✓ Chốt chữ cái thành từ</button>
+              <button class="btn alt" id="undoLetterBtn" type="button">⌫ Xóa chữ cuối</button>
+              <button class="btn alt" id="clearLettersBtn" type="button">Xóa chuỗi chữ</button>
+            </div>
+          </div>
+
+          <div class="sign-live-output" id="signTranslationOutput" style="margin-top:12px">Chưa có từ hoặc câu nào được lưu. Hãy giơ chữ cái trước camera hoặc bấm chữ cái nhanh bên dưới.</div>
+
+          <div class="session-controls" style="margin-top:10px">
+            ${alphabetGuide.map(([ch,desc])=>`<button class="btn alt" type="button" data-quickletter="${ch}" title="${escapeHtml(ch+': '+desc)}">${ch}</button>`).join('')}
+          </div>
+
           <div class="session-controls" style="margin-top:12px">
             <input class="field" id="signManualInput" placeholder="Gõ chữ cái hoặc câu người ký hiệu muốn nói..." style="flex:1;min-width:200px;margin:0">
             <button class="btn" id="signAddLine" type="button">＋ Thêm vào bản dịch</button>
             <button class="btn alt" id="signClearLines" type="button">Xóa bản dịch</button>
           </div>
+
+          <div class="body-guide" style="margin-top:12px">
+            <b>📖 Bảng nhớ dáng tay từng chữ cái (A–Y)</b>
+            <div class="small-note" style="margin-top:4px">${alphabetGuide.map(([ch,desc])=>`<b>${ch}:</b> ${escapeHtml(desc)}`).join(' · ')}</div>
+          </div>
+
           <div id="signEvalBox" class="result hidden"></div>
         </div>
       </div>
     </section>
   `;
+
   const camSelect=document.getElementById('signCamSelect');
   populateCameraSelect(camSelect);
   document.getElementById('signRefreshCam').onclick=()=>populateCameraSelect(camSelect);
@@ -946,78 +1018,154 @@ function renderDeafSignRoom(){
   const frame=document.getElementById('signCamFrame');
   const video=document.getElementById('signCam');
   const outEl=document.getElementById('signTranslationOutput');
-  const setHandStatus=(s)=>{const el=document.getElementById('speakerLiveStatus');if(el)el.textContent=`Người ký hiệu chính: Người ${currentSpeakerIdx+1} · ${s}`};
-  const renderTranslations=()=>{
-    if(!translatedLines.length){outEl.textContent='Chưa có ký hiệu nào được dịch. Hãy làm 1 động tác tay trước camera hoặc chọn chữ/từ nhanh bên dưới.';return}
-    outEl.textContent=translatedLines.join('\n');outEl.scrollTop=outEl.scrollHeight;
+  const chipsEl=document.getElementById('letterChipsRow');
+  const holdLabelEl=document.getElementById('holdProgressLabel');
+
+  const setHandStatus=(s)=>{
+    const el=document.getElementById('speakerLiveStatus');
+    if(el)el.textContent=`Người ký hiệu chính: Người ${currentSpeakerIdx+1} · ${s}`;
   };
+
+  const renderLetterChips=()=>{
+    if(!spellLetters.length){
+      chipsEl.innerHTML='<span class="small-note">Chưa có chữ cái nào được chốt.</span>';
+      return;
+    }
+    chipsEl.innerHTML=spellLetters.map(ch=>`<span class="letter-chip">${escapeHtml(ch)}</span>`).join('');
+  };
+
+  const renderTranslations=()=>{
+    if(!translatedLines.length){
+      outEl.textContent='Chưa có từ hoặc câu nào được lưu. Hãy giơ chữ cái trước camera hoặc bấm chữ cái nhanh bên dưới.';
+      return;
+    }
+    outEl.textContent=translatedLines.join('\n');
+    outEl.scrollTop=outEl.scrollHeight;
+  };
+
   const pushDecodedLine=(text)=>{
     const clean=String(text||'').trim();if(!clean)return;
     const t=new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-    translatedLines.push(`[${t}] Người ${currentSpeakerIdx+1} muốn nói: ${clean}`);renderTranslations();
+    translatedLines.push(`[${t}] Người ${currentSpeakerIdx+1} ký hiệu: ${clean}`);
+    renderTranslations();
   };
+
+  const addLetterToSpell=(letter)=>{
+    const ch=String(letter||'').toUpperCase();
+    if(!ch)return;
+    spellLetters.push(ch);
+    detectedCount++;
+    recordSpeakerWords(1);
+    renderLetterChips();
+  };
+
+  const commitCurrentWord=()=>{
+    if(!spellLetters.length)return;
+    const word=spellLetters.join('');
+    spellLetters=[];
+    renderLetterChips();
+    pushDecodedLine(`${word} (từ ghép từ chữ cái)`);
+  };
+
   const loadScriptOnce=(src,check)=>new Promise((resolve,reject)=>{
     if(check())return resolve(true);
     const ex=document.querySelector(`script[src="${src}"]`);
     if(ex){ex.addEventListener('load',()=>resolve(true),{once:true});ex.addEventListener('error',()=>reject(new Error('Không tải được '+src)),{once:true});return}
     const sc=document.createElement('script');sc.src=src;sc.onload=()=>resolve(true);sc.onerror=()=>reject(new Error('Không tải được '+src));document.head.appendChild(sc);
   });
-  const analyzeHandShape=(lm21)=>{
-    if(!lm21||lm21.length<21)return {shape:'unknown',label:'Chưa rõ bàn tay'};
-    const wrist=lm21[0],dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),palm=Math.max(0.05,dist(lm21[0],lm21[9]));
-    const idx=dist(lm21[8],wrist)>dist(lm21[6],wrist)*1.12,mid=dist(lm21[12],wrist)>dist(lm21[10],wrist)*1.12;
-    const ring=dist(lm21[16],wrist)>dist(lm21[14],wrist)*1.12,pnk=dist(lm21[20],wrist)>dist(lm21[18],wrist)*1.12;
-    const thumb=dist(lm21[4],lm21[17])>palm*0.85,pinch=dist(lm21[4],lm21[8])/palm;
-    const ext=[idx,mid,ring,pnk].filter(Boolean).length;
-    if(pinch<0.42&&ext<=2)return {shape:'O',label:'Chụm tròn (O)'};
-    if(ext===0&&!thumb)return {shape:'A',label:'Nắm tay (A)'};
-    if(ext===4)return {shape:'B',label:'Mở 4 ngón (B)'};
-    if(idx&&mid&&!ring&&!pnk)return {shape:'V',label:'2 ngón chữ V'};
-    if(idx&&!mid&&!ring&&!pnk&&thumb)return {shape:'L',label:'Chữ L'};
-    if(!idx&&!mid&&!ring&&pnk&&thumb)return {shape:'Y',label:'Chữ Y'};
-    if(pinch>=0.42&&pinch<=0.85&&ext>=2)return {shape:'C',label:'Cong hình C'};
-    return {shape:'MOVE',label:`Động tác ${ext+1} ngón`};
-  };
-  const countFlips=(arr,step=0.06)=>{let dir=0,flips=0;for(let i=1;i<arr.length;i++){const d=arr[i]-arr[i-1];if(Math.abs(d)<step)continue;const nd=d>0?1:-1;if(dir!==0&&nd!==dir)flips++;dir=nd}return flips};
-  const decodeGestureToText=(trace)=>{
-    if(!trace.length)return null;
-    const last=trace[trace.length-1],xs=trace.map(p=>p.x),ys=trace.map(p=>p.y);
-    const spanX=Math.max(...xs)-Math.min(...xs),spanY=Math.max(...ys)-Math.min(...ys);
-    const fx=countFlips(xs,0.055),fy=countFlips(ys,0.055),moving=Math.max(spanX,spanY)>0.11;
-    if(moving&&fx>=2&&last.shape==='B')return 'Xin chào';
-    if(moving&&fy>=2&&last.shape==='A')return 'Không đồng ý';
-    if(moving&&spanY>0.14&&ys[ys.length-1]<ys[0]-0.08)return 'Quan trọng';
-    if(moving&&spanY>0.12&&ys[ys.length-1]>ys[0]+0.08&&last.shape==='B')return 'Cảm ơn';
-    if(moving&&spanX>0.14&&xs[xs.length-1]>xs[0]+0.1)return 'Đồng ý';
-    if(moving&&spanX>0.14&&xs[xs.length-1]<xs[0]-0.1)return 'Dừng lại';
-    if(['A','B','C','L','O','V','Y'].includes(last.shape))return `Chữ “${last.shape}”`;
+
+  const classifyAlphabetHand=(lm21)=>{
+    if(!lm21||lm21.length<21)return null;
+    const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+    const wrist=lm21[0];
+    const palm=Math.max(0.05,dist(wrist,lm21[9]));
+    const indexExt=dist(lm21[8],wrist)>dist(lm21[6],wrist)*1.12;
+    const middleExt=dist(lm21[12],wrist)>dist(lm21[10],wrist)*1.12;
+    const ringExt=dist(lm21[16],wrist)>dist(lm21[14],wrist)*1.12;
+    const pinkyExt=dist(lm21[20],wrist)>dist(lm21[18],wrist)*1.12;
+    const thumbOut=dist(lm21[4],lm21[17])>palm*0.86;
+    const thumbAcross=dist(lm21[4],lm21[13])<palm*0.58;
+    const pinchThumbIndex=dist(lm21[4],lm21[8])/palm;
+    const pinchThumbMiddle=dist(lm21[4],lm21[12])/palm;
+    const idxMidGap=dist(lm21[8],lm21[12])/palm;
+    const midRingGap=dist(lm21[12],lm21[16])/palm;
+    const ringPinkyGap=dist(lm21[16],lm21[20])/palm;
+
+    if(indexExt&&!middleExt&&!ringExt&&!pinkyExt&&thumbOut)return {letter:'L',desc:'Chữ L'};
+    if(indexExt&&!middleExt&&!ringExt&&!pinkyExt&&!thumbOut)return {letter:'D',desc:'Chữ D'};
+    if(!indexExt&&!middleExt&&!ringExt&&pinkyExt&&!thumbOut)return {letter:'I',desc:'Chữ I'};
+    if(!indexExt&&!middleExt&&!ringExt&&pinkyExt&&thumbOut)return {letter:'Y',desc:'Chữ Y'};
+    if(indexExt&&middleExt&&!ringExt&&!pinkyExt&&idxMidGap>0.26)return {letter:'V',desc:'Chữ V'};
+    if(indexExt&&middleExt&&!ringExt&&!pinkyExt&&idxMidGap<=0.26)return {letter:'R',desc:'Chữ R'};
+    if(indexExt&&middleExt&&!ringExt&&!pinkyExt&&thumbAcross)return {letter:'U',desc:'Chữ U'};
+    if(indexExt&&middleExt&&ringExt&&!pinkyExt)return {letter:'W',desc:'Chữ W'};
+    if(pinchThumbIndex<0.36&&middleExt&&ringExt&&pinkyExt)return {letter:'F',desc:'Chữ F'};
+    if(indexExt&&middleExt&&ringExt&&pinkyExt&&idxMidGap<0.24&&midRingGap<0.24&&ringPinkyGap<0.24)return {letter:'B',desc:'Chữ B'};
+    if(pinchThumbIndex<0.42&&!middleExt&&!ringExt&&!pinkyExt)return {letter:'O',desc:'Chữ O'};
+    if(indexExt&&middleExt&&!ringExt&&!pinkyExt&&pinchThumbMiddle<0.55)return {letter:'K',desc:'Chữ K'};
+    if(!indexExt&&!middleExt&&!ringExt&&!pinkyExt&&pinchThumbIndex<0.52)return {letter:'E',desc:'Chữ E'};
+    if(!indexExt&&!middleExt&&!ringExt&&!pinkyExt&&dist(lm21[4],lm21[16])<palm*0.42)return {letter:'M',desc:'Chữ M'};
+    if(!indexExt&&!middleExt&&!ringExt&&!pinkyExt&&dist(lm21[4],lm21[12])<palm*0.42)return {letter:'N',desc:'Chữ N'};
+    if(!indexExt&&!middleExt&&!ringExt&&!pinkyExt&&!thumbOut)return {letter:'A',desc:'Chữ A'};
+    if(pinchThumbIndex>=0.42&&pinchThumbIndex<=0.88&&indexExt&&!ringExt)return {letter:'C',desc:'Chữ C'};
+    if(indexExt&&!middleExt&&!ringExt&&!pinkyExt&&thumbOut&&Math.abs(lm21[8].y-lm21[4].y)<palm*0.45)return {letter:'G',desc:'Chữ G'};
+
     return null;
   };
-  const syncSignTimer=(s)=>{const str=fmtTime(s);const cd=document.getElementById('signCountdown');if(cd)cd.textContent=str;const fsT=document.getElementById('fsSignTimer');if(fsT)fsT.textContent='⏱ '+str};
+
+  const syncSignTimer=(s)=>{
+    const str=fmtTime(s);
+    const cd=document.getElementById('signCountdown');if(cd)cd.textContent=str;
+    const fsT=document.getElementById('fsSignTimer');if(fsT)fsT.textContent='⏱ '+str;
+  };
+
   const loadSignModels=async()=>{
     try{
       if(!handsSignModel){
         await loadScriptOnce('https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js',()=>!!window.Hands);
         handsSignModel=new window.Hands({locateFile:(file)=>'https://cdn.jsdelivr.net/npm/@mediapipe/hands/'+file});
-        handsSignModel.setOptions({maxNumHands:1,modelComplexity:1,minDetectionConfidence:0.6,minTrackingConfidence:0.55});
+        handsSignModel.setOptions({maxNumHands:1,modelComplexity:1,minDetectionConfidence:0.65,minTrackingConfidence:0.6});
         handsSignModel.onResults(results=>{
-          const lm21=results.multiHandLandmarks?.[0];if(!lm21){latestHands=null;return}
-          const shapeInfo=analyzeHandShape(lm21),wrist=lm21[0],now=Date.now();
-          latestHands={x:wrist.x,y:wrist.y,...shapeInfo,t:now};
-          setHandStatus(`Đang nhận tay: ${shapeInfo.label}`);
-          const prev=handTrace[handTrace.length-1],moved=prev?Math.hypot(wrist.x-prev.x,wrist.y-prev.y):0.1;
-          if(moved>0.025||!prev||prev.shape!==shapeInfo.shape){handTrace.push({x:wrist.x,y:wrist.y,shape:shapeInfo.shape,t:now});if(handTrace.length>24)handTrace.shift()}
-          if(handTrace.length>=3&&(!prev||moved<0.02)&&(now-lastCommittedAt>1350)){
-            const decoded=decodeGestureToText(handTrace);
-            if(decoded&&(decoded!==lastOutput||(now-lastCommittedAt>2600))){
-              detectedCount++;lastCommittedAt=now;lastOutput=decoded;
-              recordSpeakerWords((decoded.match(/[\p{L}\p{N}]+/gu)||[]).length);pushDecodedLine(decoded);
+          const lm21=results.multiHandLandmarks?.[0];
+          const now=Date.now();
+          if(!lm21){
+            latestHands=null;
+            holdCandidate=null;holdSince=0;
+            if(holdLabelEl)holdLabelEl.textContent='Đưa bàn tay vào khung camera';
+            return;
+          }
+          const info=classifyAlphabetHand(lm21);
+          latestHands=info;
+          if(!info){
+            setHandStatus('Đang dò dáng chữ cái...');
+            if(holdLabelEl)holdLabelEl.textContent='Chưa khớp rõ chữ cái — giữ ngón tay rõ nét hơn';
+            holdCandidate=null;holdSince=0;
+            return;
+          }
+
+          setHandStatus(`Đang nhận chữ cái: ${info.letter} (${info.desc})`);
+          if(holdCandidate!==info.letter){
+            holdCandidate=info.letter;
+            holdSince=now;
+          }
+          const heldMs=now-holdSince;
+          const reqMs=750;
+          const pct=Math.min(100,Math.round((heldMs/reqMs)*100));
+          if(holdLabelEl)holdLabelEl.textContent=`Chữ “${info.letter}”: giữ ${pct}% (${(heldMs/1000).toFixed(1)}s / 0.8s)`;
+
+          if(heldMs>=reqMs&&(now-lastCommittedAt>1150)){
+            if(info.letter!==lastCommittedLetter||(now-lastCommittedAt>2200)){
+              lastCommittedAt=now;
+              lastCommittedLetter=info.letter;
+              addLetterToSpell(info.letter);
+              if(holdLabelEl)holdLabelEl.textContent=`Đã chốt chữ cái “${info.letter}”! Giơ chữ tiếp theo hoặc bấm Chốt từ.`;
             }
-            handTrace=[{x:wrist.x,y:wrist.y,shape:shapeInfo.shape,t:now}];
+            holdSince=now;
           }
         });
       }
     }catch(e){}
+
     try{
       if(!poseSignModel){
         await loadScriptOnce('https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js',()=>!!window.Pose);
@@ -1026,44 +1174,40 @@ function renderDeafSignRoom(){
         poseSignModel.onResults(results=>{
           const lm=results.poseLandmarks;if(!lm)return;
           if(lm[0]){if(prevPersonX!==null&&Math.abs(lm[0].x-prevPersonX)>0.22)maybeSwitchSpeaker('đổi người ký hiệu');prevPersonX=lm[0].x}
-          if(!latestHands){
-            const lw=lm[15],rw=lm[16],hand=(lw&&(lw.visibility??0)>0.5)?lw:(rw&&(rw.visibility??0)>0.5)?rw:null;
-            if(hand){
-              const now=Date.now();setHandStatus('Theo dõi cổ tay');
-              const prev=handTrace[handTrace.length-1],moved=prev?Math.hypot(hand.x-prev.x,hand.y-prev.y):0.1;
-              if(moved>0.04){handTrace.push({x:hand.x,y:hand.y,shape:'MOVE',t:now});if(handTrace.length>24)handTrace.shift()}
-              else if(handTrace.length>=4&&(now-lastCommittedAt>1500)){
-                const decoded=decodeGestureToText(handTrace);
-                if(decoded&&(decoded!==lastOutput||(now-lastCommittedAt>2800))){
-                  detectedCount++;lastCommittedAt=now;lastOutput=decoded;
-                  recordSpeakerWords((decoded.match(/[\p{L}\p{N}]+/gu)||[]).length);pushDecodedLine(decoded);
-                }
-                handTrace=[{x:hand.x,y:hand.y,shape:'MOVE',t:now}];
-              }
-            }
-          }
         });
       }
     }catch(e){}
   };
-  const runSignLoop=async()=>{if(signLoop)return;signLoop=true;while(signStream&&signLoop){if(video.readyState>=2){if(handsSignModel){try{await handsSignModel.send({image:video})}catch(e){}}if(poseSignModel){try{await poseSignModel.send({image:video})}catch(e){}}}await new Promise(r=>setTimeout(r,170))}};
+
+  const runSignLoop=async()=>{
+    if(signLoop)return;signLoop=true;
+    while(signStream&&signLoop){
+      if(video.readyState>=2){
+        if(handsSignModel){try{await handsSignModel.send({image:video})}catch(e){}}
+        if(poseSignModel){try{await poseSignModel.send({image:video})}catch(e){}}
+      }
+      await new Promise(r=>setTimeout(r,140));
+    }
+  };
+
   const stopSignSession=(evaluate=true)=>{
     if(signInt){clearInterval(signInt);signInt=null}
-    signLoop=false;handTrace=[];latestHands=null;exitFullScreenMode(frame);
+    signLoop=false;latestHands=null;holdCandidate=null;holdSince=0;exitFullScreenMode(frame);
     if(signStream){signStream.getTracks().forEach(t=>t.stop());signStream=null}
     video.srcObject=null;video.classList.add('hidden');
     document.getElementById('signCamPlaceholder').classList.remove('hidden');
     const stBtn=document.getElementById('signStart');if(stBtn)stBtn.disabled=false;
     const spBtn=document.getElementById('signStop');if(spBtn)spBtn.disabled=true;
     if(evaluate){
+      if(spellLetters.length)commitCurrentWord();
       sessionSeconds=signSec||Number(document.getElementById('signDur')?.value||60);
       const totalItems=detectedCount+translatedLines.length;
-      const score=totalItems===0?30:Math.min(98,48+Math.min(35,detectedCount*7)+Math.min(15,translatedLines.length*4));
+      const score=totalItems===0?30:Math.min(98,48+Math.min(35,detectedCount*6)+Math.min(15,translatedLines.length*4));
       const remarks=[
         totalItems===0
-          ?'<b>Ký hiệu tay:</b> Chưa ghi nhận ký hiệu hoặc dòng bản dịch nào trong lượt tập.'
-          :`<b>Ký hiệu tay:</b> Nhận diện tự động <b>${detectedCount}</b> ký hiệu và ghi nhận <b>${translatedLines.length}</b> dòng bản dịch trong <b>${sessionSeconds} giây</b>.`,
-        `<b>Đánh giá nhịp trình bày:</b> ${totalItems>=4?'Chuỗi ký hiệu rõ nhịp, duy trì tương tác đều đặn.':totalItems>0?'Đã có tín hiệu ký hiệu, có thể thực hiện thêm nhiều cụm từ liền mạch hơn.':'Cần đưa bàn tay rõ vào vùng sáng trước camera hoặc chọn/nhập nội dung bản dịch để luyện đầy đủ.'}`
+          ?'<b>Nhận diện chữ cái ký hiệu:</b> Chưa ghi nhận chữ cái hoặc dòng bản dịch nào trong lượt luyện.'
+          :`<b>Nhận diện chữ cái ký hiệu:</b> Đã ghi nhận <b>${detectedCount}</b> chữ cái/ký hiệu và <b>${translatedLines.length}</b> dòng bản dịch trong <b>${sessionSeconds} giây</b>.`,
+        `<b>Đánh giá độ rõ nét:</b> ${totalItems>=5?'Thực hiện chữ cái rõ ràng, giữ nhịp đều và ghép từ tốt.':totalItems>0?'Đã nhận diện được chữ cái, nên giữ dáng tay ổn định hơn để hệ thống chốt nhanh và chính xác hơn.':'Cần giơ bàn tay đủ sáng vào khung hình hoặc thử bấm chữ cái nhanh để kiểm tra.'}`
       ];
       const badgeNote=saveSessionResult(DEAF_SKILL_NAME,score,sessionSeconds,remarks.map(x=>x.replace(/<[^>]+>/g,'')).join(' '));
       const box=document.getElementById('signEvalBox');box.classList.remove('hidden');
@@ -1077,13 +1221,15 @@ function renderDeafSignRoom(){
       `;
     }
   };
+
   activeRoomCleanup=()=>stopSignSession(false);
   document.getElementById('signFullBtn').onclick=()=>enterFullScreenMode(frame);
   document.getElementById('fsSignExit').onclick=()=>exitFullScreenMode(frame);
   document.getElementById('signDur').onchange=e=>syncSignTimer(Math.max(5,Number(e.target.value||60)));
   document.getElementById('signStart').onclick=async()=>{
     try{
-      resetSpeakerTracker();handTrace=[];lastOutput='';latestHands=null;await loadSignModels();
+      resetSpeakerTracker();spellLetters=[];renderLetterChips();lastCommittedLetter='';lastCommittedAt=0;holdCandidate=null;holdSince=0;
+      await loadSignModels();
       signStream=await navigator.mediaDevices.getUserMedia({video:buildVideoConstraints(camSelect),audio:false});
       await populateCameraSelect(camSelect);
       video.srcObject=signStream;video.classList.remove('hidden');await video.play().catch(()=>{});
@@ -1101,14 +1247,19 @@ function renderDeafSignRoom(){
     }catch(e){document.getElementById('signCamMsg').textContent='Không mở được camera: '+e.message}
   };
   document.getElementById('signStop').onclick=()=>stopSignSession(true);
-  document.querySelectorAll('[data-quickword]').forEach(btn=>{
-    btn.onclick=()=>{const word=btn.dataset.quickword||'';if(!word)return;detectedCount++;recordSpeakerWords((word.match(/[\p{L}\p{N}]+/gu)||[]).length);pushDecodedLine(word)};
+  document.querySelectorAll('[data-quickletter]').forEach(btn=>{
+    btn.onclick=()=>addLetterToSpell(btn.dataset.quickletter);
   });
+  document.getElementById('commitWordBtn').onclick=commitCurrentWord;
+  document.getElementById('undoLetterBtn').onclick=()=>{spellLetters.pop();renderLetterChips()};
+  document.getElementById('clearLettersBtn').onclick=()=>{spellLetters=[];renderLetterChips()};
   document.getElementById('signAddLine').onclick=()=>{
     const inp=document.getElementById('signManualInput'),txt=(inp.value||'').trim();if(!txt)return;
-    detectedCount++;recordSpeakerWords((txt.match(/[\p{L}\p{N}]+/gu)||[]).length);pushDecodedLine(txt);inp.value='';
+    detectedCount+=(txt.match(/[\p{L}\p{N}]/gu)||[]).length;
+    recordSpeakerWords((txt.match(/[\p{L}\p{N}]+/gu)||[]).length);
+    pushDecodedLine(txt);inp.value='';
   };
-  document.getElementById('signClearLines').onclick=()=>{translatedLines=[];detectedCount=0;lastOutput='';lastCommittedAt=0;handTrace=[];renderTranslations()};
+  document.getElementById('signClearLines').onclick=()=>{translatedLines=[];spellLetters=[];detectedCount=0;lastCommittedLetter='';renderLetterChips();renderTranslations()};
   document.getElementById('back').onclick=()=>{stopSignSession(false);home()};
 }
 
@@ -1235,25 +1386,20 @@ function buildVoiceReviewBeforeScore(wordsCount,wpm,avgVolPct,voiceRatioPct,paus
 
 function computeAccurateSpeechScore(wordsCount,wpm,avgVolPct,voiceRatioPct,pauses,elapsed){
   let score=15;
-
-  // 1. Khả năng diễn đạt & nhận diện từ (tối đa 35 điểm)
   if(wordsCount>=15)score+=35;
   else if(wordsCount>=6)score+=26;
   else if(wordsCount>0)score+=16;
 
-  // 2. Tốc độ nói chuẩn (tối đa 25 điểm)
   if(wordsCount>0){
     if(wpm>=100&&wpm<=155)score+=25;
     else if(wpm>=80&&wpm<=175)score+=18;
     else score+=10;
   }
 
-  // 3. Tín hiệu âm lượng & độ duy trì giọng nói (tối đa 25 điểm)
   if(avgVolPct>=6&&voiceRatioPct>=35)score+=25;
   else if(avgVolPct>=3&&voiceRatioPct>=15)score+=16;
   else if(avgVolPct>=2)score+=8;
 
-  // 4. Ngắt nghỉ hợp lý theo thời lượng (tối đa 15 điểm)
   const expectedMaxPauses=Math.max(2,Math.ceil(elapsed/12));
   if(wordsCount>0&&pauses>=1&&pauses<=expectedMaxPauses)score+=15;
   else if(wordsCount>0&&pauses===0)score+=8;
@@ -1388,6 +1534,29 @@ async function startPractice(){
   }catch(e){cleanupPractice();const m=document.getElementById('camMsg');if(m)m.textContent='Không mở được camera/micro: '+e.message}
 }
 
+function generateSpeechOutline(topic,audience,durationMins){
+  const t=topic.trim();
+  const aud=audience.trim()||'người nghe';
+  const dur=durationMins||'2 phút';
+  return {
+    title:t,
+    meta:`Thời lượng gợi ý: ${dur} · Đối tượng: ${aud}`,
+    opening:[
+      `Lời chào &amp; dẫn nhập: Chào ${escapeHtml(aud)}, hôm nay mình muốn chia sẻ về chủ đề “${escapeHtml(t)}”.`,
+      `Câu hỏi / tình huống mở đầu: Vì sao “${escapeHtml(t)}” lại gần gũi và đáng quan tâm với mỗi chúng ta?`
+    ],
+    body:[
+      `Ý 1 — Khái niệm &amp; thực tế: Giải thích ngắn gọn “${escapeHtml(t)}” là gì và nêu 1 biểu hiện quen thuộc hằng ngày.`,
+      `Ý 2 — Lợi ích / tác động chính: Nêu 2 lý do hoặc ví dụ cụ thể cho thấy vấn đề này quan trọng ra sao.`,
+      `Ý 3 — Góc nhìn &amp; giải pháp: Đề xuất 1 hành động thực tế mà ${escapeHtml(aud)} có thể áp dụng ngay.`
+    ],
+    closing:[
+      `Tóm tắt thông điệp: Nhắc lại ý cốt lõi nhất của “${escapeHtml(t)}” trong 1–2 câu gọn gàng.`,
+      `Lời cảm ơn &amp; mở lời: Cảm ơn ${escapeHtml(aud)} đã lắng nghe, rất vui được trao đổi thêm ý kiến.`
+    ]
+  };
+}
+
 function renderHistory(){
   const el=document.getElementById('history');if(!el)return;
   const arr=JSON.parse(localStorage.getItem('ciceroResults')||'[]');
@@ -1448,7 +1617,7 @@ function initFriendChat(){
         if(statusEl)statusEl.textContent=`Đã đồng bộ trực tuyến · Phòng "${roomSel.options[roomSel.selectedIndex]?.text||room}".`;
       }else{
         renderMessages(localMsgs);
-        if(statusEl)statusEl.textContent='Đang hiển thị tin nhắn đã lưu (cần tạo bảng cicero_friend_chat trên Supabase để đồng bộ đa thiết bị).';
+        if(statusEl)statusEl.textContent='Đang hiển thị tin nhắn cục bộ (hãy chạy SQL bảng cicero_friend_chat trên Supabase để đồng bộ mọi thiết bị).';
       }
     }catch(e){
       renderMessages(localMsgs);
@@ -1514,7 +1683,37 @@ function page(name){
     'Bảng xếp hạng':`<h1 class="hero">Bảng xếp hạng</h1><div class="content-area panel"><h2>🏆 Bảng xếp hạng người dùng Cicero</h2><div class="badge-count">🏅 Huy hiệu chăm chỉ: <span id="leaderBadges">${getBadges()}</span></div><div id="leaderboardRows"><p class="small-note">Đang tải danh sách người dùng...</p></div></div>`,
     'Đổi quà':`<h1 class="hero">Đổi quà</h1><div class="content-area panel"><h2>🎁 Cửa hàng phần thưởng</h2><div class="badge-count">🏅 Huy hiệu chăm chỉ: <span id="rewardBadges">${getBadges()}</span></div><div id="rewardMsg" class="result">Chọn nhân vật để đổi huy hiệu.</div><div class="activity-grid" id="rewardGrid"></div></div>`,
     'Góp ý':`<h1 class="hero">💌 Góp ý</h1><div class="content-area panel"><h2>Đánh giá và gửi phản hồi</h2><form id="feedbackForm"><label>Tên của bạn</label><input id="feedbackName" class="field" placeholder="Tên hoặc để trống"><label>Loại góp ý</label><select id="feedbackType" class="field"><option>Báo lỗi</option><option>Đề xuất tính năng</option><option>Góp ý nội dung</option><option>Chia sẻ cảm nhận</option></select><label>Nội dung</label><textarea id="feedbackMessage" class="field" rows="4" placeholder="Nhập góp ý..."></textarea><button class="btn" type="submit">✉️ Gửi góp ý</button><p id="feedbackStatus" class="small-note"></p></form><div id="publicFeedbackList" class="feedback-list"></div></div>`,
-    'Trợ lý ảo':`<h1 class="hero">Trợ lý ảo Cicero</h1><div class="content-area panel"><h2>💬 Trò chuyện cùng Cicero AI</h2><div id="aiChatWindow" style="height:280px;overflow:auto;background:#f7ffff;border:1px solid #bfe7e5;border-radius:14px;padding:12px;margin:10px 0"></div><textarea id="aiQuestion" class="field" rows="2" placeholder="Nhập câu hỏi..."></textarea><button class="btn" id="askCicero">Gửi câu hỏi ✨</button><button class="btn alt" id="clearAiChat">Xóa lịch sử</button><p id="aiStatus" class="small-note"></p></div>`,
+    'Trợ lý ảo':`
+      <h1 class="hero">Trợ lý ảo Cicero</h1>
+      <div class="content-area panel">
+        <h2>📋 Tạo dàn ý bài nói theo chủ đề</h2>
+        <p class="small-note">Nhập chủ đề bài nói để nhận dàn ý Mở bài – Thân bài – Kết bài sẵn sàng đem vào phòng luyện tập.</p>
+        <div class="activity-grid">
+          <div>
+            <label for="outlineTopic"><b>Chủ đề bài nói</b></label>
+            <input id="outlineTopic" class="field" placeholder="Ví dụ: Lợi ích của việc đọc sách mỗi ngày">
+          </div>
+          <div>
+            <label for="outlineAudience"><b>Người nghe</b></label>
+            <input id="outlineAudience" class="field" placeholder="Ví dụ: các bạn học sinh, thầy cô">
+          </div>
+          <div>
+            <label for="outlineDuration"><b>Thời lượng</b></label>
+            <input id="outlineDuration" class="field" value="2 phút">
+          </div>
+        </div>
+        <button class="btn" id="buildOutlineBtn" type="button">📝 Tạo dàn ý bài nói</button>
+        <div id="speechOutlineBox" class="hidden"></div>
+      </div>
+      <div class="content-area panel" style="margin-top:16px">
+        <h2>💬 Trò chuyện cùng Cicero AI</h2>
+        <div id="aiChatWindow" style="height:240px;overflow:auto;background:#f7ffff;border:1px solid #bfe7e5;border-radius:14px;padding:12px;margin:10px 0"></div>
+        <textarea id="aiQuestion" class="field" rows="2" placeholder="Nhập câu hỏi..."></textarea>
+        <button class="btn" id="askCicero">Gửi câu hỏi ✨</button>
+        <button class="btn alt" id="clearAiChat">Xóa lịch sử</button>
+        <p id="aiStatus" class="small-note"></p>
+      </div>
+    `,
     'Nhân vật':`<h1 class="hero">20 người bạn động vật</h1><div class="content-area panel"><h2>🐾 Bộ sưu tập Cicero</h2><div class="animal-grid" id="animalGrid"></div><div id="characterMsg" class="result">Chọn nhân vật bạn thích.</div></div>`,
     'Bạn bè':`<h1 class="hero">Bạn bè &amp; Trò chuyện</h1><div class="content-area panel"><h2>💬 Phòng chat đồng bộ bạn bè</h2><div class="session-controls"><label for="friendRoomSelect"><b>Kênh / Phòng:</b></label><select class="field inline-select" id="friendRoomSelect"><option value="chung">🌐 Cộng đồng chung</option><option value="luyen-noi">🎤 Nhóm luyện nói</option><option value="ky-hieu">🦻 Nhóm ký hiệu tay</option></select></div><div id="friendChatStatus" class="small-note" style="margin-top:6px">Đang kết nối...</div><div class="chat-box" id="friendChatBox"></div><div class="session-controls"><input class="field" id="friendChatInput" placeholder="Nhập tin nhắn cho bạn bè..." style="flex:1;min-width:180px;margin:0"><button class="btn" id="friendChatSend" type="button">Gửi</button></div><h3 style="margin-top:18px">🔗 Chia sẻ liên kết Cicero</h3><div class="share-link"><input id="shareUrl" class="field" readonly><button class="btn" id="copyShareUrl">Sao chép liên kết</button></div><p id="shareMsg" class="small-note"></p></div>`,
     'Thi đấu':`<h1 class="hero">Đấu trường hùng biện</h1><div class="content-area panel"><h2>🎤 Thử thách 30 giây</h2><div id="question" class="question">${qs[questionIndex]}</div><div class="timer" id="challengeTimer">00:30</div><button class="btn" id="startChallenge">Bắt đầu 30 giây</button><button class="btn alt" id="nextQuestion">Câu hỏi khác</button></div>`,
@@ -1593,6 +1792,44 @@ function page(name){
     };
   }
   if(name==='Trợ lý ảo'){
+    const outBox=document.getElementById('speechOutlineBox');
+    document.getElementById('buildOutlineBtn').onclick=()=>{
+      const topic=(document.getElementById('outlineTopic').value||'').trim();
+      if(!topic){
+        outBox.classList.remove('hidden');
+        outBox.innerHTML='<div class="result">Hãy nhập chủ đề bài nói trước nhé.</div>';
+        return;
+      }
+      const aud=document.getElementById('outlineAudience').value;
+      const dur=document.getElementById('outlineDuration').value;
+      const o=generateSpeechOutline(topic,aud,dur);
+      outBox.classList.remove('hidden');
+      outBox.innerHTML=`
+        <div class="outline-card">
+          <h3>DÀN Ý BÀI NÓI: ${escapeHtml(o.title)}</h3>
+          <div class="small-note">${escapeHtml(o.meta)}</div>
+          <p style="margin:10px 0 4px"><b>1. Mở bài</b></p>
+          <ul>${o.opening.map(item=>`<li>${item}</li>`).join('')}</ul>
+          <p style="margin:10px 0 4px"><b>2. Thân bài</b></p>
+          <ul>${o.body.map(item=>`<li>${item}</li>`).join('')}</ul>
+          <p style="margin:10px 0 4px"><b>3. Kết bài</b></p>
+          <ul>${o.closing.map(item=>`<li>${item}</li>`).join('')}</ul>
+          <button class="btn alt" id="copyOutlineBtn" type="button" style="margin-top:10px">📋 Sao chép dàn ý</button>
+          <span id="copyOutlineMsg" class="small-note" style="margin-left:8px"></span>
+        </div>
+      `;
+      document.getElementById('copyOutlineBtn').onclick=async()=>{
+        const plain=[
+          `DÀN Ý: ${o.title} (${o.meta})`,
+          '1. Mở bài:', ...o.opening.map(x=>'- '+x.replace(/<[^>]+>/g,'')),
+          '2. Thân bài:', ...o.body.map(x=>'- '+x.replace(/<[^>]+>/g,'')),
+          '3. Kết bài:', ...o.closing.map(x=>'- '+x.replace(/<[^>]+>/g,''))
+        ].join('\n');
+        try{await navigator.clipboard.writeText(plain)}catch(e){}
+        document.getElementById('copyOutlineMsg').textContent='Đã sao chép dàn ý.';
+      };
+    };
+
     const win=document.getElementById('aiChatWindow'),inp=document.getElementById('aiQuestion'),st=document.getElementById('aiStatus'),key='ciceroAiHistory_v1';
     const getH=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}};
     const paint=()=>{win.innerHTML=getH().map(m=>`<div style="margin:8px 0;text-align:${m.role==='user'?'right':'left'}"><span style="display:inline-block;padding:9px 13px;border-radius:14px;background:${m.role==='user'?'#d9fff0':'#fff2bd'}">${escapeHtml(m.text)}</span></div>`).join('');win.scrollTop=win.scrollHeight};
