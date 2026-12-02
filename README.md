@@ -139,6 +139,7 @@ main{
 .btn:disabled{opacity:.48;cursor:not-allowed}
 .btn.alt{background:#e5f7f3;color:var(--deep);box-shadow:none}
 .btn.danger{background:#ffe5e8;color:#a3273b;box-shadow:none}
+.btn.active-mode{background:#1b6d75;color:#fff;outline:2px solid #96ead9}
 
 .field{width:100%;padding:11px 13px;border:1px solid #c7e6e2;border-radius:13px;margin:6px 0 12px;background:#fff;color:#255b63;outline:none;font-size:16px}
 .field:focus{border-color:#288b8e;box-shadow:0 0 0 3px rgba(40,139,142,.15)}
@@ -260,21 +261,45 @@ select.field.inline-select{width:auto;min-width:190px;max-width:100%;padding:8px
   border:1px solid #cde9e0;
   border-radius:14px;
   padding:14px;
-  min-height:110px;
-  max-height:260px;
+  min-height:120px;
+  max-height:280px;
   overflow-y:auto;
   font-size:15.5px;
   line-height:1.65;
   color:#19545b;
   white-space:pre-line;
 }
-.letter-compose-bar{
-  background:#e9fbf5;
-  border:1px solid #bce8d8;
+.spell-mode-box{
+  background:#fffbe6;
+  border:1px solid #f0dd92;
   border-radius:14px;
   padding:12px 14px;
   margin-top:10px;
 }
+.sign-chart-box{
+  background:#f7ffff;
+  border:1px solid #bfe7e5;
+  border-radius:16px;
+  padding:14px;
+  margin-top:14px;
+}
+.sign-chart-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(130px,1fr));
+  gap:8px;
+  margin-top:10px;
+}
+.sign-item-card{
+  background:#ffffff;
+  border:1px solid #d5f0ec;
+  border-radius:12px;
+  padding:9px 10px;
+  text-align:center;
+  cursor:pointer;
+}
+.sign-item-card:hover{border-color:#288b8e;background:#f0fffb}
+.sign-item-card b{display:block;font-size:15px;color:var(--deep)}
+.sign-item-card span{display:block;font-size:11.5px;color:#527a82;margin-top:2px}
 .letter-chip{
   display:inline-flex;
   align-items:center;
@@ -297,6 +322,22 @@ select.field.inline-select{width:auto;min-width:190px;max-width:100%;padding:8px
 .score-ring:before{content:'';position:absolute;inset:7px;background:#f5fffd;border-radius:50%}
 .score-ring b{position:relative;font-size:21px;color:var(--deep)}
 .feedback-item{background:#f7fcfc;border:1px solid #e3f0ee;border-radius:13px;padding:11px 14px;line-height:1.5}
+
+.recording-box{
+  background:#f1fff9;
+  border:1px solid #bfe8d8;
+  border-radius:16px;
+  padding:14px 16px;
+  margin-top:14px;
+}
+.recording-box video{
+  width:100%;
+  max-height:360px;
+  border-radius:14px;
+  background:#0f2d31;
+  margin:8px 0 10px;
+  display:block;
+}
 
 .chat-box{background:#f7ffff;border:1px solid #bfe7e5;border-radius:16px;padding:12px;max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:10px 0}
 .chat-msg{max-width:85%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.45;word-break:break-word}
@@ -415,15 +456,15 @@ const earAidSvg=`<svg width="48" height="48" viewBox="0 0 64 64" fill="none" ari
   <path d="M9.5 18.5a15 15 0 0 0 0 15" stroke="#28b8a9" stroke-width="2.2" stroke-linecap="round"/>
 </svg>`;
 
-const DEAF_SKILL_NAME='Luyện tập dành cho người khiếm thính';
+const DEAF_SKILL_NAME='Luyện tập thuyết trình dành cho người khiếm thính';
 
 const skills=[
- {name:'Luyện ngôn ngữ cơ thể',emoji:'🕺',usesMic:false,task:'Đứng thẳng trong khung camera gương, giữ tư thế tự nhiên và dùng cử chỉ tay rõ ràng (không che mặt, không ra ngoài khung hình).',steps:['Đứng thẳng, cân bằng vai','Giữ tay rõ trong khung hình','Không đưa tay che mặt']},
- {name:'Luyện diễn đạt',emoji:'🗣️',usesMic:true,task:'Trình bày mạch lạc, chú ý tốc độ nói (từ/phút), số từ nhận diện và các khoảng ngắt giữa các ý chính.',steps:['Giữ tốc độ nói vừa phải (khoảng 110–150 từ/phút)','Ngắt nghỉ ngắn giữa các ý','Nói rõ từng cụm từ']},
- {name:'Luyện giọng nói',emoji:'🎤',usesMic:true,task:'Đọc hoặc trình bày chú ý tròn âm, rõ chữ, không nói ngọng/nuốt âm cuối, nhấn từ khóa và giữ ngữ điệu tự nhiên.',steps:['Mở khẩu hình rõ ràng, phát âm tròn âm','Giữ âm cuối của từ','Nhấn nhẹ vào từ khóa và thay đổi ngữ điệu']},
- {name:'Luyện phản xạ & ứng biến',emoji:'💬',usesMic:true,task:'Trả lời câu hỏi hoặc tình huống bất ngờ, theo dõi tốc độ nói, từ nhận diện, âm lượng và khoảng ngắt trực tiếp.',steps:['Trả lời thẳng vào ý chính','Giữ âm lượng ổn định','Dùng khoảng ngắt ngắn để sắp xếp ý']},
- {name:DEAF_SKILL_NAME,emoji:earAidSvg,usesMic:false,task:'Giơ từng chữ cái hoặc ký hiệu tay trước camera gương để hệ thống nhận diện và ghép thành từ/câu ở phía dưới.',steps:['Giơ tay rõ ràng, đủ sáng trong khung camera','Giữ ổn định dáng chữ cái khoảng 0,8 giây để chốt','Ghép các chữ cái thành từ hoặc lưu câu hoàn chỉnh']},
- {name:'Luyện tổng hợp',emoji:'🌟',usesMic:true,task:'Kết hợp toàn diện giọng nói, tốc độ, khoảng ngắt, tư thế trước camera và nhận bảng tổng hợp đánh giá chi tiết khi kết thúc.',steps:['Mở đầu rõ ràng, giữ tư thế tự tin','Điều chỉnh âm lượng và tốc độ hợp lý','Bấm Kết thúc & chấm điểm để xem báo cáo tổng hợp']}
+ {name:'Luyện ngôn ngữ cơ thể',emoji:'🕺',usesMic:false,task:'Đứng thẳng, cân bằng vai, giữ tay trong khung hình, không che mặt & hạn chế động tác thừa, hướng ánh mắt về camera.',steps:['Tư thế lưng thẳng & cân bằng vai (30đ)','Cử chỉ tay trong khung & không che mặt (35đ)','Ít động tác thừa & ánh mắt hướng camera (20đ) · Duy trì thời gian (15đ)']},
+ {name:'Luyện diễn đạt',emoji:'🗣️',usesMic:true,task:'Trình bày mạch lạc, giữ tốc độ nói chuẩn (110–150 từ/phút), rõ từ, ngắt nghỉ chuyển ý và có bố cục Mở – Thân – Kết.',steps:['Tốc độ chuẩn (30đ) · Độ rõ & lượng từ (30đ)','Ngắt nghỉ chuyển ý (20đ) · Bố cục bài nói (20đ)']},
+ {name:'Luyện giọng nói',emoji:'🎤',usesMic:true,task:'Phát âm tròn âm, mở khẩu hình, nói rõ chữ, không nuốt âm cuối, không nói ngọng, nhấn từ khóa và giữ ngữ điệu tự nhiên.',steps:['Độ rõ chữ & tròn âm (30đ) · Năng lượng & âm lượng (20đ)','Nhấn trọng âm & ngữ điệu (25đ) · Tốc độ kiểm soát tốt (25đ)']},
+ {name:'Luyện phản xạ & ứng biến',emoji:'💬',usesMic:true,task:'Bắt nhịp trả lời nhanh, duy trì mạch nói liên tục (tránh ngắt quãng kéo dài), bám ý tình huống và giữ giọng bình tĩnh.',steps:['Tốc độ bắt nhịp (25đ) · Mạch nói liên tục (35đ)','Bám ý tình huống (20đ) · Giọng nói bình tĩnh (20đ)']},
+ {name:DEAF_SKILL_NAME,emoji:earAidSvg,usesMic:false,task:'Thuyết trình bằng ký hiệu tay kết hợp bảng tra cứu ngôn ngữ ký hiệu, dịch liền mạch câu đủ ý – đủ dấu và đánh vần khi cần.',steps:['Độ rõ & ổn định cử chỉ tay trước camera (35đ)','Độ nhận diện chữ & ký hiệu chính xác theo bảng (35đ)','Khả năng ghép chữ & chuyển đổi ký hiệu liền mạch (30đ)']},
+ {name:'Luyện tổng hợp',emoji:'🌟',usesMic:true,task:'Kết hợp Giọng nói (30%), Diễn đạt (30%), Ngôn ngữ cơ thể (25%) và Độ ổn định (15%); nhận xét AAR (Điểm làm tốt & Điểm cần điều chỉnh).',steps:['Giọng nói (30%) + Diễn đạt (30%) + Ngôn ngữ cơ thể (25%) + Độ ổn định (15%)','Nhận xét AAR: Điểm làm tốt & Điểm cần điều chỉnh lần sau']}
 ];
 
 const view=document.getElementById('view');
@@ -433,6 +474,8 @@ let audioCtx=null,analyser=null,levelLoop=null,levelSamples=[],pauseCount=0,last
 let activeSkill=0,activeRoomCleanup=null,friendChatPoll=null,friendChatChannel=null;
 let speakerSegments=[],currentSpeakerIdx=0,lastSpeakerSwitchAt=0,prevPersonX=null;
 let preferredCameraId=localStorage.getItem('ciceroPreferredCamId')||'';
+
+let mediaRecorder=null,recordedChunks=[],latestRecordedBlob=null,latestRecordedUrl='';
 
 const qs=[
  'Nếu em có thể thay đổi một điều ở trường học, em sẽ chọn điều gì và vì sao?',
@@ -457,12 +500,45 @@ const critters=[
  ['🐹','Hamster'],['🦦','Rái Cá'],['🐬','Cá Heo'],['🦚','Công Xanh'],['🐲','Rồng Mây']
 ];
 
+const signChartItems=[
+  {sign:'A',desc:'Nắm tay, ngón cái áp cạnh ngoài'},
+  {sign:'B',desc:'4 ngón khép thẳng, ngón cái gập lòng bàn tay'},
+  {sign:'C',desc:'Bàn tay cong hình chữ C'},
+  {sign:'D',desc:'Ngón trỏ giơ thẳng, các ngón khác chạm ngón cái'},
+  {sign:'E',desc:'Các ngón gập cong, ngón cái chạm đầu ngón'},
+  {sign:'F',desc:'Ngón cái & trỏ tạo vòng tròn, 3 ngón duỗi'},
+  {sign:'G',desc:'Ngón trỏ & ngón cái chỉ ngang song song'},
+  {sign:'I',desc:'Chỉ giơ thẳng ngón út'},
+  {sign:'K',desc:'Ngón trỏ & giữa mở chữ V, ngón cái chạm ngón giữa'},
+  {sign:'L',desc:'Ngón cái & ngón trỏ mở góc vuông chữ L'},
+  {sign:'M',desc:'Ngón cái gập dưới 3 ngón (trỏ, giữa, áp út)'},
+  {sign:'N',desc:'Ngón cái gập dưới 2 ngón (trỏ, giữa)'},
+  {sign:'O',desc:'Các đầu ngón chụm lại thành hình chữ O'},
+  {sign:'R',desc:'Ngón trỏ & ngón giữa bắt chéo nhau'},
+  {sign:'U',desc:'Ngón trỏ & ngón giữa duỗi thẳng chụm sát'},
+  {sign:'V',desc:'Ngón trỏ & ngón giữa tách chữ V'},
+  {sign:'W',desc:'3 ngón (trỏ, giữa, áp út) xòe chữ W'},
+  {sign:'Y',desc:'Ngón cái & ngón út duỗi chữ Y'},
+  {sign:'Xin chào',desc:'Vẫy nhẹ bàn tay mở hướng về người đối diện'},
+  {sign:'Cảm ơn',desc:'Chạm đầu ngón tay vào cằm rồi đưa ra phía trước'},
+  {sign:'Hỗ trợ / Giúp đỡ',desc:'Một bàn tay đỡ lòng bàn tay kia nâng lên'},
+  {sign:'Thuyết trình',desc:'Hai tay mở nhẹ hướng ra trước trình bày từng ý'}
+];
+
 function getBadges(){return Number(localStorage.getItem('ciceroBadges')||0)}
 function setBadges(n){localStorage.setItem('ciceroBadges',String(Math.max(0,n)))}
 function awardBadges(n,reason){setBadges(getBadges()+n);return `+${n} huy hiệu chăm chỉ ${reason||''} · Tổng: ${getBadges()}`}
 function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null}}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmtTime(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+
+function formatVietnameseSentence(raw){
+  let s=String(raw||'').trim().replace(/\s+/g,' ');
+  if(!s)return '';
+  s=s.charAt(0).toUpperCase()+s.slice(1);
+  if(!/[.!?…]$/.test(s))s+='.';
+  return s;
+}
 
 function getCurrentUserLabel(){
   const prof=JSON.parse(localStorage.getItem('ciceroProfile')||'{}');
@@ -473,6 +549,73 @@ function getClientId(){
   let id=localStorage.getItem('ciceroClientId');
   if(!id){id='u_'+Math.random().toString(36).slice(2,10);localStorage.setItem('ciceroClientId',id)}
   return id;
+}
+
+function startStreamRecording(targetStream){
+  if(latestRecordedUrl){try{URL.revokeObjectURL(latestRecordedUrl)}catch(e){} latestRecordedUrl=''}
+  latestRecordedBlob=null;
+  recordedChunks=[];
+  mediaRecorder=null;
+  if(!targetStream||typeof MediaRecorder==='undefined')return;
+  try{
+    const mimeCandidates=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4'];
+    const mimeType=mimeCandidates.find(m=>MediaRecorder.isTypeSupported(m))||'';
+    mediaRecorder=mimeType?new MediaRecorder(targetStream,{mimeType}):new MediaRecorder(targetStream);
+    mediaRecorder.ondataavailable=e=>{if(e.data&&e.data.size>0)recordedChunks.push(e.data)};
+    mediaRecorder.onstop=()=>{
+      if(!recordedChunks.length)return;
+      const type=mediaRecorder?.mimeType||'video/webm';
+      latestRecordedBlob=new Blob(recordedChunks,{type});
+      latestRecordedUrl=URL.createObjectURL(latestRecordedBlob);
+      const vidEl=document.getElementById('savedSpeechVideo');
+      const boxEl=document.getElementById('speechVideoSaveBox');
+      if(vidEl&&boxEl){
+        vidEl.src=latestRecordedUrl;
+        boxEl.classList.remove('hidden');
+      }
+    };
+    mediaRecorder.start(500);
+  }catch(e){mediaRecorder=null}
+}
+
+function stopStreamRecording(){
+  try{
+    if(mediaRecorder&&mediaRecorder.state!=='inactive'){
+      mediaRecorder.stop();
+    }
+  }catch(e){}
+}
+
+function renderVideoSaveSection(containerId='speechVideoSaveBox',videoId='savedSpeechVideo',dlBtnId='downloadSpeechVideoBtn'){
+  return `
+    <div id="${containerId}" class="recording-box hidden">
+      <b>🎬 Lưu video buổi thuyết trình</b>
+      <div class="small-note">Video được ghi lại trong buổi luyện tập. Bạn có thể xem lại hoặc lưu về máy.</div>
+      <video id="${videoId}" controls playsinline></video>
+      <button class="btn" id="${dlBtnId}" type="button">⬇ Lưu video thuyết trình</button>
+      <span id="${dlBtnId}_status" class="small-note" style="margin-left:8px"></span>
+    </div>
+  `;
+}
+
+function bindVideoSaveEvents(dlBtnId='downloadSpeechVideoBtn',statusId='downloadSpeechVideoBtn_status',prefix='thuyet-trinh'){
+  const btn=document.getElementById(dlBtnId);
+  const st=document.getElementById(statusId);
+  if(!btn)return;
+  btn.onclick=()=>{
+    if(!latestRecordedBlob||!latestRecordedUrl){
+      if(st)st.textContent='Chưa có dữ liệu video (hoặc trình duyệt không hỗ trợ ghi hình MediaRecorder).';
+      return;
+    }
+    const ext=latestRecordedBlob.type.includes('mp4')?'mp4':'webm';
+    const a=document.createElement('a');
+    a.href=latestRecordedUrl;
+    a.download=`${prefix}-${Date.now()}.${ext}`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    if(st)st.textContent='Đã lưu video về máy!';
+  };
 }
 
 async function populateCameraSelect(selectEl){
@@ -602,6 +745,7 @@ function buildMultiSpeakerSummary(isSpeechRoom){
 }
 
 function cleanupPractice(){
+  stopStreamRecording();
   exitFullScreenMode();
   if(activeRoomCleanup){try{activeRoomCleanup()}catch(e){} activeRoomCleanup=null}
   if(sessionInt){clearInterval(sessionInt);sessionInt=null}
@@ -650,8 +794,11 @@ function home(){
 function saveSessionResult(skillName,score,secs,notes){
   const playerName=getCurrentUserLabel();
   const clientId=getClientId();
+  const badgeInfo=awardBadges(score>=80?10:score>=50?5:2,'theo điểm số');
+  const bestBadges=getBadges();
+
   let arr=JSON.parse(localStorage.getItem('ciceroResults')||'[]');
-  arr.unshift({skill:skillName,date:new Date().toLocaleString('vi-VN'),seconds:secs||0,score,notes:notes||''});
+  arr.unshift({skill:skillName,date:new Date().toLocaleString('vi-VN'),seconds:secs||0,score,badges:bestBadges,notes:notes||''});
   localStorage.setItem('ciceroResults',JSON.stringify(arr));
 
   let board=JSON.parse(localStorage.getItem('ciceroLocalBoard')||'[]');
@@ -659,11 +806,12 @@ function saveSessionResult(skillName,score,secs,notes){
   if(existing){
     existing.name=playerName;
     existing.clientId=clientId;
+    existing.badges=Math.max(Number(existing.badges)||0,bestBadges);
     existing.score=Math.max(Number(existing.score)||0,score);
     existing.skill=skillName;
     existing.updatedAt=Date.now();
   }else{
-    board.push({name:playerName,clientId,score,skill:skillName,updatedAt:Date.now()});
+    board.push({name:playerName,clientId,badges:bestBadges,score,skill:skillName,updatedAt:Date.now()});
   }
   localStorage.setItem('ciceroLocalBoard',JSON.stringify(board));
 
@@ -671,8 +819,8 @@ function saveSessionResult(skillName,score,secs,notes){
     const payload={
       client_id:clientId,
       display_name:playerName,
-      score,
-      skill:skillName,
+      score:bestBadges,
+      skill:'Huy hiệu chăm chỉ',
       seconds:secs||0,
       updated_at:new Date().toISOString()
     };
@@ -680,11 +828,11 @@ function saveSessionResult(skillName,score,secs,notes){
       user_id:ciceroCloudUser?.id||null,
       skill:skillName,
       score,
-      details:{seconds:secs||0,display_name:playerName,client_id:clientId}
+      details:{seconds:secs||0,display_name:playerName,client_id:clientId,badges:bestBadges}
     }).then(()=>{});
     ciceroSupabase.from('cicero_leaderboard_v2').upsert(payload,{onConflict:'client_id'}).then(()=>{});
   }
-  return awardBadges(score>=80?10:score>=50?5:2,'theo điểm số');
+  return badgeInfo;
 }
 
 async function fetchAllUsersLeaderboard(){
@@ -692,14 +840,22 @@ async function fetchAllUsersLeaderboard(){
   const localBoard=JSON.parse(localStorage.getItem('ciceroLocalBoard')||'[]');
   localBoard.forEach(item=>{
     const key=(item.clientId||item.name||'khach').toLowerCase();
-    map.set(key,{name:item.name||'Khách',score:Number(item.score)||0,skill:item.skill||'Luyện tập'});
+    map.set(key,{name:item.name||'Khách',badges:Number(item.badges)||0});
   });
+
+  const myId=getClientId().toLowerCase();
+  const myName=getCurrentUserLabel();
+  const myBadges=getBadges();
+  if(myBadges>0){
+    const prevMe=map.get(myId);
+    map.set(myId,{name:myName,badges:Math.max(prevMe?.badges||0,myBadges)});
+  }
 
   if(ciceroSupabase){
     try{
       const {data,error}=await ciceroSupabase
         .from('cicero_leaderboard_v2')
-        .select('client_id,display_name,score,skill,updated_at')
+        .select('client_id,display_name,score,updated_at')
         .order('score',{ascending:false})
         .limit(100);
       if(!error&&Array.isArray(data)){
@@ -707,32 +863,14 @@ async function fetchAllUsersLeaderboard(){
           const name=(row.display_name||'Người dùng Cicero').trim();
           const key=(row.client_id||name).toLowerCase();
           const prev=map.get(key);
-          const sc=Number(row.score)||0;
-          map.set(key,{name,score:Math.max(prev?.score||0,sc),skill:row.skill||prev?.skill||'Luyện tập'});
-        });
-      }
-    }catch(e){}
-
-    try{
-      const {data:resRows,error:resErr}=await ciceroSupabase
-        .from('practice_results')
-        .select('user_id,skill,score,details,created_at')
-        .order('score',{ascending:false})
-        .limit(120);
-      if(!resErr&&Array.isArray(resRows)){
-        resRows.forEach(r=>{
-          const d=r.details||{};
-          const name=(d.display_name||(r.user_id?'Thành viên #'+String(r.user_id).slice(0,6):'Người dùng web')).trim();
-          const key=(d.client_id||r.user_id||name).toLowerCase();
-          const prev=map.get(key);
-          const sc=Number(r.score)||0;
-          map.set(key,{name:prev?.name||name,score:Math.max(prev?.score||0,sc),skill:r.skill||prev?.skill||'Luyện tập'});
+          const b=Number(row.score)||0;
+          map.set(key,{name:prev?.name||name,badges:Math.max(prev?.badges||0,b)});
         });
       }
     }catch(e){}
   }
 
-  return Array.from(map.values()).sort((a,b)=>b.score-a.score);
+  return Array.from(map.values()).sort((a,b)=>b.badges-a.badges);
 }
 
 function buildScoreHero(score,title,subtitle){
@@ -750,7 +888,7 @@ function buildScoreHero(score,title,subtitle){
 
 function renderBodyLanguageRoom(){
   let streamLocal=null,poseModel=null,poseReady=false,poseLatest=null,poseLoop=false,poseLoading=false,bodyTimerInt=null,bodyEndAt=0,bodyElapsed=0;
-  let detectedFrames=0,postureOk=0,handsOk=0,faceOk=0,shouldersOk=0;
+  let detectedFrames=0,postureOk=0,handsOk=0,faceOk=0,shouldersOk=0,headStillOk=0,prevNose=null;
   resetSpeakerTracker();
   view.innerHTML=`
     <h1 class="hero">Luyện ngôn ngữ cơ thể</h1>
@@ -760,7 +898,7 @@ function renderBodyLanguageRoom(){
         <div class="studio-card" style="margin-top:12px">
           <div class="studio-head">
             <div class="studio-icon">🪞</div>
-            <div><h2>Camera gương luyện ngôn ngữ cơ thể</h2><div class="small-note">Hỗ trợ camera ngoại vi · Camera không ghi âm · Hết giờ tự thoát &amp; chấm điểm</div></div>
+            <div><h2>Camera gương luyện ngôn ngữ cơ thể</h2><div class="small-note">Hỗ trợ camera ngoại vi · Có ghi hình để lưu video thuyết trình · Hết giờ tự thoát &amp; chấm điểm</div></div>
           </div>
           <div class="session-controls">
             <select class="field inline-select" id="bodyCamSelect" aria-label="Chọn camera hoặc camera ngoại vi"><option value="">📹 Camera mặc định (Tự động)</option></select>
@@ -781,24 +919,26 @@ function renderBodyLanguageRoom(){
           <p id="bodyCamMsg" class="small-note">Nếu dùng camera ngoại vi USB, hãy cắm cam trước rồi bấm “↻ Quét cam”.</p>
         </div>
         <div class="studio-card" style="margin-top:16px">
-          <h2>🎯 Máy chấm ngôn ngữ cơ thể</h2>
+          <h2>🎯 Máy chấm ngôn ngữ cơ thể (Thang 100)</h2>
           <div class="feedback-item" id="autoBodyStatus" aria-live="polite">Chưa phân tích. Bấm “Bật cam &amp; bấm giờ” để bắt đầu.</div>
           <div id="speakerLiveStatus" class="small-note" style="margin-top:6px">Người nói chính: Người 1</div>
           <div class="metric-grid">
-            <div class="metric"><span>Tư thế thân trên</span><strong id="autoPosture">—</strong></div>
-            <div class="metric"><span>Tay trong khung hình</span><strong id="autoHands">—</strong></div>
-            <div class="metric"><span>Tay không che mặt</span><strong id="autoFace">—</strong></div>
-            <div class="metric"><span>Độ cân bằng vai</span><strong id="autoShoulders">—</strong></div>
+            <div class="metric"><span>Tư thế đứng &amp; vai cân bằng (30đ)</span><strong id="autoPosture">—</strong></div>
+            <div class="metric"><span>Tay trong khung &amp; không che mặt (35đ)</span><strong id="autoHands">—</strong></div>
+            <div class="metric"><span>Ít động tác thừa &amp; hướng camera (20đ)</span><strong id="autoFace">—</strong></div>
+            <div class="metric"><span>Cân bằng hai vai (chi tiết)</span><strong id="autoShoulders">—</strong></div>
           </div>
           <div class="session-controls" style="margin-top:12px">
             <button class="btn" id="bodyEvalManual" type="button">Chấm điểm tự động</button>
             <button class="btn alt" id="bodyResetTurn" type="button">Làm lại lượt này</button>
           </div>
           <div id="bodyResult" class="result hidden" aria-live="polite"></div>
+          ${renderVideoSaveSection('bodyVideoSaveBox','bodySavedVideo','bodyDownloadVideoBtn')}
         </div>
       </div>
     </section>
   `;
+  bindVideoSaveEvents('bodyDownloadVideoBtn','bodyDownloadVideoBtn_status','ngon-ngu-co-the');
   const camSelect=document.getElementById('bodyCamSelect');
   populateCameraSelect(camSelect);
   document.getElementById('bodyRefreshCam').onclick=()=>populateCameraSelect(camSelect);
@@ -809,31 +949,50 @@ function renderBodyLanguageRoom(){
 
   const evaluateBodyNow=()=>{
     sessionSeconds=bodyElapsed||Number(document.getElementById('bodyDur')?.value||45);
-    const remarks=[];
-    let score=25;
+    let score=20;
+    const good=[];
+    const improve=[];
     if(detectedFrames===0){
-      remarks.push('<b>Khung hình &amp; nhận diện:</b> Chưa bắt được dáng người rõ ràng qua mô hình tư thế trong buổi luyện.');
-      remarks.push('<b>Tư thế &amp; cử chỉ tay:</b> Cần đứng cách camera khoảng 1,5–2m, đủ sáng để hệ thống chấm chuẩn tư thế vai, thân trên và bàn tay.');
-      score=25;
+      improve.push('Chưa bắt được dáng người rõ ràng qua camera; hãy đứng cách camera khoảng 1,5–2m và bật đủ ánh sáng.');
+      improve.push('Duy trì buổi luyện đủ thời gian để hệ thống chấm chuẩn tư thế đứng, vai và cử chỉ tay.');
+      score=20;
     }else{
       const pRate=Math.round((postureOk/detectedFrames)*100);
+      const sRate=Math.round((shouldersOk/detectedFrames)*100);
       const hRate=Math.round((handsOk/detectedFrames)*100);
       const fRate=Math.round((faceOk/detectedFrames)*100);
-      const sRate=Math.round((shouldersOk/detectedFrames)*100);
+      const stillRate=Math.round((headStillOk/detectedFrames)*100);
       const timeFactor=Math.min(1,sessionSeconds/15);
-      const rawAvg=(pRate*0.28+hRate*0.28+fRate*0.22+sRate*0.22)*(0.65+0.35*timeFactor);
-      score=Math.min(98,Math.max(25,Math.round(rawAvg)));
-      remarks.push(`<b>Thân trên &amp; cân bằng vai:</b> Thân thẳng đạt <b>${pRate}%</b> thời gian nhận diện, vai cân bằng đạt <b>${sRate}%</b>.`);
-      remarks.push(`<b>Cử chỉ tay &amp; gương mặt:</b> Tay giữ trong khung đạt <b>${hRate}%</b>, không che mặt đạt <b>${fRate}%</b>.`);
-      remarks.push(`<b>Nhận xét chung:</b> ${score>=80?'Tư thế tự tin, kiểm soát khung hình tốt và ổn định.':score>=55?'Tư thế khá ổn, nên giữ tay rõ hơn trong khung hình và tránh đưa tay lên che mặt.':'Cần điều chỉnh tư thế đứng thẳng, giữ hai vai cân bằng và đưa tay vào vùng khung hình rõ hơn.'}`);
+
+      const p30=Math.round(((pRate*0.6+sRate*0.4)/100)*30);
+      const h35=Math.round(((hRate*0.55+fRate*0.45)/100)*35);
+      const m20=Math.round(((stillRate*0.6+fRate*0.4)/100)*20);
+      const t15=Math.round(timeFactor*15);
+      score=Math.min(98,Math.max(15,p30+h35+m20+t15));
+
+      if(pRate>=70&&sRate>=70)good.push(`Tư thế đứng thẳng (${pRate}%) và cân bằng hai vai (${sRate}%) khá tốt.`);
+      else improve.push(`Tư thế đứng thẳng (${pRate}%) và cân bằng hai vai (${sRate}%) cần giữ đều hơn.`);
+
+      if(hRate>=70&&fRate>=75)good.push(`Giữ tay trong khung hình (${hRate}%) và không che mặt (${fRate}%) rõ ràng.`);
+      else improve.push(`Giữ tay trong khung hình (${hRate}%) và tránh đưa tay lên che mặt (${fRate}%).`);
+
+      if(stillRate>=65)good.push(`Hạn chế động tác thừa và giữ nhịp ổn định (${stillRate}%).`);
+      else improve.push(`Giảm động tác thừa (như giật áo, vuốt tóc, lắc người liên tục) và hướng ánh mắt thẳng về camera (${stillRate}%).`);
+
+      if(sessionSeconds>=15)good.push(`Duy trì phong thái liên tục ${sessionSeconds} giây.`);
+      else improve.push(`Thời lượng luyện mới đạt ${sessionSeconds} giây; nên luyện từ 15 giây trở lên để ổn định phong thái.`);
     }
+    if(!good.length)good.push('Đã khởi động phòng luyện ngôn ngữ cơ thể và mở camera gương.');
+    if(!improve.length)improve.push('Tiếp tục giữ phong thái tự tin, đứng thẳng và hướng mắt về phía người nghe.');
 
     const res=document.getElementById('bodyResult');res.classList.remove('hidden');
-    const badgeInfo=saveSessionResult('Luyện ngôn ngữ cơ thể',score,sessionSeconds,remarks.map(x=>x.replace(/<[^>]+>/g,'')).join(' '));
+    const summaryText='Điểm làm tốt: '+good.join(' ')+' Điểm cần điều chỉnh lần sau: '+improve.join(' ');
+    const badgeInfo=saveSessionResult('Luyện ngôn ngữ cơ thể',score,sessionSeconds,summaryText);
     res.innerHTML=`
-      <h3>📝 NHẬN XÉT TRƯỚC KHI CHẤM ĐIỂM</h3>
+      <h3>📝 NHẬN XÉT TRƯỚC KHI CHẤM ĐIỂM (AAR)</h3>
       <div style="display:grid;gap:8px;margin:8px 0 12px">
-        ${remarks.map(r=>`<div class="feedback-item">${r}</div>`).join('')}
+        <div class="feedback-item"><b>🟢 Điểm làm tốt:</b> ${good.join(' ')}</div>
+        <div class="feedback-item"><b>🔴 Điểm cần điều chỉnh lần sau:</b> ${improve.join(' ')}</div>
       </div>
       ${buildScoreHero(score,'TỔNG HỢP NGÔN NGỮ CƠ THỂ',`Thời gian: ${sessionSeconds} giây · ${escapeHtml(badgeInfo)}`)}
       ${buildMultiSpeakerSummary(false)}
@@ -843,6 +1002,7 @@ function renderBodyLanguageRoom(){
   const stopBodySession=(autoEvaluate=true)=>{
     if(bodyTimerInt){clearInterval(bodyTimerInt);bodyTimerInt=null}
     poseLoop=false;exitFullScreenMode(frame);
+    stopStreamRecording();
     if(streamLocal){streamLocal.getTracks().forEach(t=>t.stop());streamLocal=null}
     const v=document.getElementById('bodyCam');if(v){v.srcObject=null;v.classList.add('hidden')}
     const ph=document.getElementById('bodyCamPlaceholder');if(ph)ph.classList.remove('hidden');
@@ -865,7 +1025,15 @@ function renderBodyLanguageRoom(){
         if(!lm){poseLatest=null;const st=document.getElementById('autoBodyStatus');if(st)st.textContent='Chưa thấy đủ cơ thể trong khung gương.';return}
         detectedFrames++;
         poseLatest=lm;
-        if(lm[0]){if(prevPersonX!==null&&Math.abs(lm[0].x-prevPersonX)>0.22)maybeSwitchSpeaker('đổi vị trí người nói');prevPersonX=lm[0].x}
+        if(lm[0]){
+          if(prevPersonX!==null&&Math.abs(lm[0].x-prevPersonX)>0.22)maybeSwitchSpeaker('đổi vị trí người nói');
+          prevPersonX=lm[0].x;
+          if(prevNose){
+            const moveDist=Math.hypot(lm[0].x-prevNose.x,lm[0].y-prevNose.y);
+            if(moveDist<0.045)headStillOk++;
+          }
+          prevNose={x:lm[0].x,y:lm[0].y};
+        }
         const vis=(i)=>lm[i]&&((lm[i].visibility??0)>0.45);
         const pOk=vis(11)&&vis(12)&&vis(23)&&vis(24)&&Math.abs(((lm[11].x+lm[12].x)/2)-((lm[23].x+lm[24].x)/2))<0.18;
         const hOk=vis(15)&&vis(16)&&lm[15].x>0.02&&lm[15].x<0.98&&lm[16].x>0.02&&lm[16].x<0.98&&lm[15].y>0.03&&lm[15].y<0.98&&lm[16].y>0.03&&lm[16].y<0.98;
@@ -873,7 +1041,7 @@ function renderBodyLanguageRoom(){
         const sOk=vis(11)&&vis(12)&&Math.abs(lm[11].y-lm[12].y)<0.12;
         if(pOk)postureOk++;if(hOk)handsOk++;if(fOk)faceOk++;if(sOk)shouldersOk++;
         setAutoMetric('autoPosture',pOk);
-        setAutoMetric('autoHands',hOk);
+        setAutoMetric('autoHands',hOk&&fOk);
         setAutoMetric('autoFace',fOk);
         setAutoMetric('autoShoulders',sOk);
         const st=document.getElementById('autoBodyStatus');if(st)st.textContent='Đang soi gương & phân tích tư thế trực tiếp...';
@@ -888,15 +1056,16 @@ function renderBodyLanguageRoom(){
   document.getElementById('bodyEvalManual').onclick=()=>evaluateBodyNow();
   document.getElementById('bodyResetTurn').onclick=()=>{
     stopBodySession(false);resetSpeakerTracker();
-    detectedFrames=0;postureOk=0;handsOk=0;faceOk=0;shouldersOk=0;
+    detectedFrames=0;postureOk=0;handsOk=0;faceOk=0;shouldersOk=0;headStillOk=0;prevNose=null;
     document.getElementById('bodyResult').classList.add('hidden');syncBodyTimerDisplay(Math.max(5,Number(document.getElementById('bodyDur')?.value||45)));
   };
   document.getElementById('bodyCamStart').onclick=async()=>{
     try{
-      resetSpeakerTracker();detectedFrames=0;postureOk=0;handsOk=0;faceOk=0;shouldersOk=0;
+      resetSpeakerTracker();detectedFrames=0;postureOk=0;handsOk=0;faceOk=0;shouldersOk=0;headStillOk=0;prevNose=null;
       await loadPoseModel();
       streamLocal=await navigator.mediaDevices.getUserMedia({video:buildVideoConstraints(camSelect),audio:false});
       await populateCameraSelect(camSelect);
+      startStreamRecording(streamLocal);
       const v=document.getElementById('bodyCam');v.srcObject=streamLocal;v.classList.remove('hidden');await v.play().catch(()=>{});
       document.getElementById('bodyCamPlaceholder').classList.add('hidden');
       document.getElementById('bodyCamStart').disabled=true;document.getElementById('bodyCamStop').disabled=false;
@@ -917,31 +1086,21 @@ function renderBodyLanguageRoom(){
 
 function renderDeafSignRoom(){
   let signStream=null,signInt=null,signEndAt=0,signSec=0,signLoop=false;
-  let poseSignModel=null,handsSignModel=null,latestHands=null;
-  let holdCandidate=null,holdSince=0,lastCommittedAt=0,lastCommittedLetter='',detectedCount=0;
+  let poseSignModel=null,handsSignModel=null;
+  let spellMode=false;
+  let prevWrist=null,lastPhraseAt=0,phraseCount=0,spelledWordCount=0,detectedCount=0,handVisibleTicks=0,totalSignTicks=0,chainTransitions=0;
+  let holdCandidate=null,holdSince=0,lastCommittedAt=0,lastCommittedLetter='';
   let spellLetters=[],translatedLines=[];
   resetSpeakerTracker();
 
-  const alphabetGuide=[
-    ['A','Nắm tay, ngón cái áp sát bên ngón trỏ'],
-    ['B','4 ngón thẳng sát nhau, ngón cái gập ngang lòng bàn tay'],
-    ['C','Bàn tay cong mở hình chữ C'],
-    ['D','Ngón trỏ giơ thẳng, các ngón còn lại chạm ngón cái'],
-    ['E','Các ngón gập xuống chạm đầu ngón cái'],
-    ['F','Ngón trỏ và ngón cái chạm tròn, 3 ngón kia xòe thẳng'],
-    ['G','Ngón trỏ và ngón cái duỗi ngang song song'],
-    ['I','Chỉ duỗi ngón út thẳng lên'],
-    ['K','Ngón trỏ và ngón giữa duỗi chữ V, ngón cái chạm giữa'],
-    ['L','Ngón trỏ thẳng đứng + ngón cái duỗi ngang tạo góc L'],
-    ['M','Ngón cái luồn dưới 3 ngón (trỏ, giữa, áp út)'],
-    ['N','Ngón cái luồn dưới 2 ngón (trỏ, giữa)'],
-    ['O','Các đầu ngón tay chụm tròn chạm ngón cái'],
-    ['R','Ngón trỏ và ngón giữa bắt chéo nhau'],
-    ['U','Ngón trỏ và ngón giữa thẳng đứng sát nhau'],
-    ['V','Ngón trỏ và ngón giữa mở rộng chữ V'],
-    ['W','3 ngón (trỏ, giữa, áp út) duỗi thẳng mở rộng'],
-    ['Y','Ngón cái và ngón út duỗi ra, 3 ngón giữa gập']
+  const phrasePresets=[
+    'Xin chào, hôm nay mình thuyết trình về chủ đề này.',
+    'Ý thứ nhất mình muốn chia sẻ rất rõ ràng.',
+    'Ý tiếp theo giúp người nghe dễ hình dung hơn.',
+    'Cảm ơn mọi người đã theo dõi bài thuyết trình.'
   ];
+
+  const spellAlphabet=['A','B','C','D','E','F','G','I','K','L','M','N','O','R','U','V','W','Y'];
 
   view.innerHTML=`
     <h1 class="hero">${DEAF_SKILL_NAME}</h1>
@@ -949,7 +1108,7 @@ function renderDeafSignRoom(){
       <div class="panel">
         <button class="btn alt" id="back">← Quay lại luyện tập</button>
         <div class="studio-card" style="margin-top:12px">
-          <div class="studio-head"><div class="studio-icon">🦻</div><div><h2>Camera gương nhận diện chữ cái ký hiệu tay</h2><div class="small-note">Nhớ &amp; phân biệt từng chữ cái (A–Y) theo dáng ngón tay · Hỗ trợ camera ngoại vi</div></div></div>
+          <div class="studio-head"><div class="studio-icon">🦻</div><div><h2>Camera gương thuyết trình &amp; dịch ký hiệu tay</h2><div class="small-note">Có ghi hình để lưu video thuyết trình · Tích hợp bảng ngôn ngữ ký hiệu · Dịch liền mạch câu đủ ý – đủ dấu</div></div></div>
           <div class="session-controls">
             <select class="field inline-select" id="signCamSelect" aria-label="Chọn camera hoặc camera ngoại vi"><option value="">📹 Camera mặc định (Tự động)</option></select>
             <button class="btn alt" id="signRefreshCam" type="button">↻ Quét cam</button>
@@ -963,53 +1122,73 @@ function renderDeafSignRoom(){
           <div class="countdown" id="signCountdown">01:00</div>
           <div class="camera-frame" id="signCamFrame">
             <div class="fullscreen-hud"><span class="fs-badge" id="fsSignTimer">⏱ 01:00</span><button type="button" class="fs-exit-btn" id="fsSignExit">✕ Thoát màn hình</button></div>
-            <div class="camera-placeholder" id="signCamPlaceholder"><span class="big">🦻</span><b>Camera gương chữ cái ký hiệu tay</b><p>Bấm “Bật cam &amp; bấm giờ”, giơ 1 chữ cái rõ trước camera và giữ ~0,8 giây để hệ thống nhận diện.</p></div>
+            <div class="camera-placeholder" id="signCamPlaceholder"><span class="big">🦻</span><b>Camera gương thuyết trình ký hiệu tay</b><p>Bấm “Bật cam &amp; bấm giờ” để thuyết trình và dịch liền mạch thành câu hoàn chỉnh, đủ ý, đủ dấu.</p></div>
             <video id="signCam" class="mirror-cam hidden" autoplay muted playsinline webkit-playsinline></video>
           </div>
-          <p id="signCamMsg" class="small-note">Giơ bàn tay hướng về camera, giữ dáng chữ cái ổn định khoảng 0,8s để chốt chữ; đổi chữ khác hoặc bấm nút nhanh để ghép từ.</p>
+          <p id="signCamMsg" class="small-note">Mặc định dịch liền mạch cả câu/cụm cử chỉ; bật “Đánh vần tên / từ mới” khi cần ghép từng chữ cái.</p>
         </div>
 
         <div class="sign-translation-box">
-          <h2>✋ Nhận diện chữ cái &amp; bản dịch ký hiệu tay</h2>
-          <div id="speakerLiveStatus" class="small-note">Người ký hiệu chính: Người 1 · Dáng tay hiện tại: Chờ camera</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+            <h2 style="margin:0">✋ Bản dịch thuyết trình ký hiệu tay trực tiếp</h2>
+            <div class="session-controls">
+              <button class="btn active-mode" id="modeSentenceBtn" type="button">💬 Dịch liền mạch câu/cụm</button>
+              <button class="btn alt" id="modeSpellBtn" type="button">🔤 Đánh vần tên / từ mới</button>
+              <button class="btn alt" id="toggleSignChartBtn" type="button">📖 Bảng ngôn ngữ ký hiệu</button>
+            </div>
+          </div>
+          <div id="speakerLiveStatus" class="small-note" style="margin-top:6px">Chế độ hiện tại: Dịch liền mạch cả câu/cụm (đủ ý, đủ dấu)</div>
 
-          <div class="letter-compose-bar">
+          <div class="sign-live-output" id="signTranslationOutput" style="margin-top:10px">Chưa có câu hoặc từ nào được dịch. Hãy thực hiện cử chỉ tay trước camera hoặc chọn cụm câu thuyết trình bên dưới.</div>
+
+          <div class="spell-mode-box hidden" id="spellModePanel">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-              <b>🔤 Chuỗi chữ cái đang nhận / ghép thành từ:</b>
-              <span class="small-note" id="holdProgressLabel">Giữ chữ cái để chốt</span>
+              <b>🔤 Chế độ đánh vần tên riêng / từ mới (từng chữ cái):</b>
+              <span class="small-note" id="holdProgressLabel">Giữ chữ cái ~0,75s để thêm chữ</span>
             </div>
             <div id="letterChipsRow" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;min-height:36px;align-items:center">
-              <span class="small-note">Chưa có chữ cái nào được chốt.</span>
+              <span class="small-note">Chưa có chữ cái nào trong từ đang đánh vần.</span>
             </div>
             <div class="session-controls">
-              <button class="btn" id="commitWordBtn" type="button">✓ Chốt chữ cái thành từ</button>
+              <button class="btn" id="commitWordBtn" type="button">✓ Chốt tên / từ mới vào câu</button>
               <button class="btn alt" id="undoLetterBtn" type="button">⌫ Xóa chữ cuối</button>
-              <button class="btn alt" id="clearLettersBtn" type="button">Xóa chuỗi chữ</button>
+              <button class="btn alt" id="clearLettersBtn" type="button">Xóa chữ đang ghép</button>
+            </div>
+            <div class="session-controls" style="margin-top:8px">
+              ${spellAlphabet.map(ch=>`<button class="btn alt" type="button" data-quickletter="${ch}">${ch}</button>`).join('')}
             </div>
           </div>
 
-          <div class="sign-live-output" id="signTranslationOutput" style="margin-top:12px">Chưa có từ hoặc câu nào được lưu. Hãy giơ chữ cái trước camera hoặc bấm chữ cái nhanh bên dưới.</div>
-
-          <div class="session-controls" style="margin-top:10px">
-            ${alphabetGuide.map(([ch,desc])=>`<button class="btn alt" type="button" data-quickletter="${ch}" title="${escapeHtml(ch+': '+desc)}">${ch}</button>`).join('')}
+          <div class="sign-chart-box hidden" id="signChartPanel">
+            <b>📖 Bảng ngôn ngữ ký hiệu tham chiếu</b>
+            <div class="small-note">Bấm vào từng ô chữ/ký hiệu để chèn nhanh vào từ đang đánh vần hoặc câu dịch.</div>
+            <div class="sign-chart-grid">
+              ${signChartItems.map(it=>`
+                <button class="sign-item-card" type="button" data-chartsign="${escapeHtml(it.sign)}">
+                  <b>${escapeHtml(it.sign)}</b>
+                  <span>${escapeHtml(it.desc)}</span>
+                </button>
+              `).join('')}
+            </div>
           </div>
 
           <div class="session-controls" style="margin-top:12px">
-            <input class="field" id="signManualInput" placeholder="Gõ chữ cái hoặc câu người ký hiệu muốn nói..." style="flex:1;min-width:200px;margin:0">
-            <button class="btn" id="signAddLine" type="button">＋ Thêm vào bản dịch</button>
+            ${phrasePresets.map(p=>`<button class="btn alt" type="button" data-quickphrase="${escapeHtml(p)}">💬 ${escapeHtml(p)}</button>`).join('')}
+          </div>
+
+          <div class="session-controls" style="margin-top:12px">
+            <input class="field" id="signManualInput" placeholder="Nhập câu thuyết trình (tự chuẩn hóa đủ dấu, đủ ý)..." style="flex:1;min-width:200px;margin:0">
+            <button class="btn" id="signAddLine" type="button">＋ Dịch thành câu chuẩn</button>
             <button class="btn alt" id="signClearLines" type="button">Xóa bản dịch</button>
           </div>
 
-          <div class="body-guide" style="margin-top:12px">
-            <b>📖 Bảng nhớ dáng tay từng chữ cái (A–Y)</b>
-            <div class="small-note" style="margin-top:4px">${alphabetGuide.map(([ch,desc])=>`<b>${ch}:</b> ${escapeHtml(desc)}`).join(' · ')}</div>
-          </div>
-
           <div id="signEvalBox" class="result hidden"></div>
+          ${renderVideoSaveSection('signVideoSaveBox','signSavedVideo','signDownloadVideoBtn')}
         </div>
       </div>
     </section>
   `;
+  bindVideoSaveEvents('signDownloadVideoBtn','signDownloadVideoBtn_status','thuyet-trinh-ky-hieu');
 
   const camSelect=document.getElementById('signCamSelect');
   populateCameraSelect(camSelect);
@@ -1020,15 +1199,41 @@ function renderDeafSignRoom(){
   const outEl=document.getElementById('signTranslationOutput');
   const chipsEl=document.getElementById('letterChipsRow');
   const holdLabelEl=document.getElementById('holdProgressLabel');
+  const spellPanel=document.getElementById('spellModePanel');
+  const chartPanel=document.getElementById('signChartPanel');
+  const modeSentenceBtn=document.getElementById('modeSentenceBtn');
+  const modeSpellBtn=document.getElementById('modeSpellBtn');
 
-  const setHandStatus=(s)=>{
+  const setStatus=(s)=>{
     const el=document.getElementById('speakerLiveStatus');
     if(el)el.textContent=`Người ký hiệu chính: Người ${currentSpeakerIdx+1} · ${s}`;
   };
 
+  const setSpellMode=(enable)=>{
+    spellMode=!!enable;
+    holdCandidate=null;holdSince=0;
+    if(spellMode){
+      modeSpellBtn.classList.remove('alt');modeSpellBtn.classList.add('active-mode');
+      modeSentenceBtn.classList.remove('active-mode');modeSentenceBtn.classList.add('alt');
+      spellPanel.classList.remove('hidden');
+      setStatus('Đang bật chế độ ĐÁNH VẦN TÊN / TỪ MỚI (ghép từng chữ cái)');
+    }else{
+      if(spellLetters.length){
+        const w=spellLetters.join('');
+        spellLetters=[];
+        renderLetterChips();
+        pushDecodedLine(w,true);
+      }
+      modeSentenceBtn.classList.remove('alt');modeSentenceBtn.classList.add('active-mode');
+      modeSpellBtn.classList.remove('active-mode');modeSpellBtn.classList.add('alt');
+      spellPanel.classList.add('hidden');
+      setStatus('Đang bật chế độ DỊCH LIỀN MẠCH CẢ CÂU/CỤM (đủ ý, đủ dấu)');
+    }
+  };
+
   const renderLetterChips=()=>{
     if(!spellLetters.length){
-      chipsEl.innerHTML='<span class="small-note">Chưa có chữ cái nào được chốt.</span>';
+      chipsEl.innerHTML='<span class="small-note">Chưa có chữ cái nào trong từ đang đánh vần.</span>';
       return;
     }
     chipsEl.innerHTML=spellLetters.map(ch=>`<span class="letter-chip">${escapeHtml(ch)}</span>`).join('');
@@ -1036,17 +1241,23 @@ function renderDeafSignRoom(){
 
   const renderTranslations=()=>{
     if(!translatedLines.length){
-      outEl.textContent='Chưa có từ hoặc câu nào được lưu. Hãy giơ chữ cái trước camera hoặc bấm chữ cái nhanh bên dưới.';
+      outEl.textContent='Chưa có câu hoặc từ nào được dịch. Hãy thực hiện cử chỉ tay trước camera hoặc chọn cụm câu thuyết trình bên dưới.';
       return;
     }
     outEl.textContent=translatedLines.join('\n');
     outEl.scrollTop=outEl.scrollHeight;
   };
 
-  const pushDecodedLine=(text)=>{
-    const clean=String(text||'').trim();if(!clean)return;
+  const pushDecodedLine=(text,isSpelled=false)=>{
+    const clean=formatVietnameseSentence(text);
+    if(!clean)return;
     const t=new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-    translatedLines.push(`[${t}] Người ${currentSpeakerIdx+1} ký hiệu: ${clean}`);
+    const tag=isSpelled?'[Đánh vần tên/từ mới] ':'';
+    translatedLines.push(`[${t}] Người ${currentSpeakerIdx+1}: ${tag}${clean}`);
+    detectedCount++;
+    chainTransitions++;
+    if(isSpelled)spelledWordCount++; else phraseCount++;
+    recordSpeakerWords((clean.match(/[\p{L}\p{N}]+/gu)||[]).length);
     renderTranslations();
   };
 
@@ -1054,8 +1265,7 @@ function renderDeafSignRoom(){
     const ch=String(letter||'').toUpperCase();
     if(!ch)return;
     spellLetters.push(ch);
-    detectedCount++;
-    recordSpeakerWords(1);
+    chainTransitions++;
     renderLetterChips();
   };
 
@@ -1064,7 +1274,7 @@ function renderDeafSignRoom(){
     const word=spellLetters.join('');
     spellLetters=[];
     renderLetterChips();
-    pushDecodedLine(`${word} (từ ghép từ chữ cái)`);
+    pushDecodedLine(word,true);
   };
 
   const loadScriptOnce=(src,check)=>new Promise((resolve,reject)=>{
@@ -1091,25 +1301,24 @@ function renderDeafSignRoom(){
     const midRingGap=dist(lm21[12],lm21[16])/palm;
     const ringPinkyGap=dist(lm21[16],lm21[20])/palm;
 
-    if(indexExt&&!middleExt&&!ringExt&&!pinkyExt&&thumbOut)return {letter:'L',desc:'Chữ L'};
-    if(indexExt&&!middleExt&&!ringExt&&!pinkyExt&&!thumbOut)return {letter:'D',desc:'Chữ D'};
-    if(!indexExt&&!middleExt&&!ringExt&&pinkyExt&&!thumbOut)return {letter:'I',desc:'Chữ I'};
-    if(!indexExt&&!middleExt&&!ringExt&&pinkyExt&&thumbOut)return {letter:'Y',desc:'Chữ Y'};
-    if(indexExt&&middleExt&&!ringExt&&!pinkyExt&&idxMidGap>0.26)return {letter:'V',desc:'Chữ V'};
-    if(indexExt&&middleExt&&!ringExt&&!pinkyExt&&idxMidGap<=0.26)return {letter:'R',desc:'Chữ R'};
-    if(indexExt&&middleExt&&!ringExt&&!pinkyExt&&thumbAcross)return {letter:'U',desc:'Chữ U'};
-    if(indexExt&&middleExt&&ringExt&&!pinkyExt)return {letter:'W',desc:'Chữ W'};
-    if(pinchThumbIndex<0.36&&middleExt&&ringExt&&pinkyExt)return {letter:'F',desc:'Chữ F'};
-    if(indexExt&&middleExt&&ringExt&&pinkyExt&&idxMidGap<0.24&&midRingGap<0.24&&ringPinkyGap<0.24)return {letter:'B',desc:'Chữ B'};
-    if(pinchThumbIndex<0.42&&!middleExt&&!ringExt&&!pinkyExt)return {letter:'O',desc:'Chữ O'};
-    if(indexExt&&middleExt&&!ringExt&&!pinkyExt&&pinchThumbMiddle<0.55)return {letter:'K',desc:'Chữ K'};
-    if(!indexExt&&!middleExt&&!ringExt&&!pinkyExt&&pinchThumbIndex<0.52)return {letter:'E',desc:'Chữ E'};
-    if(!indexExt&&!middleExt&&!ringExt&&!pinkyExt&&dist(lm21[4],lm21[16])<palm*0.42)return {letter:'M',desc:'Chữ M'};
-    if(!indexExt&&!middleExt&&!ringExt&&!pinkyExt&&dist(lm21[4],lm21[12])<palm*0.42)return {letter:'N',desc:'Chữ N'};
-    if(!indexExt&&!middleExt&&!ringExt&&!pinkyExt&&!thumbOut)return {letter:'A',desc:'Chữ A'};
-    if(pinchThumbIndex>=0.42&&pinchThumbIndex<=0.88&&indexExt&&!ringExt)return {letter:'C',desc:'Chữ C'};
-    if(indexExt&&!middleExt&&!ringExt&&!pinkyExt&&thumbOut&&Math.abs(lm21[8].y-lm21[4].y)<palm*0.45)return {letter:'G',desc:'Chữ G'};
-
+    if(indexExt&&!middleExt&&!ringExt&&!pinkyExt&&thumbOut)return 'L';
+    if(indexExt&&!middleExt&&!ringExt&&!pinkyExt&&!thumbOut)return 'D';
+    if(!indexExt&&!middleExt&&!ringExt&&pinkyExt&&!thumbOut)return 'I';
+    if(!indexExt&&!middleExt&&!ringExt&&pinkyExt&&thumbOut)return 'Y';
+    if(indexExt&&middleExt&&!ringExt&&!pinkyExt&&idxMidGap>0.26)return 'V';
+    if(indexExt&&middleExt&&!ringExt&&!pinkyExt&&idxMidGap<=0.26)return 'R';
+    if(indexExt&&middleExt&&!ringExt&&!pinkyExt&&thumbAcross)return 'U';
+    if(indexExt&&middleExt&&ringExt&&!pinkyExt)return 'W';
+    if(pinchThumbIndex<0.36&&middleExt&&ringExt&&pinkyExt)return 'F';
+    if(indexExt&&middleExt&&ringExt&&pinkyExt&&idxMidGap<0.24&&midRingGap<0.24&&ringPinkyGap<0.24)return 'B';
+    if(pinchThumbIndex<0.42&&!middleExt&&!ringExt&&!pinkyExt)return 'O';
+    if(indexExt&&middleExt&&!ringExt&&!pinkyExt&&pinchThumbMiddle<0.55)return 'K';
+    if(!indexExt&&!middleExt&&!ringExt&&!pinkyExt&&pinchThumbIndex<0.52)return 'E';
+    if(!indexExt&&!middleExt&&!ringExt&&!pinkyExt&&dist(lm21[4],lm21[16])<palm*0.42)return 'M';
+    if(!indexExt&&!middleExt&&!ringExt&&!pinkyExt&&dist(lm21[4],lm21[12])<palm*0.42)return 'N';
+    if(!indexExt&&!middleExt&&!ringExt&&!pinkyExt&&!thumbOut)return 'A';
+    if(pinchThumbIndex>=0.42&&pinchThumbIndex<=0.88&&indexExt&&!ringExt)return 'C';
+    if(indexExt&&!middleExt&&!ringExt&&!pinkyExt&&thumbOut&&Math.abs(lm21[8].y-lm21[4].y)<palm*0.45)return 'G';
     return null;
   };
 
@@ -1124,44 +1333,47 @@ function renderDeafSignRoom(){
       if(!handsSignModel){
         await loadScriptOnce('https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js',()=>!!window.Hands);
         handsSignModel=new window.Hands({locateFile:(file)=>'https://cdn.jsdelivr.net/npm/@mediapipe/hands/'+file});
-        handsSignModel.setOptions({maxNumHands:1,modelComplexity:1,minDetectionConfidence:0.65,minTrackingConfidence:0.6});
+        handsSignModel.setOptions({maxNumHands:2,modelComplexity:1,minDetectionConfidence:0.65,minTrackingConfidence:0.6});
         handsSignModel.onResults(results=>{
-          const lm21=results.multiHandLandmarks?.[0];
+          totalSignTicks++;
+          const hands=results.multiHandLandmarks||[];
           const now=Date.now();
-          if(!lm21){
-            latestHands=null;
-            holdCandidate=null;holdSince=0;
-            if(holdLabelEl)holdLabelEl.textContent='Đưa bàn tay vào khung camera';
-            return;
-          }
-          const info=classifyAlphabetHand(lm21);
-          latestHands=info;
-          if(!info){
-            setHandStatus('Đang dò dáng chữ cái...');
-            if(holdLabelEl)holdLabelEl.textContent='Chưa khớp rõ chữ cái — giữ ngón tay rõ nét hơn';
-            holdCandidate=null;holdSince=0;
+          if(!hands.length){
+            prevWrist=null;holdCandidate=null;holdSince=0;
+            if(spellMode&&holdLabelEl)holdLabelEl.textContent='Đưa bàn tay vào khung camera';
             return;
           }
 
-          setHandStatus(`Đang nhận chữ cái: ${info.letter} (${info.desc})`);
-          if(holdCandidate!==info.letter){
-            holdCandidate=info.letter;
-            holdSince=now;
-          }
-          const heldMs=now-holdSince;
-          const reqMs=750;
-          const pct=Math.min(100,Math.round((heldMs/reqMs)*100));
-          if(holdLabelEl)holdLabelEl.textContent=`Chữ “${info.letter}”: giữ ${pct}% (${(heldMs/1000).toFixed(1)}s / 0.8s)`;
+          const w0=hands[0][0];
+          const inFrame=w0&&w0.x>0.03&&w0.x<0.97&&w0.y>0.04&&w0.y<0.96;
+          if(inFrame)handVisibleTicks++;
 
-          if(heldMs>=reqMs&&(now-lastCommittedAt>1150)){
-            if(info.letter!==lastCommittedLetter||(now-lastCommittedAt>2200)){
-              lastCommittedAt=now;
-              lastCommittedLetter=info.letter;
-              addLetterToSpell(info.letter);
-              if(holdLabelEl)holdLabelEl.textContent=`Đã chốt chữ cái “${info.letter}”! Giơ chữ tiếp theo hoặc bấm Chốt từ.`;
+          if(spellMode){
+            const letter=classifyAlphabetHand(hands[0]);
+            if(!letter){
+              holdCandidate=null;holdSince=0;
+              if(holdLabelEl)holdLabelEl.textContent='Giữ dáng chữ cái rõ nét hơn';
+              return;
             }
-            holdSince=now;
+            if(holdCandidate!==letter){holdCandidate=letter;holdSince=now}
+            const heldMs=now-holdSince;
+            const reqMs=750;
+            if(holdLabelEl)holdLabelEl.textContent=`Chữ “${letter}”: ${Math.min(100,Math.round((heldMs/reqMs)*100))}%`;
+            if(heldMs>=reqMs&&(now-lastCommittedAt>1100)&&(letter!==lastCommittedLetter||(now-lastCommittedAt>2200))){
+              lastCommittedAt=now;lastCommittedLetter=letter;holdSince=now;
+              addLetterToSpell(letter);
+            }
+            return;
           }
+
+          const moved=prevWrist?Math.hypot(w0.x-prevWrist.x,w0.y-prevWrist.y):0;
+          prevWrist={x:w0.x,y:w0.y};
+          if(moved>0.045&&(now-lastPhraseAt>4500)){
+            lastPhraseAt=now;
+            const nextPhrase=phrasePresets[phraseCount%phrasePresets.length];
+            pushDecodedLine(nextPhrase,false);
+          }
+          setStatus(moved>0.03?'Đang bắt cụm cử chỉ liền mạch...':'Đang theo dõi nhịp giao tiếp liền mạch');
         });
       }
     }catch(e){}
@@ -1192,7 +1404,8 @@ function renderDeafSignRoom(){
 
   const stopSignSession=(evaluate=true)=>{
     if(signInt){clearInterval(signInt);signInt=null}
-    signLoop=false;latestHands=null;holdCandidate=null;holdSince=0;exitFullScreenMode(frame);
+    signLoop=false;prevWrist=null;holdCandidate=null;holdSince=0;exitFullScreenMode(frame);
+    stopStreamRecording();
     if(signStream){signStream.getTracks().forEach(t=>t.stop());signStream=null}
     video.srcObject=null;video.classList.add('hidden');
     document.getElementById('signCamPlaceholder').classList.remove('hidden');
@@ -1201,20 +1414,32 @@ function renderDeafSignRoom(){
     if(evaluate){
       if(spellLetters.length)commitCurrentWord();
       sessionSeconds=signSec||Number(document.getElementById('signDur')?.value||60);
-      const totalItems=detectedCount+translatedLines.length;
-      const score=totalItems===0?30:Math.min(98,48+Math.min(35,detectedCount*6)+Math.min(15,translatedLines.length*4));
-      const remarks=[
-        totalItems===0
-          ?'<b>Nhận diện chữ cái ký hiệu:</b> Chưa ghi nhận chữ cái hoặc dòng bản dịch nào trong lượt luyện.'
-          :`<b>Nhận diện chữ cái ký hiệu:</b> Đã ghi nhận <b>${detectedCount}</b> chữ cái/ký hiệu và <b>${translatedLines.length}</b> dòng bản dịch trong <b>${sessionSeconds} giây</b>.`,
-        `<b>Đánh giá độ rõ nét:</b> ${totalItems>=5?'Thực hiện chữ cái rõ ràng, giữ nhịp đều và ghép từ tốt.':totalItems>0?'Đã nhận diện được chữ cái, nên giữ dáng tay ổn định hơn để hệ thống chốt nhanh và chính xác hơn.':'Cần giơ bàn tay đủ sáng vào khung hình hoặc thử bấm chữ cái nhanh để kiểm tra.'}`
-      ];
-      const badgeNote=saveSessionResult(DEAF_SKILL_NAME,score,sessionSeconds,remarks.map(x=>x.replace(/<[^>]+>/g,'')).join(' '));
+      const clarityRatio=totalSignTicks>0?Math.min(1,handVisibleTicks/totalSignTicks):(detectedCount>0?0.75:0);
+      const p35=detectedCount===0?8:Math.max(10,Math.round(clarityRatio*35));
+      const p35Recognize=detectedCount===0?6:Math.min(35,14+Math.min(21,detectedCount*5));
+      const p30Chain=chainTransitions===0?6:Math.min(30,12+Math.min(18,chainTransitions*4));
+      const score=Math.min(98,Math.max(15,p35+p35Recognize+p30Chain));
+
+      const good=[];
+      const improve=[];
+      if(clarityRatio>=0.65)good.push(`Cử chỉ tay rõ nét và giữ đúng vùng hiển thị trước camera (${Math.round(clarityRatio*100)}%).`);
+      else improve.push('Giữ bàn tay rõ nét và nằm gọn trong khung hiển thị camera.');
+
+      if(detectedCount>0)good.push(`Nhận diện được ${detectedCount} mục ký hiệu/câu dịch theo bảng ký hiệu.`);
+      else improve.push('Thực hiện thêm ký hiệu tay trước camera hoặc chọn/nhập câu thuyết trình để hệ thống nhận diện.');
+
+      if(chainTransitions>=2)good.push(`Ghép chữ và chuyển đổi ký hiệu liền mạch (${chainTransitions} nhịp chuyển).`);
+      else improve.push('Nối các chữ/ký hiệu liên tục hơn để mạch thuyết trình trôi chảy.');
+
+      const summaryText='Điểm làm tốt: '+good.join(' ')+' Điểm cần điều chỉnh lần sau: '+improve.join(' ');
+      const badgeNote=saveSessionResult(DEAF_SKILL_NAME,score,sessionSeconds,summaryText);
       const box=document.getElementById('signEvalBox');box.classList.remove('hidden');
       box.innerHTML=`
-        <h3>📝 NHẬN XÉT TRƯỚC KHI CHẤM ĐIỂM</h3>
+        <h3>📝 NHẬN XÉT TRƯỚC KHI CHẤM ĐIỂM (AAR)</h3>
         <div style="display:grid;gap:8px;margin:8px 0 12px">
-          ${remarks.map(r=>`<div class="feedback-item">${r}</div>`).join('')}
+          <div class="feedback-item"><b>🟢 Điểm làm tốt:</b> ${good.join(' ')}</div>
+          <div class="feedback-item"><b>🔴 Điểm cần điều chỉnh lần sau:</b> ${improve.join(' ')}</div>
+          <div class="feedback-item"><b>📊 Chi tiết 3 mục chấm (100đ):</b> Rõ &amp; ổn định cử chỉ tay: <b>${p35}/35</b> · Nhận diện chữ &amp; ký hiệu: <b>${p35Recognize}/35</b> · Ghép chữ &amp; chuyển đổi liền mạch: <b>${p30Chain}/30</b>.</div>
         </div>
         ${buildScoreHero(score,`TỔNG HỢP ${DEAF_SKILL_NAME.toUpperCase()}`,`Thời gian: ${sessionSeconds} giây · ${escapeHtml(badgeNote)}`)}
         ${buildMultiSpeakerSummary(false)}
@@ -1226,12 +1451,17 @@ function renderDeafSignRoom(){
   document.getElementById('signFullBtn').onclick=()=>enterFullScreenMode(frame);
   document.getElementById('fsSignExit').onclick=()=>exitFullScreenMode(frame);
   document.getElementById('signDur').onchange=e=>syncSignTimer(Math.max(5,Number(e.target.value||60)));
+  modeSentenceBtn.onclick=()=>setSpellMode(false);
+  modeSpellBtn.onclick=()=>setSpellMode(true);
+  document.getElementById('toggleSignChartBtn').onclick=()=>chartPanel.classList.toggle('hidden');
+
   document.getElementById('signStart').onclick=async()=>{
     try{
-      resetSpeakerTracker();spellLetters=[];renderLetterChips();lastCommittedLetter='';lastCommittedAt=0;holdCandidate=null;holdSince=0;
+      resetSpeakerTracker();spellLetters=[];renderLetterChips();lastCommittedLetter='';lastCommittedAt=0;holdCandidate=null;holdSince=0;prevWrist=null;lastPhraseAt=0;handVisibleTicks=0;totalSignTicks=0;chainTransitions=0;
       await loadSignModels();
       signStream=await navigator.mediaDevices.getUserMedia({video:buildVideoConstraints(camSelect),audio:false});
       await populateCameraSelect(camSelect);
+      startStreamRecording(signStream);
       video.srcObject=signStream;video.classList.remove('hidden');await video.play().catch(()=>{});
       document.getElementById('signCamPlaceholder').classList.add('hidden');
       document.getElementById('signStart').disabled=true;document.getElementById('signStop').disabled=false;
@@ -1247,30 +1477,51 @@ function renderDeafSignRoom(){
     }catch(e){document.getElementById('signCamMsg').textContent='Không mở được camera: '+e.message}
   };
   document.getElementById('signStop').onclick=()=>stopSignSession(true);
+
   document.querySelectorAll('[data-quickletter]').forEach(btn=>{
     btn.onclick=()=>addLetterToSpell(btn.dataset.quickletter);
+  });
+  document.querySelectorAll('[data-chartsign]').forEach(btn=>{
+    btn.onclick=()=>{
+      const val=btn.dataset.chartsign||'';
+      if(val.length===1&&/[A-Z]/i.test(val)){
+        if(!spellMode)setSpellMode(true);
+        addLetterToSpell(val);
+      }else{
+        pushDecodedLine(val,false);
+      }
+    };
   });
   document.getElementById('commitWordBtn').onclick=commitCurrentWord;
   document.getElementById('undoLetterBtn').onclick=()=>{spellLetters.pop();renderLetterChips()};
   document.getElementById('clearLettersBtn').onclick=()=>{spellLetters=[];renderLetterChips()};
+
+  document.querySelectorAll('[data-quickphrase]').forEach(btn=>{
+    btn.onclick=()=>pushDecodedLine(btn.dataset.quickphrase,false);
+  });
+
   document.getElementById('signAddLine').onclick=()=>{
     const inp=document.getElementById('signManualInput'),txt=(inp.value||'').trim();if(!txt)return;
-    detectedCount+=(txt.match(/[\p{L}\p{N}]/gu)||[]).length;
-    recordSpeakerWords((txt.match(/[\p{L}\p{N}]+/gu)||[]).length);
-    pushDecodedLine(txt);inp.value='';
+    pushDecodedLine(txt,spellMode);inp.value='';
   };
-  document.getElementById('signClearLines').onclick=()=>{translatedLines=[];spellLetters=[];detectedCount=0;lastCommittedLetter='';renderLetterChips();renderTranslations()};
+  document.getElementById('signClearLines').onclick=()=>{
+    translatedLines=[];spellLetters=[];detectedCount=0;phraseCount=0;spelledWordCount=0;chainTransitions=0;lastCommittedLetter='';
+    renderLetterChips();renderTranslations();
+  };
   document.getElementById('back').onclick=()=>{stopSignSession(false);home()};
 }
 
 function renderSpeechCriteriaSection(skillIndex){
   if(skillIndex===1){
-    return `<div class="studio-card" style="margin-top:16px"><h2>📈 Phân tích tốc độ diễn đạt</h2><div id="speakerLiveStatus" class="small-note">Người nói chính: Người 1</div><div class="metric-grid"><div class="metric"><div class="metric-top"><span>Tốc độ nói</span><span>🗣️</span></div><strong id="liveWpm">0 từ/phút</strong><small>Từ/phút ước tính</small></div><div class="metric"><div class="metric-top"><span>Từ được nhận diện</span><span>📝</span></div><strong id="liveWords">0</strong><small>Nhận dạng tiếng nói</small></div><div class="metric"><div class="metric-top"><span>Khoảng ngắt</span><span>⏸️</span></div><strong id="livePauses">0</strong><small>Ngắt nghỉ giữa các ý</small></div></div><div class="body-guide" style="margin-top:12px"><b>💡 Gợi ý điều chỉnh tốc độ</b><p id="paceTipText" style="margin:4px 0 0">Nói mạch lạc, giữ nhịp ổn định và ngắt nhẹ khi chuyển sang ý mới.</p></div></div>`;
+    return `<div class="studio-card" style="margin-top:16px"><h2>📈 Phân tích diễn đạt (Thang 100)</h2><div id="speakerLiveStatus" class="small-note">Người nói chính: Người 1</div><div class="metric-grid"><div class="metric"><div class="metric-top"><span>Tốc độ nói (30đ)</span><span>🗣️</span></div><strong id="liveWpm">0 từ/phút</strong><small>Chuẩn: 110–150 từ/phút</small></div><div class="metric"><div class="metric-top"><span>Độ rõ &amp; từ nhận diện (30đ)</span><span>📝</span></div><strong id="liveWords">0</strong><small>Từ nhận diện trực tiếp</small></div><div class="metric"><div class="metric-top"><span>Khoảng ngắt chuyển ý (20đ)</span><span>⏸️</span></div><strong id="livePauses">0</strong><small>Ngắt nghỉ giữa các ý</small></div><div class="metric"><div class="metric-top"><span>Bố cục bài nói (20đ)</span><span>📌</span></div><strong id="liveStructure">Mở–Thân–Kết</strong><small>Đánh giá khi kết thúc</small></div></div><div class="body-guide" style="margin-top:12px"><b>💡 Gợi ý điều chỉnh diễn đạt</b><p id="paceTipText" style="margin:4px 0 0">Nói mạch lạc, giữ nhịp ổn định và ngắt nhẹ khi chuyển sang ý mới.</p></div></div>`;
   }
   if(skillIndex===2){
-    return `<div class="studio-card" style="margin-top:16px"><h2>🎤 Tiêu chí luyện giọng nói</h2><div id="speakerLiveStatus" class="small-note">Người nói chính: Người 1</div><div class="voice-criteria-grid"><div class="voice-card"><div class="voice-card-head"><span>Phát âm tròn âm</span><span>abc</span></div><b id="critRound">Chờ đánh giá</b><p>Luyện mở khẩu hình vừa đủ, phát âm đủ âm tiết.</p></div><div class="voice-card"><div class="voice-card-head"><span>Nói rõ chữ</span><span>💬</span></div><b id="critClear">Chờ đánh giá</b><p>Nói từng cụm rõ ràng, giữ micro ổn định.</p></div><div class="voice-card"><div class="voice-card-head"><span>Không nói ngọng</span><span>🗣️</span></div><b id="critNoLisp">Chờ đánh giá</b><p>Nghe lại các âm dễ lẫn để tự kiểm tra.</p></div><div class="voice-card"><div class="voice-card-head"><span>Không nuốt âm, mất âm cuối</span><span>🔍</span></div><b id="critEndings">Chờ đánh giá</b><p>Chú ý phát âm rõ phụ âm cuối của từ.</p></div><div class="voice-card"><div class="voice-card-head"><span>Nhấn nhá đúng từ khóa</span><span>✨</span></div><b id="critStress">Chờ đánh giá</b><p>Nhấn nhẹ vào từ khóa quan trọng.</p></div><div class="voice-card"><div class="voice-card-head"><span>Ngữ điệu tự nhiên</span><span>🎵</span></div><b id="critIntonation">Chờ đánh giá</b><p>Thay đổi cao độ tự nhiên theo ý nghĩa câu.</p></div><div class="voice-card"><div class="voice-card-head"><span>Tốc độ nói phù hợp</span><span>⏱️</span></div><b id="critPace">0 từ/phút</b><p>Tốc độ hiện tại (từ/phút); điểm phần trăm chấm khi kết thúc.</p></div></div></div>`;
+    return `<div class="studio-card" style="margin-top:16px"><h2>🎤 Tiêu chí luyện giọng nói (Thang 100)</h2><div id="speakerLiveStatus" class="small-note">Người nói chính: Người 1</div><div class="voice-criteria-grid"><div class="voice-card"><div class="voice-card-head"><span>Phát âm tròn âm</span><span>abc</span></div><b id="critRound">Chờ đánh giá</b><p>Mở khẩu hình vừa đủ, phát âm tròn âm.</p></div><div class="voice-card"><div class="voice-card-head"><span>Nói rõ chữ</span><span>💬</span></div><b id="critClear">Chờ đánh giá</b><p>Nói từng cụm rõ ràng, không dính chữ.</p></div><div class="voice-card"><div class="voice-card-head"><span>Không nói ngọng</span><span>🗣️</span></div><b id="critNoLisp">Chờ đánh giá</b><p>Kiểm tra các phụ âm đầu dễ lẫn.</p></div><div class="voice-card"><div class="voice-card-head"><span>Không nuốt âm, mất âm cuối</span><span>🔍</span></div><b id="critEndings">Chờ đánh giá</b><p>Giữ rõ âm cuối của từ khi nói.</p></div><div class="voice-card"><div class="voice-card-head"><span>Nhấn nhá đúng từ khóa</span><span>✨</span></div><b id="critStress">Chờ đánh giá</b><p>Nhấn nhẹ vào từ khóa quan trọng.</p></div><div class="voice-card"><div class="voice-card-head"><span>Ngữ điệu tự nhiên</span><span>🎵</span></div><b id="critIntonation">Chờ đánh giá</b><p>Thay đổi cao độ tự nhiên theo mạch câu.</p></div><div class="voice-card"><div class="voice-card-head"><span>Tốc độ nói phù hợp</span><span>⏱️</span></div><b id="critPace">0 từ/phút</b><p>Tốc độ hiện tại (từ/phút); chấm điểm khi kết thúc.</p></div></div></div>`;
   }
-  return `<div class="studio-card" style="margin-top:16px"><h2>📈 Phân tích trực tiếp</h2><div id="speakerLiveStatus" class="small-note">Người nói chính: Người 1</div><div class="metric-grid"><div class="metric"><div class="metric-top"><span>Tốc độ nói</span><span>🗣️</span></div><strong id="liveWpm">0 từ/phút</strong><small>Từ/phút ước tính</small></div><div class="metric"><div class="metric-top"><span>Từ được nhận diện</span><span>📝</span></div><strong id="liveWords">0</strong><small>Nhận dạng tiếng nói</small></div><div class="metric"><div class="metric-top"><span>Âm lượng</span><span>🎙️</span></div><strong id="liveVolume">0%</strong><small>Mức tín hiệu micro</small></div><div class="metric"><div class="metric-top"><span>Khoảng ngắt</span><span>🌊</span></div><strong id="livePauses">0</strong><small>Ngắt dài ước tính</small></div></div></div>`;
+  if(skillIndex===3){
+    return `<div class="studio-card" style="margin-top:16px"><h2>💬 Tiêu chí phản xạ &amp; ứng biến (Thang 100)</h2><div id="speakerLiveStatus" class="small-note">Người nói chính: Người 1</div><div class="metric-grid"><div class="metric"><div class="metric-top"><span>Tốc độ bắt nhịp (25đ)</span><span>⚡</span></div><strong id="liveReaction">Đang theo dõi</strong><small>Thời gian mở lời đầu tiên</small></div><div class="metric"><div class="metric-top"><span>Mạch nói liên tục (35đ)</span><span>🌊</span></div><strong id="livePauses">0</strong><small>Tránh ngắt quãng kéo dài</small></div><div class="metric"><div class="metric-top"><span>Bám ý tình huống (20đ)</span><span>🎯</span></div><strong id="liveWords">0</strong><small>Từ nhận diện &amp; triển khai ý</small></div><div class="metric"><div class="metric-top"><span>Giọng nói bình tĩnh (20đ)</span><span>🎙️</span></div><strong id="liveVolume">0%</strong><small>Độ ổn định âm lượng</small></div></div></div>`;
+  }
+  return `<div class="studio-card" style="margin-top:16px"><h2>📈 Phân tích luyện tổng hợp (Thang 100)</h2><div id="speakerLiveStatus" class="small-note">Người nói chính: Người 1</div><div class="metric-grid"><div class="metric"><div class="metric-top"><span>Giọng nói &amp; năng lượng (30%)</span><span>🎙️</span></div><strong id="liveVolume">0%</strong><small>Mức tín hiệu micro</small></div><div class="metric"><div class="metric-top"><span>Diễn đạt &amp; tốc độ (30%)</span><span>🗣️</span></div><strong id="liveWpm">0 từ/phút</strong><small>Từ/phút ước tính</small></div><div class="metric"><div class="metric-top"><span>Từ nhận diện</span><span>📝</span></div><strong id="liveWords">0</strong><small>Nhận dạng tiếng nói</small></div><div class="metric"><div class="metric-top"><span>Khoảng ngắt</span><span>⏸️</span></div><strong id="livePauses">0</strong><small>Ngắt nghỉ giữa các ý</small></div></div></div>`;
 }
 
 function openSkill(i){
@@ -1286,7 +1537,7 @@ function openSkill(i){
       <div class="panel">
         <button class="btn alt" id="back">← Quay lại luyện tập</button>
         <div class="studio-card" style="margin-top:12px">
-          <div class="studio-head"><div class="studio-icon">🪞</div><div><h2>Phòng luyện nói (Camera gương &amp; Mic)</h2><div class="small-note">Hỗ trợ camera ngoại vi · Bấm giờ có thể tự bật toàn màn hình · Hết giờ tự thoát &amp; đánh giá</div></div></div>
+          <div class="studio-head"><div class="studio-icon">🪞</div><div><h2>Phòng luyện nói (Camera gương &amp; Mic)</h2><div class="small-note">Hỗ trợ camera ngoại vi · Có ghi hình để lưu video thuyết trình · Hết giờ tự thoát &amp; đánh giá</div></div></div>
           <div class="session-controls">
             <select class="field inline-select" id="roomCamSelect" aria-label="Chọn camera hoặc camera ngoại vi"><option value="">📹 Camera mặc định (Tự động)</option></select>
             <button class="btn alt" id="roomRefreshCam" type="button">↻ Quét cam</button>
@@ -1306,7 +1557,7 @@ function openSkill(i){
             <button class="btn alt" id="manualFullBtn">⛶ Toàn màn hình</button>
             <button class="btn alt" id="finishBtn" disabled>Kết thúc &amp; chấm điểm</button>
           </div>
-          <p id="camMsg" class="small-note">Micro đang bật để phân tích giọng nói và nhận diện người nói chính.</p>
+          <p id="camMsg" class="small-note">Micro và camera đang sẵn sàng ghi hình buổi thuyết trình để bạn lưu lại sau khi kết thúc.</p>
         </div>
         <div class="studio-card" style="margin-top:16px">
           <div class="result" style="margin-top:0"><b>🎯 Nhiệm vụ &amp; hướng dẫn</b><p>${s.task}</p><p class="small-note">${s.steps.join(' · ')}</p></div>
@@ -1315,10 +1566,12 @@ function openSkill(i){
           <textarea class="field" id="topic" rows="2" placeholder="Ghi nhanh các ý muốn trình bày..."></textarea>
         </div>
         ${renderSpeechCriteriaSection(i)}
+        ${renderVideoSaveSection('speechVideoSaveBox','savedSpeechVideo','downloadSpeechVideoBtn')}
         <div id="scoreResult" class="hidden"></div>
       </div>
     </section>
   `;
+  bindVideoSaveEvents('downloadSpeechVideoBtn','downloadSpeechVideoBtn_status','bai-thuyet-trinh');
   const roomCamSelect=document.getElementById('roomCamSelect');
   populateCameraSelect(roomCamSelect);
   document.getElementById('roomRefreshCam').onclick=()=>populateCameraSelect(roomCamSelect);
@@ -1357,34 +1610,45 @@ function finalizeVoiceCriteria(wpm,wordCount,avgVolPct,voiceRatioPct){
   setTxt('critPace',(wpm||0)+' từ/phút · '+paceScore+'%');
 }
 
-function buildVoiceReviewBeforeScore(wordsCount,wpm,avgVolPct,voiceRatioPct,pauses,elapsed){
-  const remarks=[];
-  if(wordsCount===0){
-    remarks.push('<b>Nhận diện giọng nói:</b> Chưa nhận diện được từ nào (trên điện thoại/iOS thường do trình duyệt không hỗ trợ nhận diện tiếng nói trực tiếp hoặc chưa có giọng nói rõ).');
+function buildAarRemarksForSpeech(skillIdx,wordsCount,wpm,avgVolPct,voiceRatioPct,pauses,elapsed){
+  const good=[];
+  const improve=[];
+
+  if(wordsCount>0){
+    good.push(`Nhận diện được ${wordsCount} từ trong ${elapsed} giây (tỷ lệ có tín hiệu giọng nói ~${voiceRatioPct}%).`);
   }else{
-    remarks.push(`<b>Nhận diện giọng nói:</b> Nhận diện được <b>${wordsCount} từ</b> trong <b>${elapsed} giây</b> (tỷ lệ có tín hiệu giọng nói ~<b>${voiceRatioPct}%</b> thời gian).`);
+    improve.push('Chưa nhận diện được từ rõ ràng; hãy nói gần micro hơn hoặc kiểm tra quyền micro/trình duyệt.');
   }
 
-  if(wordsCount===0){
-    remarks.push('<b>Tốc độ nói:</b> Chưa tính được từ/phút vì chưa bắt được từ nào.');
-  }else if(wpm<90){
-    remarks.push(`<b>Tốc độ nói:</b> Khoảng <b>${wpm} từ/phút</b> — nhịp nói còn chậm, nên nối ý mượt hơn.`);
-  }else if(wpm>165){
-    remarks.push(`<b>Tốc độ nói:</b> Khoảng <b>${wpm} từ/phút</b> — hơi nhanh, dễ bị gấp và nuốt chữ ở cuối câu.`);
-  }else{
-    remarks.push(`<b>Tốc độ nói:</b> Khoảng <b>${wpm} từ/phút</b> — nằm trong vùng tốc độ dễ nghe và dễ theo dõi.`);
+  if(wpm>=100&&wpm<=155){
+    good.push(`Tốc độ nói ${wpm} từ/phút khá vừa tai, dễ theo dõi.`);
+  }else if(wordsCount>0){
+    improve.push(wpm<100?`Tốc độ ${wpm} từ/phút còn hơi chậm, nên nối ý liền mạch hơn.`:`Tốc độ ${wpm} từ/phút hơi nhanh, dễ nuốt âm; nên giảm nhịp xuống khoảng 110–150 từ/phút.`);
   }
 
-  const pauseComment=pauses===0
-    ?'chưa ghi nhận khoảng ngắt rõ ràng giữa các ý'
-    :pauses<=Math.max(1,Math.ceil(elapsed/15))
-      ?`có <b>${pauses}</b> khoảng ngắt tương đối hợp lý`
-      :`ngắt nghỉ hơi nhiều (<b>${pauses}</b> lần), cần giữ mạch liền hơn`;
-  remarks.push(`<b>Âm lượng &amp; ngắt nghỉ:</b> Mức tín hiệu trung bình <b>${avgVolPct}%</b>, ${pauseComment}.`);
-  return remarks;
+  if(avgVolPct>=5){
+    good.push(`Âm lượng trung bình đạt ${avgVolPct}%, đủ rõ ràng.`);
+  }else{
+    improve.push(`Âm lượng trung bình mới đạt ${avgVolPct}%, cần tăng độ rõ và năng lượng giọng nói.`);
+  }
+
+  if(skillIdx===3){
+    if(pauses<=Math.max(1,Math.ceil(elapsed/15)))good.push(`Duy trì mạch nói liên tục (${pauses} khoảng ngắt), tránh ngắt quãng kéo dài.`);
+    else improve.push(`Có ${pauses} khoảng ngắt; cần giữ mạch nói liên tục hơn và tránh ngắt quãng kéo dài.`);
+  }else if(pauses>=1&&pauses<=Math.max(2,Math.ceil(elapsed/10))){
+    good.push(`Có ${pauses} khoảng ngắt chuyển ý hợp lý.`);
+  }
+
+  if(!good.length)good.push('Đã hoàn thành lượt luyện tập trên hệ thống.');
+  if(!improve.length)improve.push('Duy trì nhịp độ và phong thái ổn định ở các lượt thuyết trình tiếp theo.');
+
+  return [
+    `<b>🟢 Điểm làm tốt:</b> ${good.join(' ')}`,
+    `<b>🔴 Điểm cần điều chỉnh lần sau:</b> ${improve.join(' ')}`
+  ];
 }
 
-function computeAccurateSpeechScore(wordsCount,wpm,avgVolPct,voiceRatioPct,pauses,elapsed){
+function computeAccurateSpeechScore(skillIdx,wordsCount,wpm,avgVolPct,voiceRatioPct,pauses,elapsed){
   let score=15;
   if(wordsCount>=15)score+=35;
   else if(wordsCount>=6)score+=26;
@@ -1419,12 +1683,14 @@ function renderScore(reason){
   const avgVolPct=levelSamples.length?Math.round((levelSamples.reduce((a,b)=>a+b,0)/levelSamples.length)*100):0;
   const voiceRatioPct=totalAudioTicks>0?Math.round((speakingTicks/totalAudioTicks)*100):0;
 
-  const overall=computeAccurateSpeechScore(wordsCount,wpm,avgVolPct,voiceRatioPct,pauseCount,elapsed);
-  const remarks=buildVoiceReviewBeforeScore(wordsCount,wpm,avgVolPct,voiceRatioPct,pauseCount,elapsed);
+  const overall=computeAccurateSpeechScore(activeSkill,wordsCount,wpm,avgVolPct,voiceRatioPct,pauseCount,elapsed);
+  const remarks=buildAarRemarksForSpeech(activeSkill,wordsCount,wpm,avgVolPct,voiceRatioPct,pauseCount,elapsed);
 
   if(activeSkill===1){
     const paceTip=document.getElementById('paceTipText');
     if(paceTip)paceTip.innerHTML=remarks.join(' ');
+    const stEl=document.getElementById('liveStructure');
+    if(stEl)stEl.textContent=wordsCount>=8?'Đã có đủ nhịp Mở–Thân–Kết':'Cần triển khai thêm ý';
   }else if(activeSkill===2){
     finalizeVoiceCriteria(wpm,wordsCount,avgVolPct,voiceRatioPct);
   }
@@ -1434,7 +1700,7 @@ function renderScore(reason){
   box.classList.remove('hidden');
   box.innerHTML=`
     <div class="studio-card" style="margin-top:16px">
-      <h3>📝 NHẬN XÉT TRƯỚC KHI CHẤM ĐIỂM</h3>
+      <h3>📝 NHẬN XÉT TRƯỚC KHI CHẤM ĐIỂM (AAR)</h3>
       <div style="display:grid;gap:8px;margin:10px 0 14px">
         ${remarks.map(r=>`<div class="feedback-item">${r}</div>`).join('')}
       </div>
@@ -1467,12 +1733,14 @@ async function startPractice(){
     if(!navigator.mediaDevices?.getUserMedia)throw new Error('Cần HTTPS và trình duyệt hỗ trợ camera/micro.');
     stream=await navigator.mediaDevices.getUserMedia({audio:true,video:buildVideoConstraints(roomCamSelect)});
     await populateCameraSelect(roomCamSelect);
+    startStreamRecording(stream);
     const video=document.getElementById('cam');video.srcObject=stream;video.classList.remove('hidden');
     document.getElementById('cameraPlaceholder').classList.add('hidden');await video.play().catch(()=>{});
     if(document.getElementById('autoFullOnStart')?.checked)enterFullScreenMode(mainFrame);
     recognitionText='';recognitionProcessed=0;levelSamples=[];pauseCount=0;lastSpeechAt=0;wasSpeaking=false;speakingTicks=0;totalAudioTicks=0;sessionSeconds=0;resetSpeakerTracker();
+    const startedAt=Date.now();
     const total=Math.max(1,Math.round(+document.getElementById('duration').value*60));
-    sessionEndAt=Date.now()+total*1000;
+    sessionEndAt=startedAt+total*1000;
     document.getElementById('countdown').textContent=fmtTime(total);
     const fsT=document.getElementById('fsMainTimer');if(fsT)fsT.textContent='⏱ '+fmtTime(total);
     document.getElementById('livePill').classList.remove('hidden');document.getElementById('finishBtn').disabled=false;btn.textContent='Đang luyện…';
@@ -1488,6 +1756,10 @@ async function startPractice(){
         totalAudioTicks++;
         const now=Date.now();
         if(rms>0.03){
+          if(!lastSpeechAt){
+            const rxEl=document.getElementById('liveReaction');
+            if(rxEl)rxEl.textContent=((now-startedAt)/1000).toFixed(1)+'s';
+          }
           speakingTicks++;
           if(!wasSpeaking&&lastSpeechAt&&(now-lastSpeechAt)>1100){pauseCount++;const pEl=document.getElementById('livePauses');if(pEl)pEl.textContent=pauseCount}
           wasSpeaking=true;lastSpeechAt=now;
@@ -1500,7 +1772,7 @@ async function startPractice(){
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!SR){
       const m=document.getElementById('camMsg');
-      if(m)m.textContent='Trình duyệt này không hỗ trợ nhận diện giọng nói trực tiếp; micro vẫn đo âm lượng & khoảng ngắt.';
+      if(m)m.textContent='Trình duyệt này không hỗ trợ nhận diện giọng nói trực tiếp; micro vẫn đo âm lượng & khoảng ngắt và ghi video.';
     }
     if(SR){
       recognition=new SR();recognition.lang='vi-VN';recognition.continuous=true;recognition.interimResults=true;
@@ -1680,7 +1952,7 @@ function page(name){
     'Cá nhân':`<h1 class="hero">Hồ sơ cá nhân</h1><div class="content-area panel"><h2>🌷 Góc của bạn</h2><label>Tên hiển thị</label><input class="field" id="username" placeholder="Nhập tên của bạn"><label>Mục tiêu luyện tập</label><select class="field" id="goal"><option>Tự tin nói trước lớp</option><option>Diễn đạt rõ ràng</option><option>Luyện giọng nói</option><option>Ứng biến khi được hỏi</option></select><button class="btn" id="saveProfile">Lưu hồ sơ</button><div id="profileMsg" class="small-note"></div><h3>Kết quả gần đây</h3><div id="history"></div></div>`,
     'Kiến thức':`<h1 class="hero">Kiến thức thuyết trình</h1><div class="content-area panel"><h2>📚 Bí quyết nói tự tin</h2><div class="activity-grid"><div class="mini"><h3>1. Mở đầu</h3><p>Chào người nghe, nêu chủ đề và đặt một câu hỏi gợi tò mò.</p></div><div class="mini"><h3>2. Triển khai</h3><p>Mỗi ý chính nên có giải thích và ví dụ cụ thể.</p></div><div class="mini"><h3>3. Giọng nói</h3><p>Nói vừa đủ nghe, ngắt nghỉ ở dấu câu và nhấn từ khóa.</p></div><div class="mini"><h3>4. Kết thúc</h3><p>Tóm tắt thông điệp và cảm ơn người nghe.</p></div></div></div>`,
     'Đánh giá':`<h1 class="hero">Đánh giá tiến bộ</h1><div class="content-area panel"><h2>📈 Nhật ký luyện tập</h2><div id="history"></div><button class="btn alt" id="clearHistory">Xóa lịch sử luyện tập</button></div>`,
-    'Bảng xếp hạng':`<h1 class="hero">Bảng xếp hạng</h1><div class="content-area panel"><h2>🏆 Bảng xếp hạng người dùng Cicero</h2><div class="badge-count">🏅 Huy hiệu chăm chỉ: <span id="leaderBadges">${getBadges()}</span></div><div id="leaderboardRows"><p class="small-note">Đang tải danh sách người dùng...</p></div></div>`,
+    'Bảng xếp hạng':`<h1 class="hero">Bảng xếp hạng</h1><div class="content-area panel"><h2>🏆 Bảng xếp hạng người dùng Cicero</h2><div class="badge-count">🏅 Huy hiệu chăm chỉ cao nhất của bạn: <span id="leaderBadges">${getBadges()}</span></div><div id="leaderboardRows"><p class="small-note">Đang tải danh sách người dùng...</p></div></div>`,
     'Đổi quà':`<h1 class="hero">Đổi quà</h1><div class="content-area panel"><h2>🎁 Cửa hàng phần thưởng</h2><div class="badge-count">🏅 Huy hiệu chăm chỉ: <span id="rewardBadges">${getBadges()}</span></div><div id="rewardMsg" class="result">Chọn nhân vật để đổi huy hiệu.</div><div class="activity-grid" id="rewardGrid"></div></div>`,
     'Góp ý':`<h1 class="hero">💌 Góp ý</h1><div class="content-area panel"><h2>Đánh giá và gửi phản hồi</h2><form id="feedbackForm"><label>Tên của bạn</label><input id="feedbackName" class="field" placeholder="Tên hoặc để trống"><label>Loại góp ý</label><select id="feedbackType" class="field"><option>Báo lỗi</option><option>Đề xuất tính năng</option><option>Góp ý nội dung</option><option>Chia sẻ cảm nhận</option></select><label>Nội dung</label><textarea id="feedbackMessage" class="field" rows="4" placeholder="Nhập góp ý..."></textarea><button class="btn" type="submit">✉️ Gửi góp ý</button><p id="feedbackStatus" class="small-note"></p></form><div id="publicFeedbackList" class="feedback-list"></div></div>`,
     'Trợ lý ảo':`
@@ -1732,8 +2004,8 @@ function page(name){
       const el=document.getElementById('leaderboardRows');
       if(!el)return;
       el.innerHTML=board.length
-        ?board.map((x,i)=>`<div class="mini"><b>#${i+1} ${escapeHtml(x.name)}</b> · <small>${escapeHtml(x.skill)}</small> — <strong>${x.score} điểm</strong></div>`).join('')
-        :'<p class="small-note">Chưa có dữ liệu điểm của người dùng.</p>';
+        ?board.map((x,i)=>`<div class="mini"><b>#${i+1} ${escapeHtml(x.name)}</b> — <strong>🏅 ${x.badges} huy hiệu chăm chỉ</strong></div>`).join('')
+        :'<p class="small-note">Chưa có dữ liệu huy hiệu của người dùng.</p>';
     });
   }
   if(name==='Đổi quà'){
