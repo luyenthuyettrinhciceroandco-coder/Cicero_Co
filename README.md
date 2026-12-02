@@ -724,7 +724,6 @@ function registerPresenceOnSupabase(){
   };
   ciceroSupabase.from('cicero_leaderboard_v2').upsert(payload,{onConflict:'client_id'}).then(({error})=>{
     if(error){
-      // Fallback if optional columns is_logged_in / auth_email haven't been added yet
       ciceroSupabase.from('cicero_leaderboard_v2').upsert({
         client_id:clientId,
         display_name:displayName,
@@ -913,8 +912,7 @@ async function fetchAllUsersLeaderboard(){
     map.set(key,{
       name:item.name||'Khách',
       badges:Number(item.badges)||0,
-      loggedIn:!!item.isLoggedIn,
-      email:item.authEmail||''
+      loggedIn:!!item.isLoggedIn
     });
   });
 
@@ -922,13 +920,11 @@ async function fetchAllUsersLeaderboard(){
   const myName=getCurrentUserLabel();
   const myBadges=getBadges();
   const myLoggedIn=!!ciceroCloudUser;
-  const myEmail=ciceroCloudUser?.email||'';
   const prevMe=map.get(myId);
   map.set(myId,{
     name:myName,
     badges:Math.max(Number(prevMe?.badges)||0,myBadges),
-    loggedIn:myLoggedIn,
-    email:myEmail||prevMe?.email||''
+    loggedIn:myLoggedIn
   });
 
   if(ciceroSupabase){
@@ -946,13 +942,11 @@ async function fetchAllUsersLeaderboard(){
           const prev=map.get(key);
           const b=Number(row.score)||0;
           const isLogged=row.is_logged_in===true||row.skill==='Đã đăng nhập'||!!row.auth_email;
-          const email=row.auth_email||prev?.email||'';
           const isCurrentUser=key===myId;
           map.set(key,{
             name:isCurrentUser?myName:name,
             badges:Math.max(Number(prev?.badges)||0,b),
-            loggedIn:isCurrentUser?myLoggedIn:(isLogged||!!prev?.loggedIn),
-            email:isCurrentUser?myEmail:email
+            loggedIn:isCurrentUser?myLoggedIn:(isLogged||!!prev?.loggedIn)
           });
         });
       }
@@ -1988,7 +1982,7 @@ function initFriendChat(){
         if(statusEl)statusEl.textContent=`Đã đồng bộ trực tuyến · Phòng "${roomSel.options[roomSel.selectedIndex]?.text||room}".`;
       }else{
         renderMessages(localMsgs);
-        if(statusEl)statusEl.textContent='Đang hiển thị tin nhắn cục bộ (hãy chạy SQL bảng cicero_friend_chat trên Supabase để đồng bộ mọi thiết bị).';
+        if(statusEl)statusEl.textContent='Đang hiển thị tin nhắn cục bộ trên máy.';
       }
     }catch(e){
       renderMessages(localMsgs);
@@ -2046,13 +2040,12 @@ function initFriendChat(){
 
 function page(name){
   stopTimer();cleanupPractice();cleanupCommunityListeners();
-  if(name==='Luyện tập'){home();
-registerPresenceOnSupabase();return}
+  if(name==='Luyện tập'){home();registerPresenceOnSupabase();return}
   const pages={
     'Cá nhân':`<h1 class="hero">🌷 Hồ sơ cá nhân</h1><div class="content-area panel"><h2>🌷 Góc của bạn</h2><label>Tên hiển thị</label><input class="field" id="username" placeholder="Nhập tên của bạn"><label>Mục tiêu luyện tập</label><select class="field" id="goal"><option>Tự tin nói trước lớp</option><option>Diễn đạt rõ ràng</option><option>Luyện giọng nói</option><option>Ứng biến khi được hỏi</option></select><button class="btn" id="saveProfile">Lưu hồ sơ</button><div id="profileMsg" class="small-note"></div><h3>Kết quả gần đây</h3><div id="history"></div></div>`,
     'Kiến thức':`<h1 class="hero">📖 Kiến thức thuyết trình</h1><div class="content-area panel"><h2>📚 Bí quyết nói tự tin</h2><div class="activity-grid"><div class="mini"><h3>1. Mở đầu</h3><p>Chào người nghe, nêu chủ đề và đặt một câu hỏi gợi tò mò.</p></div><div class="mini"><h3>2. Triển khai</h3><p>Mỗi ý chính nên có giải thích và ví dụ cụ thể.</p></div><div class="mini"><h3>3. Giọng nói</h3><p>Nói vừa đủ nghe, ngắt nghỉ ở dấu câu và nhấn từ khóa.</p></div><div class="mini"><h3>4. Kết thúc</h3><p>Tóm tắt thông điệp và cảm ơn người nghe.</p></div></div></div>`,
     'Đánh giá':`<h1 class="hero">📊 Đánh giá tiến bộ</h1><div class="content-area panel"><h2>📈 Nhật ký luyện tập</h2><div id="history"></div><button class="btn alt" id="clearHistory">Xóa lịch sử luyện tập</button></div>`,
-    'Bảng xếp hạng':`<h1 class="hero">🏆 Bảng xếp hạng</h1><div class="content-area panel"><h2>🏆 Bảng xếp hạng tất cả người dùng Cicero</h2><div class="session-controls" style="justify-content:space-between;margin-bottom:8px"><div class="badge-count" style="margin-bottom:0">🏅 Huy hiệu chăm chỉ cao nhất của bạn: <span id="leaderBadges">${getBadges()}</span></div><button class="btn alt" id="refreshLeaderboardBtn" type="button">↻ Làm mới danh sách</button></div><div id="leaderboardSyncNote" class="small-note">Hiển thị tất cả người dùng (cả tài khoản đã đăng nhập và khách chưa đăng nhập).</div><div id="leaderboardRows" style="margin-top:10px"><p class="small-note">Đang tải danh sách người dùng...</p></div></div>`,
+    'Bảng xếp hạng':`<h1 class="hero">🏆 Bảng xếp hạng</h1><div class="content-area panel"><h2>🏆 Bảng xếp hạng tất cả người dùng Cicero</h2><div class="session-controls" style="justify-content:space-between;margin-bottom:8px"><div class="badge-count" style="margin-bottom:0">🏅 Huy hiệu chăm chỉ cao nhất của bạn: <span id="leaderBadges">${getBadges()}</span></div><button class="btn alt" id="refreshLeaderboardBtn" type="button">↻ Làm mới danh sách</button></div><div id="leaderboardSyncNote" class="small-note">Hiển thị tất cả người dùng Cicero.</div><div id="leaderboardRows" style="margin-top:10px"><p class="small-note">Đang tải danh sách người dùng...</p></div></div>`,
     'Đổi quà':`<h1 class="hero">🎁 Đổi quà</h1><div class="content-area panel"><h2>🎁 Cửa hàng phần thưởng</h2><div class="badge-count">🏅 Huy hiệu chăm chỉ: <span id="rewardBadges">${getBadges()}</span></div><div id="rewardMsg" class="result">Chọn nhân vật để đổi huy hiệu.</div><div class="activity-grid" id="rewardGrid"></div></div>`,
     'Góp ý':`<h1 class="hero">💌 Góp ý</h1><div class="content-area panel"><h2>Đánh giá và gửi phản hồi</h2><form id="feedbackForm"><label>Tên của bạn</label><input id="feedbackName" class="field" placeholder="Tên hoặc để trống"><label>Loại góp ý</label><select id="feedbackType" class="field"><option>Báo lỗi</option><option>Đề xuất tính năng</option><option>Góp ý nội dung</option><option>Chia sẻ cảm nhận</option></select><label>Nội dung</label><textarea id="feedbackMessage" class="field" rows="4" placeholder="Nhập góp ý..."></textarea><button class="btn" type="submit">✉️ Gửi góp ý</button><p id="feedbackStatus" class="small-note"></p></form><div id="publicFeedbackList" class="feedback-list"></div></div>`,
     'Trợ lý ảo':`
@@ -2109,13 +2102,13 @@ registerPresenceOnSupabase();return}
         if(!el)return;
         if(noteEl){
           noteEl.textContent=cloudOk
-            ?`Đã đồng bộ Supabase (${list.length} người dùng — gồm cả đã đăng nhập & chưa đăng nhập).`
-            :`Đang hiển thị trên thiết bị này (${list.length} người dùng). Chạy SQL Supabase để đồng bộ toàn bộ người dùng trên mọi máy.`;
+            ?`Đã đồng bộ (${list.length} người dùng).`
+            :`Danh sách hiện tại (${list.length} người dùng).`;
         }
         el.innerHTML=list.length
           ?list.map((x,i)=>{
               const statusBadge=x.loggedIn
-                ?`<span style="display:inline-block;padding:3px 9px;border-radius:999px;background:#dcf8ec;color:#156d5b;font-size:12px;font-weight:800">✅ Đã đăng nhập${x.email?' · '+escapeHtml(x.email):''}</span>`
+                ?`<span style="display:inline-block;padding:3px 9px;border-radius:999px;background:#dcf8ec;color:#156d5b;font-size:12px;font-weight:800">✅ Đã đăng nhập</span>`
                 :`<span style="display:inline-block;padding:3px 9px;border-radius:999px;background:#fff2bd;color:#7a6220;font-size:12px;font-weight:800">👤 Chưa đăng nhập</span>`;
               return `<div class="mini" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><b>#${i+1} ${escapeHtml(x.name)}</b> · ${statusBadge}</div><strong>🏅 ${x.badges} huy hiệu chăm chỉ</strong></div>`;
             }).join('')
