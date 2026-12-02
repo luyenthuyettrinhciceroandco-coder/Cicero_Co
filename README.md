@@ -105,7 +105,27 @@ main{
 
 #view{width:100%;max-width:none;margin:12px 0 0}
 .content-area{width:100%;max-width:none;margin:0}
-.hero{text-align:center;margin:16px 0 18px;color:#fff;text-shadow:0 2px 8px rgba(34,112,120,.35);font-size:clamp(22px,2.8vw,34px);font-weight:900}
+
+/* Chữ đầu trang khi bấm vào từng phòng: nền/viền thẻ rõ ràng, chữ xanh đậm nổi bật dễ đọc */
+.hero{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  margin:14px 0 18px;
+  padding:14px 20px;
+  border-radius:20px;
+  background:rgba(255,255,255,.94);
+  border:2px solid #b9e8de;
+  box-shadow:var(--shadow);
+  color:#086875;
+  text-shadow:none;
+  font-size:clamp(21px,2.7vw,32px);
+  font-weight:900;
+  text-align:center;
+  line-height:1.25;
+}
 
 .companion-home{
   width:100%;max-width:none;display:flex;align-items:center;gap:16px;background:rgba(255,246,204,.95);
@@ -153,8 +173,21 @@ select.field.inline-select{width:auto;min-width:190px;max-width:100%;padding:8px
 .question{font-size:19px;font-weight:800;text-align:center;color:var(--deep);padding:16px}
 .timer,.countdown{font-size:clamp(30px,5vw,44px);font-weight:900;text-align:center;color:var(--deep);margin:12px 0;font-variant-numeric:tabular-nums}
 
+/* Tiêu đề phòng thống nhất chữ xanh đậm + icon đặc trưng riêng từng phòng */
 .studio-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.studio-icon{width:44px;height:44px;border-radius:15px;background:#e0f8f3;display:grid;place-items:center;font-size:22px;flex:0 0 44px}
+.studio-icon{
+  width:46px;
+  height:46px;
+  border-radius:15px;
+  background:#e0f8f3;
+  border:1px solid #bfeae0;
+  display:grid;
+  place-items:center;
+  font-size:23px;
+  flex:0 0 46px;
+  color:var(--deep);
+}
+.room-title-text{color:var(--deep);font-weight:900;margin:0 0 4px}
 
 .camera-frame{
   position:relative;
@@ -285,7 +318,7 @@ select.field.inline-select{width:auto;min-width:190px;max-width:100%;padding:8px
 }
 .sign-chart-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(130px,1fr));
+  grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
   gap:8px;
   margin-top:10px;
 }
@@ -293,13 +326,13 @@ select.field.inline-select{width:auto;min-width:190px;max-width:100%;padding:8px
   background:#ffffff;
   border:1px solid #d5f0ec;
   border-radius:12px;
-  padding:9px 10px;
+  padding:10px 10px;
   text-align:center;
   cursor:pointer;
 }
 .sign-item-card:hover{border-color:#288b8e;background:#f0fffb}
-.sign-item-card b{display:block;font-size:15px;color:var(--deep)}
-.sign-item-card span{display:block;font-size:11.5px;color:#527a82;margin-top:2px}
+.sign-item-card b{display:block;font-size:14.5px;color:var(--deep)}
+.sign-item-card span{display:block;font-size:11.5px;color:#527a82;margin-top:3px;line-height:1.35}
 .letter-chip{
   display:inline-flex;
   align-items:center;
@@ -459,12 +492,12 @@ const earAidSvg=`<svg width="48" height="48" viewBox="0 0 64 64" fill="none" ari
 const DEAF_SKILL_NAME='Luyện tập thuyết trình dành cho người khiếm thính';
 
 const skills=[
- {name:'Luyện ngôn ngữ cơ thể',emoji:'🕺',usesMic:false,task:'Đứng thẳng, cân bằng vai, giữ tay trong khung hình, không che mặt & hạn chế động tác thừa, hướng ánh mắt về camera.',steps:['Tư thế lưng thẳng & cân bằng vai (30đ)','Cử chỉ tay trong khung & không che mặt (35đ)','Ít động tác thừa & ánh mắt hướng camera (20đ) · Duy trì thời gian (15đ)']},
- {name:'Luyện diễn đạt',emoji:'🗣️',usesMic:true,task:'Trình bày mạch lạc, giữ tốc độ nói chuẩn (110–150 từ/phút), rõ từ, ngắt nghỉ chuyển ý và có bố cục Mở – Thân – Kết.',steps:['Tốc độ chuẩn (30đ) · Độ rõ & lượng từ (30đ)','Ngắt nghỉ chuyển ý (20đ) · Bố cục bài nói (20đ)']},
- {name:'Luyện giọng nói',emoji:'🎤',usesMic:true,task:'Phát âm tròn âm, mở khẩu hình, nói rõ chữ, không nuốt âm cuối, không nói ngọng, nhấn từ khóa và giữ ngữ điệu tự nhiên.',steps:['Độ rõ chữ & tròn âm (30đ) · Năng lượng & âm lượng (20đ)','Nhấn trọng âm & ngữ điệu (25đ) · Tốc độ kiểm soát tốt (25đ)']},
- {name:'Luyện phản xạ & ứng biến',emoji:'💬',usesMic:true,task:'Bắt nhịp trả lời nhanh, duy trì mạch nói liên tục (tránh ngắt quãng kéo dài), bám ý tình huống và giữ giọng bình tĩnh.',steps:['Tốc độ bắt nhịp (25đ) · Mạch nói liên tục (35đ)','Bám ý tình huống (20đ) · Giọng nói bình tĩnh (20đ)']},
- {name:DEAF_SKILL_NAME,emoji:earAidSvg,usesMic:false,task:'Thuyết trình bằng ký hiệu tay kết hợp bảng tra cứu ngôn ngữ ký hiệu, dịch liền mạch câu đủ ý – đủ dấu và đánh vần khi cần.',steps:['Độ rõ & ổn định cử chỉ tay trước camera (35đ)','Độ nhận diện chữ & ký hiệu chính xác theo bảng (35đ)','Khả năng ghép chữ & chuyển đổi ký hiệu liền mạch (30đ)']},
- {name:'Luyện tổng hợp',emoji:'🌟',usesMic:true,task:'Kết hợp Giọng nói (30%), Diễn đạt (30%), Ngôn ngữ cơ thể (25%) và Độ ổn định (15%); nhận xét AAR (Điểm làm tốt & Điểm cần điều chỉnh).',steps:['Giọng nói (30%) + Diễn đạt (30%) + Ngôn ngữ cơ thể (25%) + Độ ổn định (15%)','Nhận xét AAR: Điểm làm tốt & Điểm cần điều chỉnh lần sau']}
+ {name:'Luyện ngôn ngữ cơ thể',emoji:'🕺',roomIcon:'🕺',roomTitle:'Luyện ngôn ngữ cơ thể',usesMic:false,task:'Đứng thẳng, cân bằng vai, giữ tay trong khung hình, không che mặt & hạn chế động tác thừa, hướng ánh mắt về camera.',steps:['Tư thế lưng thẳng & cân bằng vai (30đ)','Cử chỉ tay trong khung & không che mặt (35đ)','Ít động tác thừa & ánh mắt hướng camera (20đ) · Duy trì thời gian (15đ)']},
+ {name:'Luyện diễn đạt',emoji:'🗣️',roomIcon:'🗣️',roomTitle:'Luyện diễn đạt',usesMic:true,task:'Trình bày mạch lạc, giữ tốc độ nói chuẩn (110–150 từ/phút), rõ từ, ngắt nghỉ chuyển ý và có bố cục Mở – Thân – Kết.',steps:['Tốc độ chuẩn (30đ) · Độ rõ & lượng từ (30đ)','Ngắt nghỉ chuyển ý (20đ) · Bố cục bài nói (20đ)']},
+ {name:'Luyện giọng nói',emoji:'🎤',roomIcon:'🎤',roomTitle:'Luyện giọng nói',usesMic:true,task:'Phát âm tròn âm, mở khẩu hình, nói rõ chữ, không nuốt âm cuối, không nói ngọng, nhấn từ khóa và giữ ngữ điệu tự nhiên.',steps:['Độ rõ chữ & tròn âm (30đ) · Năng lượng & âm lượng (20đ)','Nhấn trọng âm & ngữ điệu (25đ) · Tốc độ kiểm soát tốt (25đ)']},
+ {name:'Luyện phản xạ & ứng biến',emoji:'💬',roomIcon:'💬',roomTitle:'Luyện phản xạ & ứng biến',usesMic:true,task:'Bắt nhịp trả lời nhanh, duy trì mạch nói liên tục (tránh ngắt quãng kéo dài), bám ý tình huống và giữ giọng bình tĩnh.',steps:['Tốc độ bắt nhịp (25đ) · Mạch nói liên tục (35đ)','Bám ý tình huống (20đ) · Giọng nói bình tĩnh (20đ)']},
+ {name:DEAF_SKILL_NAME,emoji:earAidSvg,roomIcon:'✋',roomTitle:DEAF_SKILL_NAME,usesMic:false,task:'Thuyết trình bằng ký hiệu tay kết hợp bảng tra cứu ngôn ngữ ký hiệu, dịch liền mạch câu đủ ý – đủ dấu và đánh vần khi cần.',steps:['Độ rõ & ổn định cử chỉ tay trước camera (35đ)','Độ nhận diện chữ & ký hiệu chính xác theo bảng (35đ)','Khả năng ghép chữ & chuyển đổi ký hiệu liền mạch (30đ)']},
+ {name:'Luyện tổng hợp',emoji:'🌟',roomIcon:'🌟',roomTitle:'Luyện tổng hợp',usesMic:true,task:'Kết hợp Giọng nói (30%), Diễn đạt (30%), Ngôn ngữ cơ thể (25%) và Độ ổn định (15%); nhận xét AAR (Điểm làm tốt & Điểm cần điều chỉnh).',steps:['Giọng nói (30%) + Diễn đạt (30%) + Ngôn ngữ cơ thể (25%) + Độ ổn định (15%)','Nhận xét AAR: Điểm làm tốt & Điểm cần điều chỉnh lần sau']}
 ];
 
 const view=document.getElementById('view');
@@ -519,10 +552,17 @@ const signChartItems=[
   {sign:'V',desc:'Ngón trỏ & ngón giữa tách chữ V'},
   {sign:'W',desc:'3 ngón (trỏ, giữa, áp út) xòe chữ W'},
   {sign:'Y',desc:'Ngón cái & ngón út duỗi chữ Y'},
-  {sign:'Xin chào',desc:'Vẫy nhẹ bàn tay mở hướng về người đối diện'},
-  {sign:'Cảm ơn',desc:'Chạm đầu ngón tay vào cằm rồi đưa ra phía trước'},
-  {sign:'Hỗ trợ / Giúp đỡ',desc:'Một bàn tay đỡ lòng bàn tay kia nâng lên'},
-  {sign:'Thuyết trình',desc:'Hai tay mở nhẹ hướng ra trước trình bày từng ý'}
+  {sign:'Xin chào',desc:'Bàn tay mở chào trán/hướng ra trước (ký hiệu Hà Nội)'},
+  {sign:'Tôi tên là...',desc:'Chỉ ngón trỏ vào ngực rồi chuyển động tay giới thiệu'},
+  {sign:'Đánh vần ngón tay',desc:'Mở bàn tay đánh vần từng chữ cái / dấu thanh'},
+  {sign:'Vỗ tay',desc:'Hai tay mở xòe nhịp nhàng chúc mừng / cổ vũ'},
+  {sign:'Xin lỗi',desc:'Hai tay đặt chồng nhẹ trước ngực/thân thể'},
+  {sign:'Cảm ơn',desc:'Đưa tay từ vùng cằm/miệng mở ra phía trước'},
+  {sign:'Bạn thật tuyệt vời',desc:'Đưa tay hướng về người nghe rồi giơ ngón cái'},
+  {sign:'Rất vui được gặp bạn',desc:'Kết hợp cử chỉ gặp gỡ và hướng tay về phía đối diện'},
+  {sign:'Bạn khỏe không?',desc:'Cử chỉ hỏi thăm kết hợp biểu cảm / nhấn tay'},
+  {sign:'Tôi khỏe',desc:'Đặt tay lên ngực kết hợp cử chỉ khỏe khoắn'},
+  {sign:'Hẹn gặp lại',desc:'Cử chỉ vẫy/chuyển tay hẹn gặp lại lần tới'}
 ];
 
 function getBadges(){return Number(localStorage.getItem('ciceroBadges')||0)}
@@ -887,18 +927,19 @@ function buildScoreHero(score,title,subtitle){
 }
 
 function renderBodyLanguageRoom(){
+  const info=skills[0];
   let streamLocal=null,poseModel=null,poseReady=false,poseLatest=null,poseLoop=false,poseLoading=false,bodyTimerInt=null,bodyEndAt=0,bodyElapsed=0;
   let detectedFrames=0,postureOk=0,handsOk=0,faceOk=0,shouldersOk=0,headStillOk=0,prevNose=null;
   resetSpeakerTracker();
   view.innerHTML=`
-    <h1 class="hero">Luyện ngôn ngữ cơ thể</h1>
+    <h1 class="hero">${info.roomIcon} ${info.name}</h1>
     <section class="content-area">
       <div class="panel">
         <button class="btn alt" id="back">← Quay lại luyện tập</button>
         <div class="studio-card" style="margin-top:12px">
           <div class="studio-head">
-            <div class="studio-icon">🪞</div>
-            <div><h2>Camera gương luyện ngôn ngữ cơ thể</h2><div class="small-note">Hỗ trợ camera ngoại vi · Có ghi hình để lưu video thuyết trình · Hết giờ tự thoát &amp; chấm điểm</div></div>
+            <div class="studio-icon">${info.roomIcon}</div>
+            <div><h2 class="room-title-text">${info.roomTitle}</h2><div class="small-note">Hỗ trợ camera ngoại vi · Có ghi hình để lưu video thuyết trình · Hết giờ tự thoát &amp; chấm điểm</div></div>
           </div>
           <div class="session-controls">
             <select class="field inline-select" id="bodyCamSelect" aria-label="Chọn camera hoặc camera ngoại vi"><option value="">📹 Camera mặc định (Tự động)</option></select>
@@ -913,7 +954,7 @@ function renderBodyLanguageRoom(){
           <div class="countdown" id="bodyCountdown">00:45</div>
           <div class="camera-frame" id="bodyCamFrame">
             <div class="fullscreen-hud"><span class="fs-badge" id="fsBodyTimer">⏱ 00:45</span><button type="button" class="fs-exit-btn" id="fsBodyExit">✕ Thoát màn hình</button></div>
-            <div class="camera-placeholder" id="bodyCamPlaceholder"><span class="big">🪞</span><b>Sẵn sàng soi gương?</b><p>Chọn camera (hoặc camera ngoại vi) rồi bấm “Bật cam &amp; bấm giờ”.</p></div>
+            <div class="camera-placeholder" id="bodyCamPlaceholder"><span class="big">${info.roomIcon}</span><b>Sẵn sàng luyện tư thế?</b><p>Chọn camera (hoặc camera ngoại vi) rồi bấm “Bật cam &amp; bấm giờ”.</p></div>
             <video id="bodyCam" class="mirror-cam hidden" autoplay muted playsinline webkit-playsinline></video>
           </div>
           <p id="bodyCamMsg" class="small-note">Nếu dùng camera ngoại vi USB, hãy cắm cam trước rồi bấm “↻ Quét cam”.</p>
@@ -982,7 +1023,7 @@ function renderBodyLanguageRoom(){
       if(sessionSeconds>=15)good.push(`Duy trì phong thái liên tục ${sessionSeconds} giây.`);
       else improve.push(`Thời lượng luyện mới đạt ${sessionSeconds} giây; nên luyện từ 15 giây trở lên để ổn định phong thái.`);
     }
-    if(!good.length)good.push('Đã khởi động phòng luyện ngôn ngữ cơ thể và mở camera gương.');
+    if(!good.length)good.push('Đã khởi động phòng luyện ngôn ngữ cơ thể và mở camera.');
     if(!improve.length)improve.push('Tiếp tục giữ phong thái tự tin, đứng thẳng và hướng mắt về phía người nghe.');
 
     const res=document.getElementById('bodyResult');res.classList.remove('hidden');
@@ -1022,7 +1063,7 @@ function renderBodyLanguageRoom(){
       poseModel.setOptions({modelComplexity:0,smoothLandmarks:true,enableSegmentation:false,minDetectionConfidence:0.5,minTrackingConfidence:0.5});
       poseModel.onResults(results=>{
         const lm=results.poseLandmarks;
-        if(!lm){poseLatest=null;const st=document.getElementById('autoBodyStatus');if(st)st.textContent='Chưa thấy đủ cơ thể trong khung gương.';return}
+        if(!lm){poseLatest=null;const st=document.getElementById('autoBodyStatus');if(st)st.textContent='Chưa thấy đủ cơ thể trong khung hình.';return}
         detectedFrames++;
         poseLatest=lm;
         if(lm[0]){
@@ -1044,10 +1085,10 @@ function renderBodyLanguageRoom(){
         setAutoMetric('autoHands',hOk&&fOk);
         setAutoMetric('autoFace',fOk);
         setAutoMetric('autoShoulders',sOk);
-        const st=document.getElementById('autoBodyStatus');if(st)st.textContent='Đang soi gương & phân tích tư thế trực tiếp...';
+        const st=document.getElementById('autoBodyStatus');if(st)st.textContent='Đang phân tích tư thế trực tiếp...';
       });
       poseReady=true;return true;
-    }catch(e){const st=document.getElementById('autoBodyStatus');if(st)st.textContent='Đang mở camera gương (chế độ soi trực tiếp).';return false}finally{poseLoading=false}
+    }catch(e){const st=document.getElementById('autoBodyStatus');if(st)st.textContent='Đang mở camera (chế độ theo dõi trực tiếp).';return false}finally{poseLoading=false}
   };
   const runPoseLoop=async()=>{if(poseLoop)return;poseLoop=true;while(streamLocal&&poseLoop){const v=document.getElementById('bodyCam');if(poseModel&&v&&v.readyState>=2){try{await poseModel.send({image:v})}catch(e){}}await new Promise(r=>setTimeout(r,260))}};
   document.getElementById('bodyDur').onchange=e=>syncBodyTimerDisplay(Math.max(5,Number(e.target.value||45)));
@@ -1085,6 +1126,7 @@ function renderBodyLanguageRoom(){
 }
 
 function renderDeafSignRoom(){
+  const info=skills[4];
   let signStream=null,signInt=null,signEndAt=0,signSec=0,signLoop=false;
   let poseSignModel=null,handsSignModel=null;
   let spellMode=false;
@@ -1094,21 +1136,28 @@ function renderDeafSignRoom(){
   resetSpeakerTracker();
 
   const phrasePresets=[
-    'Xin chào, hôm nay mình thuyết trình về chủ đề này.',
-    'Ý thứ nhất mình muốn chia sẻ rất rõ ràng.',
-    'Ý tiếp theo giúp người nghe dễ hình dung hơn.',
-    'Cảm ơn mọi người đã theo dõi bài thuyết trình.'
+    'Xin chào.',
+    'Tôi tên là...',
+    'Đánh vần ngón tay.',
+    'Vỗ tay.',
+    'Xin lỗi.',
+    'Cảm ơn.',
+    'Bạn thật tuyệt vời.',
+    'Rất vui được gặp bạn.',
+    'Bạn khỏe không?',
+    'Tôi khỏe.',
+    'Hẹn gặp lại.'
   ];
 
   const spellAlphabet=['A','B','C','D','E','F','G','I','K','L','M','N','O','R','U','V','W','Y'];
 
   view.innerHTML=`
-    <h1 class="hero">${DEAF_SKILL_NAME}</h1>
+    <h1 class="hero">${info.roomIcon} ${info.name}</h1>
     <section class="content-area">
       <div class="panel">
         <button class="btn alt" id="back">← Quay lại luyện tập</button>
         <div class="studio-card" style="margin-top:12px">
-          <div class="studio-head"><div class="studio-icon">🦻</div><div><h2>Camera gương thuyết trình &amp; dịch ký hiệu tay</h2><div class="small-note">Có ghi hình để lưu video thuyết trình · Tích hợp bảng ngôn ngữ ký hiệu · Dịch liền mạch câu đủ ý – đủ dấu</div></div></div>
+          <div class="studio-head"><div class="studio-icon">${info.roomIcon}</div><div><h2 class="room-title-text">${info.roomTitle}</h2><div class="small-note">Có ghi hình để lưu video thuyết trình · Tích hợp bảng ngôn ngữ ký hiệu · Dịch liền mạch câu đủ ý – đủ dấu</div></div></div>
           <div class="session-controls">
             <select class="field inline-select" id="signCamSelect" aria-label="Chọn camera hoặc camera ngoại vi"><option value="">📹 Camera mặc định (Tự động)</option></select>
             <button class="btn alt" id="signRefreshCam" type="button">↻ Quét cam</button>
@@ -1122,7 +1171,7 @@ function renderDeafSignRoom(){
           <div class="countdown" id="signCountdown">01:00</div>
           <div class="camera-frame" id="signCamFrame">
             <div class="fullscreen-hud"><span class="fs-badge" id="fsSignTimer">⏱ 01:00</span><button type="button" class="fs-exit-btn" id="fsSignExit">✕ Thoát màn hình</button></div>
-            <div class="camera-placeholder" id="signCamPlaceholder"><span class="big">🦻</span><b>Camera gương thuyết trình ký hiệu tay</b><p>Bấm “Bật cam &amp; bấm giờ” để thuyết trình và dịch liền mạch thành câu hoàn chỉnh, đủ ý, đủ dấu.</p></div>
+            <div class="camera-placeholder" id="signCamPlaceholder"><span class="big">${info.roomIcon}</span><b>Camera thuyết trình &amp; dịch ký hiệu tay</b><p>Bấm “Bật cam &amp; bấm giờ” để thuyết trình và dịch liền mạch thành câu hoàn chỉnh, đủ ý, đủ dấu.</p></div>
             <video id="signCam" class="mirror-cam hidden" autoplay muted playsinline webkit-playsinline></video>
           </div>
           <p id="signCamMsg" class="small-note">Mặc định dịch liền mạch cả câu/cụm cử chỉ; bật “Đánh vần tên / từ mới” khi cần ghép từng chữ cái.</p>
@@ -1160,7 +1209,7 @@ function renderDeafSignRoom(){
           </div>
 
           <div class="sign-chart-box hidden" id="signChartPanel">
-            <b>📖 Bảng ngôn ngữ ký hiệu tham chiếu</b>
+            <b>📖 Bảng ngôn ngữ ký hiệu tham chiếu (bao gồm các ký hiệu giao tiếp phổ biến &amp; đánh vần ngón tay)</b>
             <div class="small-note">Bấm vào từng ô chữ/ký hiệu để chèn nhanh vào từ đang đánh vần hoặc câu dịch.</div>
             <div class="sign-chart-grid">
               ${signChartItems.map(it=>`
@@ -1532,12 +1581,12 @@ function openSkill(i){
   sessionSeconds=0;recognitionText='';recognitionProcessed=0;levelSamples=[];pauseCount=0;lastSpeechAt=0;wasSpeaking=false;speakingTicks=0;totalAudioTicks=0;
   resetSpeakerTracker();
   view.innerHTML=`
-    <h1 class="hero">${s.name}</h1>
+    <h1 class="hero">${s.roomIcon} ${s.name}</h1>
     <section class="content-area">
       <div class="panel">
         <button class="btn alt" id="back">← Quay lại luyện tập</button>
         <div class="studio-card" style="margin-top:12px">
-          <div class="studio-head"><div class="studio-icon">🪞</div><div><h2>Phòng luyện nói (Camera gương &amp; Mic)</h2><div class="small-note">Hỗ trợ camera ngoại vi · Có ghi hình để lưu video thuyết trình · Hết giờ tự thoát &amp; đánh giá</div></div></div>
+          <div class="studio-head"><div class="studio-icon">${s.roomIcon}</div><div><h2 class="room-title-text">${s.roomTitle}</h2><div class="small-note">Hỗ trợ camera ngoại vi · Có ghi hình để lưu video thuyết trình · Hết giờ tự thoát &amp; đánh giá</div></div></div>
           <div class="session-controls">
             <select class="field inline-select" id="roomCamSelect" aria-label="Chọn camera hoặc camera ngoại vi"><option value="">📹 Camera mặc định (Tự động)</option></select>
             <button class="btn alt" id="roomRefreshCam" type="button">↻ Quét cam</button>
@@ -1549,7 +1598,7 @@ function openSkill(i){
           <div class="countdown" id="countdown">01:00</div>
           <div class="camera-frame" id="mainCamFrame">
             <div class="fullscreen-hud"><span class="fs-badge" id="fsMainTimer">⏱ 01:00</span><button type="button" class="fs-exit-btn" id="fsMainExit">✕ Thoát màn hình</button></div>
-            <div class="camera-placeholder" id="cameraPlaceholder"><span class="big">🪞</span><b>Sẵn sàng lên hình?</b><p>Chọn camera (hoặc camera ngoại vi) và thời lượng rồi bấm bắt đầu.</p></div>
+            <div class="camera-placeholder" id="cameraPlaceholder"><span class="big">${s.roomIcon}</span><b>Sẵn sàng lên hình?</b><p>Chọn camera (hoặc camera ngoại vi) và thời lượng rồi bấm bắt đầu.</p></div>
             <video id="cam" class="mirror-cam hidden" autoplay muted playsinline webkit-playsinline></video>
           </div>
           <div class="session-controls">
@@ -1949,14 +1998,14 @@ function page(name){
   stopTimer();cleanupPractice();cleanupCommunityListeners();
   if(name==='Luyện tập'){home();return}
   const pages={
-    'Cá nhân':`<h1 class="hero">Hồ sơ cá nhân</h1><div class="content-area panel"><h2>🌷 Góc của bạn</h2><label>Tên hiển thị</label><input class="field" id="username" placeholder="Nhập tên của bạn"><label>Mục tiêu luyện tập</label><select class="field" id="goal"><option>Tự tin nói trước lớp</option><option>Diễn đạt rõ ràng</option><option>Luyện giọng nói</option><option>Ứng biến khi được hỏi</option></select><button class="btn" id="saveProfile">Lưu hồ sơ</button><div id="profileMsg" class="small-note"></div><h3>Kết quả gần đây</h3><div id="history"></div></div>`,
-    'Kiến thức':`<h1 class="hero">Kiến thức thuyết trình</h1><div class="content-area panel"><h2>📚 Bí quyết nói tự tin</h2><div class="activity-grid"><div class="mini"><h3>1. Mở đầu</h3><p>Chào người nghe, nêu chủ đề và đặt một câu hỏi gợi tò mò.</p></div><div class="mini"><h3>2. Triển khai</h3><p>Mỗi ý chính nên có giải thích và ví dụ cụ thể.</p></div><div class="mini"><h3>3. Giọng nói</h3><p>Nói vừa đủ nghe, ngắt nghỉ ở dấu câu và nhấn từ khóa.</p></div><div class="mini"><h3>4. Kết thúc</h3><p>Tóm tắt thông điệp và cảm ơn người nghe.</p></div></div></div>`,
-    'Đánh giá':`<h1 class="hero">Đánh giá tiến bộ</h1><div class="content-area panel"><h2>📈 Nhật ký luyện tập</h2><div id="history"></div><button class="btn alt" id="clearHistory">Xóa lịch sử luyện tập</button></div>`,
-    'Bảng xếp hạng':`<h1 class="hero">Bảng xếp hạng</h1><div class="content-area panel"><h2>🏆 Bảng xếp hạng người dùng Cicero</h2><div class="badge-count">🏅 Huy hiệu chăm chỉ cao nhất của bạn: <span id="leaderBadges">${getBadges()}</span></div><div id="leaderboardRows"><p class="small-note">Đang tải danh sách người dùng...</p></div></div>`,
-    'Đổi quà':`<h1 class="hero">Đổi quà</h1><div class="content-area panel"><h2>🎁 Cửa hàng phần thưởng</h2><div class="badge-count">🏅 Huy hiệu chăm chỉ: <span id="rewardBadges">${getBadges()}</span></div><div id="rewardMsg" class="result">Chọn nhân vật để đổi huy hiệu.</div><div class="activity-grid" id="rewardGrid"></div></div>`,
+    'Cá nhân':`<h1 class="hero">🌷 Hồ sơ cá nhân</h1><div class="content-area panel"><h2>🌷 Góc của bạn</h2><label>Tên hiển thị</label><input class="field" id="username" placeholder="Nhập tên của bạn"><label>Mục tiêu luyện tập</label><select class="field" id="goal"><option>Tự tin nói trước lớp</option><option>Diễn đạt rõ ràng</option><option>Luyện giọng nói</option><option>Ứng biến khi được hỏi</option></select><button class="btn" id="saveProfile">Lưu hồ sơ</button><div id="profileMsg" class="small-note"></div><h3>Kết quả gần đây</h3><div id="history"></div></div>`,
+    'Kiến thức':`<h1 class="hero">📖 Kiến thức thuyết trình</h1><div class="content-area panel"><h2>📚 Bí quyết nói tự tin</h2><div class="activity-grid"><div class="mini"><h3>1. Mở đầu</h3><p>Chào người nghe, nêu chủ đề và đặt một câu hỏi gợi tò mò.</p></div><div class="mini"><h3>2. Triển khai</h3><p>Mỗi ý chính nên có giải thích và ví dụ cụ thể.</p></div><div class="mini"><h3>3. Giọng nói</h3><p>Nói vừa đủ nghe, ngắt nghỉ ở dấu câu và nhấn từ khóa.</p></div><div class="mini"><h3>4. Kết thúc</h3><p>Tóm tắt thông điệp và cảm ơn người nghe.</p></div></div></div>`,
+    'Đánh giá':`<h1 class="hero">📊 Đánh giá tiến bộ</h1><div class="content-area panel"><h2>📈 Nhật ký luyện tập</h2><div id="history"></div><button class="btn alt" id="clearHistory">Xóa lịch sử luyện tập</button></div>`,
+    'Bảng xếp hạng':`<h1 class="hero">🏆 Bảng xếp hạng</h1><div class="content-area panel"><h2>🏆 Bảng xếp hạng người dùng Cicero</h2><div class="badge-count">🏅 Huy hiệu chăm chỉ cao nhất của bạn: <span id="leaderBadges">${getBadges()}</span></div><div id="leaderboardRows"><p class="small-note">Đang tải danh sách người dùng...</p></div></div>`,
+    'Đổi quà':`<h1 class="hero">🎁 Đổi quà</h1><div class="content-area panel"><h2>🎁 Cửa hàng phần thưởng</h2><div class="badge-count">🏅 Huy hiệu chăm chỉ: <span id="rewardBadges">${getBadges()}</span></div><div id="rewardMsg" class="result">Chọn nhân vật để đổi huy hiệu.</div><div class="activity-grid" id="rewardGrid"></div></div>`,
     'Góp ý':`<h1 class="hero">💌 Góp ý</h1><div class="content-area panel"><h2>Đánh giá và gửi phản hồi</h2><form id="feedbackForm"><label>Tên của bạn</label><input id="feedbackName" class="field" placeholder="Tên hoặc để trống"><label>Loại góp ý</label><select id="feedbackType" class="field"><option>Báo lỗi</option><option>Đề xuất tính năng</option><option>Góp ý nội dung</option><option>Chia sẻ cảm nhận</option></select><label>Nội dung</label><textarea id="feedbackMessage" class="field" rows="4" placeholder="Nhập góp ý..."></textarea><button class="btn" type="submit">✉️ Gửi góp ý</button><p id="feedbackStatus" class="small-note"></p></form><div id="publicFeedbackList" class="feedback-list"></div></div>`,
     'Trợ lý ảo':`
-      <h1 class="hero">Trợ lý ảo Cicero</h1>
+      <h1 class="hero">🤖 Trợ lý ảo Cicero</h1>
       <div class="content-area panel">
         <h2>📋 Tạo dàn ý bài nói theo chủ đề</h2>
         <p class="small-note">Nhập chủ đề bài nói để nhận dàn ý Mở bài – Thân bài – Kết bài sẵn sàng đem vào phòng luyện tập.</p>
@@ -1986,10 +2035,10 @@ function page(name){
         <p id="aiStatus" class="small-note"></p>
       </div>
     `,
-    'Nhân vật':`<h1 class="hero">20 người bạn động vật</h1><div class="content-area panel"><h2>🐾 Bộ sưu tập Cicero</h2><div class="animal-grid" id="animalGrid"></div><div id="characterMsg" class="result">Chọn nhân vật bạn thích.</div></div>`,
-    'Bạn bè':`<h1 class="hero">Bạn bè &amp; Trò chuyện</h1><div class="content-area panel"><h2>💬 Phòng chat đồng bộ bạn bè</h2><div class="session-controls"><label for="friendRoomSelect"><b>Kênh / Phòng:</b></label><select class="field inline-select" id="friendRoomSelect"><option value="chung">🌐 Cộng đồng chung</option><option value="luyen-noi">🎤 Nhóm luyện nói</option><option value="ky-hieu">🦻 Nhóm ký hiệu tay</option></select></div><div id="friendChatStatus" class="small-note" style="margin-top:6px">Đang kết nối...</div><div class="chat-box" id="friendChatBox"></div><div class="session-controls"><input class="field" id="friendChatInput" placeholder="Nhập tin nhắn cho bạn bè..." style="flex:1;min-width:180px;margin:0"><button class="btn" id="friendChatSend" type="button">Gửi</button></div><h3 style="margin-top:18px">🔗 Chia sẻ liên kết Cicero</h3><div class="share-link"><input id="shareUrl" class="field" readonly><button class="btn" id="copyShareUrl">Sao chép liên kết</button></div><p id="shareMsg" class="small-note"></p></div>`,
-    'Thi đấu':`<h1 class="hero">Đấu trường hùng biện</h1><div class="content-area panel"><h2>🎤 Thử thách 30 giây</h2><div id="question" class="question">${qs[questionIndex]}</div><div class="timer" id="challengeTimer">00:30</div><button class="btn" id="startChallenge">Bắt đầu 30 giây</button><button class="btn alt" id="nextQuestion">Câu hỏi khác</button></div>`,
-    'Tài khoản':`<h1 class="hero">Tài khoản Cicero</h1><div class="content-area panel"><h2>🌿 Đăng ký hoặc đăng nhập</h2><label>Email</label><input class="field" id="accountEmail" type="email" placeholder="ban@example.com"><label>Tên hiển thị</label><input class="field" id="accountName" placeholder="Tên của bạn"><label>Mật khẩu</label><input class="field" id="accountPass" type="password" placeholder="Ít nhất 6 ký tự"><div class="session-controls"><button class="btn" id="registerAccount">Đăng ký</button><button class="btn alt" id="loginAccount">Đăng nhập</button><button class="btn alt" id="logoutAccount">Đăng xuất</button></div><div id="accountMsg" class="result">${ciceroCloudUser?'Đang đăng nhập: '+escapeHtml(ciceroCloudUser.email):'Chưa đăng nhập.'}</div></div>`
+    'Nhân vật':`<h1 class="hero">🧸 20 người bạn động vật</h1><div class="content-area panel"><h2>🐾 Bộ sưu tập Cicero</h2><div class="animal-grid" id="animalGrid"></div><div id="characterMsg" class="result">Chọn nhân vật bạn thích.</div></div>`,
+    'Bạn bè':`<h1 class="hero">👥 Bạn bè &amp; Trò chuyện</h1><div class="content-area panel"><h2>💬 Phòng chat đồng bộ bạn bè</h2><div class="session-controls"><label for="friendRoomSelect"><b>Kênh / Phòng:</b></label><select class="field inline-select" id="friendRoomSelect"><option value="chung">🌐 Cộng đồng chung</option><option value="luyen-noi">🎤 Nhóm luyện nói</option><option value="ky-hieu">🦻 Nhóm ký hiệu tay</option></select></div><div id="friendChatStatus" class="small-note" style="margin-top:6px">Đang kết nối...</div><div class="chat-box" id="friendChatBox"></div><div class="session-controls"><input class="field" id="friendChatInput" placeholder="Nhập tin nhắn cho bạn bè..." style="flex:1;min-width:180px;margin:0"><button class="btn" id="friendChatSend" type="button">Gửi</button></div><h3 style="margin-top:18px">🔗 Chia sẻ liên kết Cicero</h3><div class="share-link"><input id="shareUrl" class="field" readonly><button class="btn" id="copyShareUrl">Sao chép liên kết</button></div><p id="shareMsg" class="small-note"></p></div>`,
+    'Thi đấu':`<h1 class="hero">🏅 Đấu trường hùng biện</h1><div class="content-area panel"><h2>🎤 Thử thách 30 giây</h2><div id="question" class="question">${qs[questionIndex]}</div><div class="timer" id="challengeTimer">00:30</div><button class="btn" id="startChallenge">Bắt đầu 30 giây</button><button class="btn alt" id="nextQuestion">Câu hỏi khác</button></div>`,
+    'Tài khoản':`<h1 class="hero">🔐 Tài khoản Cicero</h1><div class="content-area panel"><h2>🌿 Đăng ký hoặc đăng nhập</h2><label>Email</label><input class="field" id="accountEmail" type="email" placeholder="ban@example.com"><label>Tên hiển thị</label><input class="field" id="accountName" placeholder="Tên của bạn"><label>Mật khẩu</label><input class="field" id="accountPass" type="password" placeholder="Ít nhất 6 ký tự"><div class="session-controls"><button class="btn" id="registerAccount">Đăng ký</button><button class="btn alt" id="loginAccount">Đăng nhập</button><button class="btn alt" id="logoutAccount">Đăng xuất</button></div><div id="accountMsg" class="result">${ciceroCloudUser?'Đang đăng nhập: '+escapeHtml(ciceroCloudUser.email):'Chưa đăng nhập.'}</div></div>`
   };
   view.innerHTML=pages[name]||pages['Luyện tập'];
   if(name==='Cá nhân'){
