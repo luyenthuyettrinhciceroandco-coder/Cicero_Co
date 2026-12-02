@@ -1125,6 +1125,7 @@ function renderBodyLanguageRoom(){
         const fOk=vis(0)&&vis(15)&&vis(16)&&Math.abs(lm[15].x-lm[0].x)>0.045&&Math.abs(lm[16].x-lm[0].x)>0.045;
         const sOk=vis(11)&&vis(12)&&Math.abs(lm[11].y-lm[12].y)<0.12;
         if(pOk)postureOk++;if(hOk)handsOk++;if(fOk)faceOk++;if(sOk)shouldersOk++;
+        // Khi phân tích trực tiếp: chỉ hiển thị Đạt / Cần chỉnh, chưa gắn điểm số
         setAutoMetric('autoPosture',pOk);
         setAutoMetric('autoHands',hOk&&fOk);
         setAutoMetric('autoFace',fOk);
