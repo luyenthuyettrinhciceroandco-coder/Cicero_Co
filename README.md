@@ -703,6 +703,37 @@ function ciceroSetCloudUser(user){
   ciceroCloudUser=user;
   const p=JSON.parse(localStorage.getItem('ciceroProfile')||'{}');
   localStorage.setItem('ciceroProfile',JSON.stringify({...p,loggedIn:!!user,email:user?.email||''}));
+  registerPresenceOnSupabase();
+}
+
+function registerPresenceOnSupabase(){
+  if(!ciceroSupabase)return;
+  const clientId=getClientId();
+  const displayName=getCurrentUserLabel();
+  const badges=getBadges();
+  const isLoggedIn=!!ciceroCloudUser;
+  const authEmail=ciceroCloudUser?.email||'';
+  const payload={
+    client_id:clientId,
+    display_name:displayName,
+    score:badges,
+    skill:isLoggedIn?'Đã đăng nhập':'Chưa đăng nhập',
+    is_logged_in:isLoggedIn,
+    auth_email:authEmail,
+    updated_at:new Date().toISOString()
+  };
+  ciceroSupabase.from('cicero_leaderboard_v2').upsert(payload,{onConflict:'client_id'}).then(({error})=>{
+    if(error){
+      // Fallback if optional columns is_logged_in / auth_email haven't been added yet
+      ciceroSupabase.from('cicero_leaderboard_v2').upsert({
+        client_id:clientId,
+        display_name:displayName,
+        score:badges,
+        skill:isLoggedIn?'Đã đăng nhập':'Chưa đăng nhập',
+        updated_at:new Date().toISOString()
+      },{onConflict:'client_id'}).then(()=>{});
+    }
+  });
 }
 
 function cleanupCommunityListeners(){
@@ -834,6 +865,8 @@ function home(){
 function saveSessionResult(skillName,score,secs,notes){
   const playerName=getCurrentUserLabel();
   const clientId=getClientId();
+  const isLoggedIn=!!ciceroCloudUser;
+  const authEmail=ciceroCloudUser?.email||'';
   const badgeInfo=awardBadges(score>=80?10:score>=50?5:2,'theo điểm số');
   const bestBadges=getBadges();
 
@@ -842,75 +875,92 @@ function saveSessionResult(skillName,score,secs,notes){
   localStorage.setItem('ciceroResults',JSON.stringify(arr));
 
   let board=JSON.parse(localStorage.getItem('ciceroLocalBoard')||'[]');
-  const existing=board.find(x=>x.clientId===clientId||x.name===playerName);
+  const existing=board.find(x=>x.clientId===clientId);
   if(existing){
     existing.name=playerName;
     existing.clientId=clientId;
+    existing.isLoggedIn=isLoggedIn||!!existing.isLoggedIn;
+    existing.authEmail=authEmail||existing.authEmail||'';
     existing.badges=Math.max(Number(existing.badges)||0,bestBadges);
     existing.score=Math.max(Number(existing.score)||0,score);
     existing.skill=skillName;
     existing.updatedAt=Date.now();
   }else{
-    board.push({name:playerName,clientId,badges:bestBadges,score,skill:skillName,updatedAt:Date.now()});
+    board.push({name:playerName,clientId,isLoggedIn,authEmail,badges:bestBadges,score,skill:skillName,updatedAt:Date.now()});
   }
   localStorage.setItem('ciceroLocalBoard',JSON.stringify(board));
 
   if(ciceroSupabase){
-    const payload={
-      client_id:clientId,
-      display_name:playerName,
-      score:bestBadges,
-      skill:'Huy hiệu chăm chỉ',
-      seconds:secs||0,
-      updated_at:new Date().toISOString()
-    };
     ciceroSupabase.from('practice_results').insert({
       user_id:ciceroCloudUser?.id||null,
       skill:skillName,
       score,
-      details:{seconds:secs||0,display_name:playerName,client_id:clientId,badges:bestBadges}
+      details:{seconds:secs||0,display_name:playerName,client_id:clientId,badges:bestBadges,is_logged_in:isLoggedIn,auth_email:authEmail}
     }).then(()=>{});
-    ciceroSupabase.from('cicero_leaderboard_v2').upsert(payload,{onConflict:'client_id'}).then(()=>{});
+    registerPresenceOnSupabase();
   }
   return badgeInfo;
 }
 
 async function fetchAllUsersLeaderboard(){
+  if(ciceroSupabase)registerPresenceOnSupabase();
   const map=new Map();
+  let cloudOk=false;
+
   const localBoard=JSON.parse(localStorage.getItem('ciceroLocalBoard')||'[]');
   localBoard.forEach(item=>{
     const key=(item.clientId||item.name||'khach').toLowerCase();
-    map.set(key,{name:item.name||'Khách',badges:Number(item.badges)||0});
+    map.set(key,{
+      name:item.name||'Khách',
+      badges:Number(item.badges)||0,
+      loggedIn:!!item.isLoggedIn,
+      email:item.authEmail||''
+    });
   });
 
   const myId=getClientId().toLowerCase();
   const myName=getCurrentUserLabel();
   const myBadges=getBadges();
-  if(myBadges>0){
-    const prevMe=map.get(myId);
-    map.set(myId,{name:myName,badges:Math.max(prevMe?.badges||0,myBadges)});
-  }
+  const myLoggedIn=!!ciceroCloudUser;
+  const myEmail=ciceroCloudUser?.email||'';
+  const prevMe=map.get(myId);
+  map.set(myId,{
+    name:myName,
+    badges:Math.max(Number(prevMe?.badges)||0,myBadges),
+    loggedIn:myLoggedIn,
+    email:myEmail||prevMe?.email||''
+  });
 
   if(ciceroSupabase){
     try{
       const {data,error}=await ciceroSupabase
         .from('cicero_leaderboard_v2')
-        .select('client_id,display_name,score,updated_at')
+        .select('*')
         .order('score',{ascending:false})
-        .limit(100);
+        .limit(200);
       if(!error&&Array.isArray(data)){
+        cloudOk=true;
         data.forEach(row=>{
           const name=(row.display_name||'Người dùng Cicero').trim();
           const key=(row.client_id||name).toLowerCase();
           const prev=map.get(key);
           const b=Number(row.score)||0;
-          map.set(key,{name:prev?.name||name,badges:Math.max(prev?.badges||0,b)});
+          const isLogged=row.is_logged_in===true||row.skill==='Đã đăng nhập'||!!row.auth_email;
+          const email=row.auth_email||prev?.email||'';
+          const isCurrentUser=key===myId;
+          map.set(key,{
+            name:isCurrentUser?myName:name,
+            badges:Math.max(Number(prev?.badges)||0,b),
+            loggedIn:isCurrentUser?myLoggedIn:(isLogged||!!prev?.loggedIn),
+            email:isCurrentUser?myEmail:email
+          });
         });
       }
     }catch(e){}
   }
 
-  return Array.from(map.values()).sort((a,b)=>b.badges-a.badges);
+  const list=Array.from(map.values()).sort((a,b)=>b.badges-a.badges);
+  return {list,cloudOk};
 }
 
 function buildScoreHero(score,title,subtitle){
@@ -1996,12 +2046,13 @@ function initFriendChat(){
 
 function page(name){
   stopTimer();cleanupPractice();cleanupCommunityListeners();
-  if(name==='Luyện tập'){home();return}
+  if(name==='Luyện tập'){home();
+registerPresenceOnSupabase();return}
   const pages={
     'Cá nhân':`<h1 class="hero">🌷 Hồ sơ cá nhân</h1><div class="content-area panel"><h2>🌷 Góc của bạn</h2><label>Tên hiển thị</label><input class="field" id="username" placeholder="Nhập tên của bạn"><label>Mục tiêu luyện tập</label><select class="field" id="goal"><option>Tự tin nói trước lớp</option><option>Diễn đạt rõ ràng</option><option>Luyện giọng nói</option><option>Ứng biến khi được hỏi</option></select><button class="btn" id="saveProfile">Lưu hồ sơ</button><div id="profileMsg" class="small-note"></div><h3>Kết quả gần đây</h3><div id="history"></div></div>`,
     'Kiến thức':`<h1 class="hero">📖 Kiến thức thuyết trình</h1><div class="content-area panel"><h2>📚 Bí quyết nói tự tin</h2><div class="activity-grid"><div class="mini"><h3>1. Mở đầu</h3><p>Chào người nghe, nêu chủ đề và đặt một câu hỏi gợi tò mò.</p></div><div class="mini"><h3>2. Triển khai</h3><p>Mỗi ý chính nên có giải thích và ví dụ cụ thể.</p></div><div class="mini"><h3>3. Giọng nói</h3><p>Nói vừa đủ nghe, ngắt nghỉ ở dấu câu và nhấn từ khóa.</p></div><div class="mini"><h3>4. Kết thúc</h3><p>Tóm tắt thông điệp và cảm ơn người nghe.</p></div></div></div>`,
     'Đánh giá':`<h1 class="hero">📊 Đánh giá tiến bộ</h1><div class="content-area panel"><h2>📈 Nhật ký luyện tập</h2><div id="history"></div><button class="btn alt" id="clearHistory">Xóa lịch sử luyện tập</button></div>`,
-    'Bảng xếp hạng':`<h1 class="hero">🏆 Bảng xếp hạng</h1><div class="content-area panel"><h2>🏆 Bảng xếp hạng người dùng Cicero</h2><div class="badge-count">🏅 Huy hiệu chăm chỉ cao nhất của bạn: <span id="leaderBadges">${getBadges()}</span></div><div id="leaderboardRows"><p class="small-note">Đang tải danh sách người dùng...</p></div></div>`,
+    'Bảng xếp hạng':`<h1 class="hero">🏆 Bảng xếp hạng</h1><div class="content-area panel"><h2>🏆 Bảng xếp hạng tất cả người dùng Cicero</h2><div class="session-controls" style="justify-content:space-between;margin-bottom:8px"><div class="badge-count" style="margin-bottom:0">🏅 Huy hiệu chăm chỉ cao nhất của bạn: <span id="leaderBadges">${getBadges()}</span></div><button class="btn alt" id="refreshLeaderboardBtn" type="button">↻ Làm mới danh sách</button></div><div id="leaderboardSyncNote" class="small-note">Hiển thị tất cả người dùng (cả tài khoản đã đăng nhập và khách chưa đăng nhập).</div><div id="leaderboardRows" style="margin-top:10px"><p class="small-note">Đang tải danh sách người dùng...</p></div></div>`,
     'Đổi quà':`<h1 class="hero">🎁 Đổi quà</h1><div class="content-area panel"><h2>🎁 Cửa hàng phần thưởng</h2><div class="badge-count">🏅 Huy hiệu chăm chỉ: <span id="rewardBadges">${getBadges()}</span></div><div id="rewardMsg" class="result">Chọn nhân vật để đổi huy hiệu.</div><div class="activity-grid" id="rewardGrid"></div></div>`,
     'Góp ý':`<h1 class="hero">💌 Góp ý</h1><div class="content-area panel"><h2>Đánh giá và gửi phản hồi</h2><form id="feedbackForm"><label>Tên của bạn</label><input id="feedbackName" class="field" placeholder="Tên hoặc để trống"><label>Loại góp ý</label><select id="feedbackType" class="field"><option>Báo lỗi</option><option>Đề xuất tính năng</option><option>Góp ý nội dung</option><option>Chia sẻ cảm nhận</option></select><label>Nội dung</label><textarea id="feedbackMessage" class="field" rows="4" placeholder="Nhập góp ý..."></textarea><button class="btn" type="submit">✉️ Gửi góp ý</button><p id="feedbackStatus" class="small-note"></p></form><div id="publicFeedbackList" class="feedback-list"></div></div>`,
     'Trợ lý ảo':`
@@ -2049,13 +2100,30 @@ function page(name){
   }
   if(name==='Đánh giá'){renderHistory();document.getElementById('clearHistory').onclick=()=>{localStorage.removeItem('ciceroResults');renderHistory()}}
   if(name==='Bảng xếp hạng'){
-    fetchAllUsersLeaderboard().then(board=>{
+    const renderBoard=()=>{
       const el=document.getElementById('leaderboardRows');
-      if(!el)return;
-      el.innerHTML=board.length
-        ?board.map((x,i)=>`<div class="mini"><b>#${i+1} ${escapeHtml(x.name)}</b> — <strong>🏅 ${x.badges} huy hiệu chăm chỉ</strong></div>`).join('')
-        :'<p class="small-note">Chưa có dữ liệu huy hiệu của người dùng.</p>';
-    });
+      const noteEl=document.getElementById('leaderboardSyncNote');
+      const bEl=document.getElementById('leaderBadges');
+      if(bEl)bEl.textContent=getBadges();
+      fetchAllUsersLeaderboard().then(({list,cloudOk})=>{
+        if(!el)return;
+        if(noteEl){
+          noteEl.textContent=cloudOk
+            ?`Đã đồng bộ Supabase (${list.length} người dùng — gồm cả đã đăng nhập & chưa đăng nhập).`
+            :`Đang hiển thị trên thiết bị này (${list.length} người dùng). Chạy SQL Supabase để đồng bộ toàn bộ người dùng trên mọi máy.`;
+        }
+        el.innerHTML=list.length
+          ?list.map((x,i)=>{
+              const statusBadge=x.loggedIn
+                ?`<span style="display:inline-block;padding:3px 9px;border-radius:999px;background:#dcf8ec;color:#156d5b;font-size:12px;font-weight:800">✅ Đã đăng nhập${x.email?' · '+escapeHtml(x.email):''}</span>`
+                :`<span style="display:inline-block;padding:3px 9px;border-radius:999px;background:#fff2bd;color:#7a6220;font-size:12px;font-weight:800">👤 Chưa đăng nhập</span>`;
+              return `<div class="mini" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><b>#${i+1} ${escapeHtml(x.name)}</b> · ${statusBadge}</div><strong>🏅 ${x.badges} huy hiệu chăm chỉ</strong></div>`;
+            }).join('')
+          :'<p class="small-note">Chưa có người dùng nào.</p>';
+      });
+    };
+    renderBoard();
+    document.getElementById('refreshLeaderboardBtn')?.addEventListener('click',renderBoard);
   }
   if(name==='Đổi quà'){
     const grid=document.getElementById('rewardGrid'),owned=JSON.parse(localStorage.getItem('ciceroRewards')||'[]');
